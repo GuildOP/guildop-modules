@@ -1,0 +1,35 @@
+{
+  "name": "starboard",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Starboard",
+    "fr": "Starboard"
+  },
+  "description": {
+    "en": "Messages that get enough ⭐ reactions are posted to a starboard channel.",
+    "fr": "Les messages qui reçoivent assez de ⭐ sont publiés dans un salon starboard."
+  },
+  "commands": [],
+  "botPermissions": [
+    "View Channel",
+    "Read Message History",
+    "Send Messages",
+    "Embed Links"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on, pick the starboard channel and how many stars are needed.",
+      "Message text is only copied if Message Content is enabled for the bot (MESSAGE_CONTENT=1)."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module, choisis le salon et le nombre d'étoiles requis.",
+      "Le texte du message est copié seulement si Message Content est activé pour le bot (MESSAGE_CONTENT=1)."
+    ]
+  }
+}

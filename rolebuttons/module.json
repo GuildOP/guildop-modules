@@ -1,0 +1,34 @@
+{
+  "name": "rolebuttons",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Role buttons",
+    "fr": "Boutons de rôles"
+  },
+  "description": {
+    "en": "Post a panel where members get or remove roles with one button.",
+    "fr": "Poste un panneau où les membres prennent ou retirent des rôles en un clic."
+  },
+  "commands": [
+    "/rolepanel"
+  ],
+  "botPermissions": [
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on and put the bot role above the roles you hand out.",
+      "Run /rolepanel with a title and up to 5 roles."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module et place le rôle du bot au-dessus des rôles distribués.",
+      "Lance /rolepanel avec un titre et jusqu'à 5 rôles."
+    ]
+  }
+}

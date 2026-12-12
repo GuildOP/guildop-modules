@@ -1,0 +1,35 @@
+{
+  "name": "birthdays",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Birthdays",
+    "fr": "Anniversaires"
+  },
+  "description": {
+    "en": "Members save their birthday and the bot wishes them well on the day. Only day and month are stored.",
+    "fr": "Les membres enregistrent leur anniversaire et le bot le souhaite le jour même. Seuls le jour et le mois sont gardés."
+  },
+  "commands": [
+    "/birthday set",
+    "/birthday remove"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on, pick the channel and your time zone.",
+      "Members use /birthday set."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module, choisis le salon et ton fuseau horaire.",
+      "Les membres utilisent /birthday set."
+    ]
+  }
+}

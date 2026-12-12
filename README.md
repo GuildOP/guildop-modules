@@ -4,7 +4,14 @@ Official add-ons for [GuildOP](https://github.com/GuildOP/guildop). Install them
 
 | Module | What it does |
 | --- | --- |
-| `suggestions` | `/suggest`, vote buttons, staff approve or deny |
+| `birthdays` | Members save their birthday and the bot wishes them well on the day. Only day and month are stored. |
+| `giveaways` | Run giveaways with a join button, automatic winners and rerolls. |
+| `polls` | Create polls with up to 5 options. Members vote with buttons and results update live. |
+| `reminders` | Members set personal reminders with /remind 2h text. Up to 20 each. |
+| `rolebuttons` | Post a panel where members get or remove roles with one button. |
+| `starboard` | Messages that get enough ⭐ reactions are posted to a starboard channel. |
+| `suggestions` | Members suggest ideas with /suggest, everyone votes with buttons, staff approve or deny. |
+| `tickets` | A button opens a private channel with the staff. Closing deletes the channel. Nothing is saved. |
 
 More are on the way. Each module is one folder with a `module.json` (name, description, commands, setup steps) and an `index.js`.
 

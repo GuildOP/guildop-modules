@@ -1,0 +1,36 @@
+{
+  "name": "polls",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Polls",
+    "fr": "Sondages"
+  },
+  "description": {
+    "en": "Create polls with up to 5 options. Members vote with buttons and results update live.",
+    "fr": "Crée des sondages jusqu'à 5 options. Les membres votent avec des boutons et les résultats se mettent à jour."
+  },
+  "commands": [
+    "/poll create",
+    "/poll end"
+  ],
+  "botPermissions": [
+    "Send Messages",
+    "Embed Links"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on.",
+      "Type /poll create in any channel."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module.",
+      "Tape /poll create dans un salon."
+    ]
+  }
+}

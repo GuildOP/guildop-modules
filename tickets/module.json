@@ -1,0 +1,37 @@
+{
+  "name": "tickets",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "support",
+  "author": "GuildOP",
+  "title": {
+    "en": "Tickets",
+    "fr": "Tickets"
+  },
+  "description": {
+    "en": "A button opens a private channel with the staff. Closing deletes the channel. Nothing is saved.",
+    "fr": "Un bouton ouvre un salon privé avec le personnel. La fermeture supprime le salon. Rien n'est conservé."
+  },
+  "commands": [
+    "/ticketpanel"
+  ],
+  "botPermissions": [
+    "Manage Channels",
+    "View Channel",
+    "Send Messages",
+    "Embed Links"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on, pick a category and the staff roles.",
+      "Run /ticketpanel in the channel where members should see the button."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module, choisis une catégorie et les rôles du personnel.",
+      "Lance /ticketpanel dans le salon où les membres verront le bouton."
+    ]
+  }
+}
