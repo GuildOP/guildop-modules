@@ -1,5 +1,41 @@
 [
   {
+    "name": "automod",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "AutoMod",
+      "fr": "AutoMod"
+    },
+    "description": {
+      "en": "Deletes messages with blocked words, invite links, unwanted links, mention floods or spam, and can time the member out.",
+      "fr": "Supprime les messages avec mots bloqués, liens d'invitation, liens indésirables, abus de mentions ou pourriel, et peut mettre le membre en sourdine."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Messages",
+      "Moderate Members",
+      "Send Messages"
+    ],
+    "intents": [
+      "Message Content"
+    ],
+    "setup": {
+      "en": [
+        "Set MESSAGE_CONTENT=1 in your .env and turn on Message Content Intent in the Developer Portal. AutoMod cannot read messages without it.",
+        "Install and restart.",
+        "Turn the module on and choose your rules. Staff with Manage Messages are never touched."
+      ],
+      "fr": [
+        "Définis MESSAGE_CONTENT=1 dans ton .env et active Message Content Intent dans le portail. AutoMod ne peut pas lire les messages sans ça.",
+        "Installe et redémarre.",
+        "Active le module et choisis tes règles. Le personnel avec Manage Messages n'est jamais touché."
+      ]
+    }
+  },
+  {
     "name": "birthdays",
     "version": "1.0.0",
     "api": 1,
@@ -68,6 +104,42 @@
         "Installe et redémarre.",
         "Active le module.",
         "Lance /giveaway start avec un prix et une durée comme 2h ou 3d."
+      ]
+    }
+  },
+  {
+    "name": "logs",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Logs",
+      "fr": "Journaux"
+    },
+    "description": {
+      "en": "Writes deleted and edited messages, joins, leaves, nickname and role changes to a private channel.",
+      "fr": "Écrit les messages supprimés et modifiés, arrivées, départs, pseudos et rôles dans un salon privé."
+    },
+    "commands": [],
+    "botPermissions": [
+      "View Channel",
+      "Send Messages",
+      "Embed Links"
+    ],
+    "intents": [
+      "Server Members"
+    ],
+    "setup": {
+      "en": [
+        "Install and restart.",
+        "Turn the module on and pick a PRIVATE log channel (staff only).",
+        "Message text appears only if MESSAGE_CONTENT=1 is set and Message Content Intent is on in the Developer Portal. Without it, you still see who and where."
+      ],
+      "fr": [
+        "Installe et redémarre.",
+        "Active le module et choisis un salon de journal PRIVÉ (personnel seulement).",
+        "Le texte des messages apparaît seulement si MESSAGE_CONTENT=1 est défini et que Message Content Intent est activé dans le portail. Sinon, tu vois quand même qui et où."
       ]
     }
   },
@@ -247,6 +319,38 @@
     }
   },
   {
+    "name": "tags",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Tags (FAQ)",
+      "fr": "Étiquettes (FAQ)"
+    },
+    "description": {
+      "en": "Saved answers members can call with /tag name. Great for rules, links and common questions.",
+      "fr": "Réponses enregistrées que les membres appellent avec /tag nom. Idéal pour règles, liens et questions fréquentes."
+    },
+    "commands": [
+      "/tag"
+    ],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install and restart.",
+        "Turn the module on and write your answers, one per line: name = text."
+      ],
+      "fr": [
+        "Installe et redémarre.",
+        "Active le module et écris tes réponses, une par ligne : nom = texte."
+      ]
+    }
+  },
+  {
     "name": "tickets",
     "version": "1.0.0",
     "api": 1,
@@ -280,6 +384,42 @@
         "Installe et redémarre.",
         "Active le module, choisis une catégorie et les rôles du personnel.",
         "Lance /ticketpanel dans le salon où les membres verront le bouton."
+      ]
+    }
+  },
+  {
+    "name": "verification",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Verification",
+      "fr": "Vérification"
+    },
+    "description": {
+      "en": "A button that gives a role to new members, with an optional minimum account age.",
+      "fr": "Un bouton qui donne un rôle aux nouveaux membres, avec un âge de compte minimum optionnel."
+    },
+    "commands": [
+      "/verifypanel"
+    ],
+    "botPermissions": [
+      "Manage Roles",
+      "Send Messages",
+      "Embed Links"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install and restart.",
+        "Turn the module on, pick the role to give (and one to remove).",
+        "Run /verifypanel in your welcome channel. Put the bot role above the roles it gives."
+      ],
+      "fr": [
+        "Installe et redémarre.",
+        "Active le module, choisis le rôle à donner (et un à retirer).",
+        "Lance /verifypanel dans ton salon de bienvenue. Place le rôle du bot au-dessus des rôles donnés."
       ]
     }
   }

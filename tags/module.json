@@ -1,0 +1,32 @@
+{
+  "name": "tags",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Tags (FAQ)",
+    "fr": "Étiquettes (FAQ)"
+  },
+  "description": {
+    "en": "Saved answers members can call with /tag name. Great for rules, links and common questions.",
+    "fr": "Réponses enregistrées que les membres appellent avec /tag nom. Idéal pour règles, liens et questions fréquentes."
+  },
+  "commands": [
+    "/tag"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on and write your answers, one per line: name = text."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module et écris tes réponses, une par ligne : nom = texte."
+    ]
+  }
+}

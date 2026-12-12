@@ -1,0 +1,36 @@
+{
+  "name": "automod",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "AutoMod",
+    "fr": "AutoMod"
+  },
+  "description": {
+    "en": "Deletes messages with blocked words, invite links, unwanted links, mention floods or spam, and can time the member out.",
+    "fr": "Supprime les messages avec mots bloqués, liens d'invitation, liens indésirables, abus de mentions ou pourriel, et peut mettre le membre en sourdine."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Messages",
+    "Moderate Members",
+    "Send Messages"
+  ],
+  "intents": [
+    "Message Content"
+  ],
+  "setup": {
+    "en": [
+      "Set MESSAGE_CONTENT=1 in your .env and turn on Message Content Intent in the Developer Portal. AutoMod cannot read messages without it.",
+      "Install and restart.",
+      "Turn the module on and choose your rules. Staff with Manage Messages are never touched."
+    ],
+    "fr": [
+      "Définis MESSAGE_CONTENT=1 dans ton .env et active Message Content Intent dans le portail. AutoMod ne peut pas lire les messages sans ça.",
+      "Installe et redémarre.",
+      "Active le module et choisis tes règles. Le personnel avec Manage Messages n'est jamais touché."
+    ]
+  }
+}

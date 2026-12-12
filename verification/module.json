@@ -1,0 +1,36 @@
+{
+  "name": "verification",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Verification",
+    "fr": "Vérification"
+  },
+  "description": {
+    "en": "A button that gives a role to new members, with an optional minimum account age.",
+    "fr": "Un bouton qui donne un rôle aux nouveaux membres, avec un âge de compte minimum optionnel."
+  },
+  "commands": [
+    "/verifypanel"
+  ],
+  "botPermissions": [
+    "Manage Roles",
+    "Send Messages",
+    "Embed Links"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on, pick the role to give (and one to remove).",
+      "Run /verifypanel in your welcome channel. Put the bot role above the roles it gives."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module, choisis le rôle à donner (et un à retirer).",
+      "Lance /verifypanel dans ton salon de bienvenue. Place le rôle du bot au-dessus des rôles donnés."
+    ]
+  }
+}

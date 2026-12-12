@@ -1,0 +1,36 @@
+{
+  "name": "logs",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Logs",
+    "fr": "Journaux"
+  },
+  "description": {
+    "en": "Writes deleted and edited messages, joins, leaves, nickname and role changes to a private channel.",
+    "fr": "Écrit les messages supprimés et modifiés, arrivées, départs, pseudos et rôles dans un salon privé."
+  },
+  "commands": [],
+  "botPermissions": [
+    "View Channel",
+    "Send Messages",
+    "Embed Links"
+  ],
+  "intents": [
+    "Server Members"
+  ],
+  "setup": {
+    "en": [
+      "Install and restart.",
+      "Turn the module on and pick a PRIVATE log channel (staff only).",
+      "Message text appears only if MESSAGE_CONTENT=1 is set and Message Content Intent is on in the Developer Portal. Without it, you still see who and where."
+    ],
+    "fr": [
+      "Installe et redémarre.",
+      "Active le module et choisis un salon de journal PRIVÉ (personnel seulement).",
+      "Le texte des messages apparaît seulement si MESSAGE_CONTENT=1 est défini et que Message Content Intent est activé dans le portail. Sinon, tu vois quand même qui et où."
+    ]
+  }
+}
