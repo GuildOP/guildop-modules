@@ -1,0 +1,9 @@
+{
+  "name": "suggestions", "version": "1.0.0", "api": 1, "category": "community", "author": "GuildOP",
+  "title": { "en": "Suggestions", "fr": "Suggestions" },
+  "description": { "en": "Members suggest ideas with /suggest, everyone votes with buttons, staff approve or deny.", "fr": "Les membres proposent des idées avec /suggest, tout le monde vote avec des boutons, le personnel approuve ou refuse." },
+  "commands": ["/suggest", "/suggestion approve", "/suggestion deny"],
+  "botPermissions": ["View Channel", "Send Messages", "Embed Links"],
+  "intents": [],
+  "setup": { "en": ["Install and restart.", "Turn the module on and pick the suggestions channel.", "Members type /suggest. Staff use /suggestion approve or /suggestion deny with the suggestion number."], "fr": ["Installe et redémarre.", "Active le module et choisis le salon des suggestions.", "Les membres tapent /suggest. Le personnel utilise /suggestion approve ou /suggestion deny avec le numéro."] }
+}
