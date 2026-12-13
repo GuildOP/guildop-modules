@@ -1,6 +1,6 @@
 {
   "name": "giveaways",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,14 +9,10 @@
     "fr": "Concours"
   },
   "description": {
-    "en": "Run giveaways with a join button, automatic winners and rerolls.",
-    "fr": "Lance des concours avec bouton de participation, gagnants automatiques et nouveau tirage."
+    "en": "Giveaways started from the panel: live card, bonus entries, role requirements, auto draw and reroll.",
+    "fr": "Concours lancés depuis le panneau : carte en direct, participations bonus, rôle requis, tirage auto et nouveau tirage."
   },
-  "commands": [
-    "/giveaway start",
-    "/giveaway end",
-    "/giveaway reroll"
-  ],
+  "commands": [],
   "botPermissions": [
     "Send Messages",
     "Embed Links"
@@ -24,14 +20,14 @@
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on.",
-      "Run /giveaway start with a prize and a duration like 2h or 3d."
+      "Install and restart the bot.",
+      "Turn the module on and set the defaults.",
+      "Press \"Start a giveaway\", fill the prize and duration, choose a channel."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module.",
-      "Lance /giveaway start avec un prix et une durée comme 2h ou 3d."
+      "Installe et redémarre le bot.",
+      "Active le module et règle les valeurs par défaut.",
+      "Appuie sur « Lancer un concours », remplis le prix et la durée, choisis un salon."
     ]
   }
 }

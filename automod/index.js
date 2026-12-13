@@ -18,6 +18,12 @@ export default ({ z, discord, tr }) => {
     }
     const words = cfg.words.split('\n').map((w) => w.trim()).filter(Boolean);
     if (words.length && new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${words.map(escapeRe).join('|')})(?=$|[^\\p{L}\\p{N}])`, 'iu').test(text)) return tr({ en: 'That word is not allowed here.', fr: "Ce mot n'est pas permis ici." });
+    if (cfg.maxCaps && text.length >= cfg.capsMinLength) {
+      const letters = text.replace(/[^\p{L}]/gu, '');
+      if (letters.length >= cfg.capsMinLength && (text.replace(/[^\p{Lu}]/gu, '').length / letters.length) * 100 >= cfg.maxCaps) return tr({ en: 'Too many capital letters.', fr: 'Trop de majuscules.' });
+    }
+    if (cfg.maxEmojis && (text.match(/\p{Extended_Pictographic}|<a?:\w+:\d+>/gu) ?? []).length > cfg.maxEmojis) return tr({ en: 'Too many emojis.', fr: "Trop d'émojis." });
+    if (cfg.blockRepeats && /(.)\1{9,}|\b(\S+)(?:\s+\2\b){4,}/iu.test(text)) return tr({ en: 'Do not repeat the same thing.', fr: 'Ne répète pas la même chose.' });
     if (cfg.maxMentions && m.mentions.users.size + m.mentions.roles.size > cfg.maxMentions) return tr({ en: 'Too many mentions.', fr: 'Trop de mentions.' });
     if (cfg.spamLimit) {
       const t = Date.now();
@@ -35,6 +41,12 @@ export default ({ z, discord, tr }) => {
       blockInvites: z.boolean().default(true),
       blockLinks: z.boolean().default(false),
       allowedDomains: z.string().max(500).default(''),
+      maxCaps: z.number().int().min(0).max(100).default(0),
+      capsMinLength: z.number().int().min(5).max(200).default(15),
+      maxEmojis: z.number().int().min(0).max(50).default(0),
+      blockRepeats: z.boolean().default(false),
+      ignoredChannels: z.array(snowflake).max(25).default([]),
+      warnPublic: z.boolean().default(true),
       maxMentions: z.number().int().min(0).max(50).default(6),
       spamLimit: z.number().int().min(0).max(30).default(0),
       timeoutMinutes: z.number().int().min(0).max(1440).default(0),
@@ -46,6 +58,12 @@ export default ({ z, discord, tr }) => {
       { key: 'blockInvites', type: 'bool', label: { en: 'Block Discord invite links', fr: "Bloquer les liens d'invitation Discord" } },
       { key: 'blockLinks', type: 'bool', label: { en: 'Block all links except the allowed domains', fr: 'Bloquer tous les liens sauf les domaines permis' } },
       { key: 'allowedDomains', type: 'text', label: { en: 'Allowed domains (comma separated)', fr: 'Domaines permis (séparés par des virgules)' } },
+      { key: 'maxCaps', type: 'number', label: { en: 'Max percentage of capital letters (0 = off)', fr: 'Pourcentage max de majuscules (0 = désactivé)' } },
+      { key: 'capsMinLength', type: 'number', label: { en: 'Only check messages with at least this many letters', fr: 'Vérifier seulement les messages avec au moins ce nombre de lettres' } },
+      { key: 'maxEmojis', type: 'number', label: { en: 'Max emojis per message (0 = off)', fr: "Émojis max par message (0 = désactivé)" } },
+      { key: 'blockRepeats', type: 'bool', label: { en: 'Block repeated characters or words', fr: 'Bloquer les caractères ou mots répétés' } },
+      { key: 'warnPublic', type: 'bool', label: { en: 'Tell the member in the channel (disappears after 6 s)', fr: 'Prévenir le membre dans le salon (disparaît après 6 s)' } },
+      { key: 'ignoredChannels', type: 'channels', label: { en: 'Channels AutoMod ignores', fr: 'Salons ignorés par AutoMod' } },
       { key: 'maxMentions', type: 'number', label: { en: 'Max mentions per message (0 = off)', fr: 'Mentions max par message (0 = désactivé)' }, min: 0, max: 50 },
       { key: 'spamLimit', type: 'number', label: { en: 'Max messages in 8 seconds (0 = off)', fr: 'Messages max en 8 secondes (0 = désactivé)' }, min: 0, max: 30 },
       { key: 'timeoutMinutes', type: 'number', label: { en: 'Timeout for the member, in minutes (0 = only delete)', fr: 'Mise en sourdine du membre, en minutes (0 = seulement supprimer)' }, min: 0, max: 1440 },
@@ -54,12 +72,12 @@ export default ({ z, discord, tr }) => {
     ],
     events: {
       async messageCreate({ cfg }, m) {
-        if (!m.guild || m.author.bot || !m.content || !m.member) return;
+        if (!m.guild || m.author.bot || !m.content || !m.member || cfg.ignoredChannels.includes(m.channelId)) return;
         if (m.member.permissions.has(PermissionFlagsBits.ManageMessages) || cfg.exemptRoles.some((r) => m.member.roles.cache.has(r))) return;
         const reason = violation(cfg, m);
         if (!reason) return;
         await m.delete().catch(() => {});
-        const note = await m.channel.send({ content: `<@${m.author.id}> ${reason}`, allowedMentions: { users: [m.author.id] } }).catch(() => null);
+        const note = !cfg.warnPublic ? null : await m.channel.send({ content: `<@${m.author.id}> ${reason}`, allowedMentions: { users: [m.author.id] } }).catch(() => null);
         if (note) setTimeout(() => note.delete().catch(() => {}), 6000);
         if (cfg.timeoutMinutes && m.member.moderatable) await m.member.timeout(cfg.timeoutMinutes * 60_000, 'AutoMod').catch(() => {});
         const log = cfg.logChannel && m.guild.channels.cache.get(cfg.logChannel);

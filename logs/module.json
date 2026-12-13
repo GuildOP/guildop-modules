@@ -1,6 +1,6 @@
 {
   "name": "logs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": 1,
   "category": "moderation",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Journaux"
   },
   "description": {
-    "en": "Writes deleted and edited messages, joins, leaves, nickname and role changes to a private channel.",
-    "fr": "Écrit les messages supprimés et modifiés, arrivées, départs, pseudos et rôles dans un salon privé."
+    "en": "Logs messages, members, roles, channels, bans, voice and threads in one channel.",
+    "fr": "Journalise messages, membres, rôles, salons, bannissements, vocal et fils dans un salon."
   },
   "commands": [],
   "botPermissions": [

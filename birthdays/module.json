@@ -1,6 +1,6 @@
 {
   "name": "birthdays",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,27 +9,25 @@
     "fr": "Anniversaires"
   },
   "description": {
-    "en": "Members save their birthday and the bot wishes them well on the day. Only day and month are stored.",
-    "fr": "Les membres enregistrent leur anniversaire et le bot le souhaite le jour même. Seuls le jour et le mois sont gardés."
+    "en": "Birthdays with a member panel, announcement card, birthday role for the day and a list of the next ones.",
+    "fr": "Anniversaires avec un panneau pour les membres, carte d'annonce, rôle d'anniversaire pour la journée et liste des prochains."
   },
-  "commands": [
-    "/birthday set",
-    "/birthday remove"
-  ],
+  "commands": [],
   "botPermissions": [
-    "Send Messages"
+    "Send Messages",
+    "Manage Roles"
   ],
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
+      "Install and restart the bot.",
       "Turn the module on, pick the channel and your time zone.",
-      "Members use /birthday set."
+      "Press \"Post the birthday panel\" so members can add theirs."
     ],
     "fr": [
-      "Installe et redémarre.",
+      "Installe et redémarre le bot.",
       "Active le module, choisis le salon et ton fuseau horaire.",
-      "Les membres utilisent /birthday set."
+      "Appuie sur « Publier le panneau d'anniversaires » pour que les membres ajoutent le leur."
     ]
   }
 }

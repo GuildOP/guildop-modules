@@ -1,6 +1,6 @@
 {
   "name": "reminders",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "utility",
   "author": "GuildOP",
@@ -9,24 +9,24 @@
     "fr": "Rappels"
   },
   "description": {
-    "en": "Members set personal reminders with /remind 2h text. Up to 20 each.",
-    "fr": "Les membres créent des rappels avec /remind 2h texte. Jusqu'à 20 chacun."
+    "en": "Members set reminders from a panel button. Delivered in the channel or by private message.",
+    "fr": "Les membres créent des rappels avec un bouton du panneau. Livrés dans le salon ou en message privé."
   },
-  "commands": [
-    "/remind"
-  ],
+  "commands": [],
   "botPermissions": [
     "Send Messages"
   ],
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on. No settings."
+      "Install and restart the bot.",
+      "Turn the module on.",
+      "Press \"Post the reminders panel\" and choose a channel."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module. Aucun réglage."
+      "Installe et redémarre le bot.",
+      "Active le module.",
+      "Appuie sur « Publier le panneau de rappels » et choisis un salon."
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "polls",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,13 +9,10 @@
     "fr": "Sondages"
   },
   "description": {
-    "en": "Create polls with up to 5 options. Members vote with buttons and results update live.",
-    "fr": "Crée des sondages jusqu'à 5 options. Les membres votent avec des boutons et les résultats se mettent à jour."
+    "en": "Polls created from the panel with live result bars, multiple choices and automatic closing.",
+    "fr": "Sondages créés depuis le panneau avec barres de résultats en direct, choix multiples et fermeture automatique."
   },
-  "commands": [
-    "/poll create",
-    "/poll end"
-  ],
+  "commands": [],
   "botPermissions": [
     "Send Messages",
     "Embed Links"
@@ -23,14 +20,14 @@
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on.",
-      "Type /poll create in any channel."
+      "Install and restart the bot.",
+      "Turn the module on and set the voting rules.",
+      "Press \"Create a poll\", write the question and options, choose a channel."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module.",
-      "Tape /poll create dans un salon."
+      "Installe et redémarre le bot.",
+      "Active le module et règle les règles de vote.",
+      "Appuie sur « Créer un sondage », écris la question et les options, choisis un salon."
     ]
   }
 }

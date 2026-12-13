@@ -1,6 +1,6 @@
 {
   "name": "rolebuttons",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "utility",
   "author": "GuildOP",
@@ -9,26 +9,25 @@
     "fr": "Boutons de rôles"
   },
   "description": {
-    "en": "Post a panel where members get or remove roles with one button.",
-    "fr": "Poste un panneau où les membres prennent ou retirent des rôles en un clic."
+    "en": "Role panels with buttons or a dropdown, several panels, exclusive mode and descriptions. Built entirely in the panel.",
+    "fr": "Panneaux de rôles avec boutons ou menu déroulant, plusieurs panneaux, mode exclusif et descriptions. Tout se construit dans le panneau."
   },
-  "commands": [
-    "/rolepanel"
-  ],
+  "commands": [],
   "botPermissions": [
-    "Manage Roles"
+    "Manage Roles",
+    "Send Messages"
   ],
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on and put the bot role above the roles you hand out.",
-      "Run /rolepanel with a title and up to 5 roles."
+      "Install and restart the bot.",
+      "Turn the module on, add a role panel and its roles.",
+      "Save, then press \"Post a role panel\" and choose a channel."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module et place le rôle du bot au-dessus des rôles distribués.",
-      "Lance /rolepanel avec un titre et jusqu'à 5 rôles."
+      "Installe et redémarre le bot.",
+      "Active le module, ajoute un panneau de rôles et ses rôles.",
+      "Enregistre, puis appuie sur « Publier un panneau de rôles » et choisis un salon."
     ]
   }
 }

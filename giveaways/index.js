@@ -1,86 +1,158 @@
-export default ({ z, discord, client, db, tr }) => {
-  const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = discord;
+export default ({ z, client, db, tr, v2, discord }) => {
+  if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
+  const { PermissionFlagsBits: P } = discord;
+  const snowflake = z.string().regex(/^\d{17,20}$/);
+  const T = (en, fr) => tr({ en, fr });
   const UNITS = { s: 1, m: 60, h: 3600, d: 86400, w: 604800 };
   const now = () => Math.floor(Date.now() / 1000);
   const parse = (text) => {
-    const clean = text.toLowerCase().replace(/\s+/g, '');
+    const clean = String(text).toLowerCase().replace(/\s+/g, '');
     const parts = [...clean.matchAll(/(\d+)([smhdw])/g)];
     if (!parts.length || parts.map((p) => p[0]).join('') !== clean) return null;
     const total = parts.reduce((sum, [, n, u]) => sum + Number(n) * UNITS[u], 0);
     return total >= 30 && total <= 90 * 86400 ? total : null;
   };
-  const entries = (id) => db.get('SELECT COUNT(*) AS n FROM giveaway_entries WHERE giveaway_id = ?', id).n;
-  const winnersLine = (ids) => (ids.length ? ids.map((u) => `<@${u}>`).join(', ') : tr({ en: 'nobody', fr: 'personne' }));
+  const count = (id) => db.get('SELECT COUNT(*) AS n FROM giveaway_entries WHERE giveaway_id = ?', id).n;
+  const names = (ids) => (ids.length ? ids.map((u) => `<@${u}>`).join(', ') : T('nobody', 'personne'));
+  const emo = (s) => (s && (/^<a?:\w+:\d+>$/.test(s) || /[^\x00-\x7f]/.test(s)) ? s : undefined);
 
-  const render = (g, winners = null) => {
+  function render(g, cfg, winners = null) {
     const ended = !!g.ended;
-    const embed = new EmbedBuilder().setColor(ended ? 0x80848e : 0xf0b232).setTitle(`🎉 ${g.prize}`)
-      .setDescription(ended ? `${tr({ en: 'Winner(s)', fr: 'Gagnant(s)' })}: ${winnersLine(winners ?? JSON.parse(g.winner_ids))}`
-        : `${tr({ en: 'Ends', fr: 'Fin' })} <t:${g.ends_at}:R> · ${g.winners} ${tr({ en: 'winner(s)', fr: 'gagnant(s)' })}\n${tr({ en: 'Press the button to enter.', fr: 'Appuie sur le bouton pour participer.' })}`)
-      .setFooter({ text: `${entries(g.id)} ${tr({ en: 'entries', fr: 'participations' })}` });
-    const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`giveaways:enter:${g.id}`).setLabel(tr({ en: 'Enter', fr: 'Participer' })).setEmoji('🎉').setStyle(ButtonStyle.Success).setDisabled(ended));
-    return { embeds: [embed], components: [row] };
-  };
+    const extra = JSON.parse(g.rules || '{}');
+    const rules = [
+      extra.roles?.length ? `🔒 ${T('Required role', 'Rôle requis')}: ${extra.roles.map((r) => `<@&${r}>`).join(' ')}` : null,
+      extra.hostId ? `${T('Hosted by', 'Organisé par')} <@${extra.hostId}>` : null,
+    ].filter(Boolean).join('\n');
+    const body = ended
+      ? `**${T('Winner(s)', 'Gagnant(s)')}:** ${names(winners ?? JSON.parse(g.winner_ids))}`
+      : `**${T('Ends', 'Fin')}** <t:${g.ends_at}:R> (<t:${g.ends_at}:f>)\n**${T('Winners', 'Gagnants')}:** ${g.winners}`;
+    const parts = [
+      v2.text(`## ${cfg.emoji} ${g.prize}`), v2.text(body), rules ? v2.text(rules) : null, v2.sep(),
+      v2.text(`**${count(g.id)}** ${T('entries', 'participations')}${ended ? ` · ${T('ended', 'terminé')}` : ''}`),
+      v2.row(
+        v2.button(`giveaways:enter:${g.id}`, ended ? T('Ended', 'Terminé') : cfg.buttonLabel, ended ? 'secondary' : 'success', emo(cfg.emoji)).setDisabled(ended),
+        v2.button(`giveaways:manage:${g.id}`, T('Manage', 'Gérer'), 'secondary', '⚙️'),
+      ),
+    ];
+    return v2.msg(v2.card({ color: ended ? 0x80848e : v2.hex(cfg.color, 0xf0b232), parts }));
+  }
 
-  async function finish(g, announce = true) {
+  async function finish(g, cfg, announce = true) {
     const guild = client.guilds.cache.get(g.guild_id);
-    const pool = db.all('SELECT user_id FROM giveaway_entries WHERE giveaway_id = ?', g.id).map((r) => r.user_id).filter((u) => guild?.members.cache.has(u));
+    const extra = JSON.parse(g.rules || '{}');
+    const pool = db.all('SELECT user_id FROM giveaway_entries WHERE giveaway_id = ?', g.id).map((r) => r.user_id)
+      .filter((u) => guild?.members.cache.has(u) && (!extra.roles?.length || extra.roles.some((r) => guild.members.cache.get(u).roles.cache.has(r))));
+    // Members with a bonus role get extra tickets in the draw.
+    const tickets = pool.flatMap((u) => Array(1 + (cfg.bonusRoles.some((r) => guild.members.cache.get(u)?.roles.cache.has(r)) ? cfg.bonusEntries : 0)).fill(u));
     const picked = [];
-    while (picked.length < g.winners && pool.length) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    while (picked.length < g.winners && tickets.length) {
+      const w = tickets[Math.floor(Math.random() * tickets.length)];
+      picked.push(w);
+      for (let n = tickets.length - 1; n >= 0; n--) if (tickets[n] === w) tickets.splice(n, 1);
+    }
     db.run('UPDATE giveaways SET ended = 1, winner_ids = ? WHERE id = ?', JSON.stringify(picked), g.id);
     const channel = guild?.channels.cache.get(g.channel_id);
     const msg = await channel?.messages.fetch(g.message_id).catch(() => null);
-    await msg?.edit(render({ ...g, ended: 1 }, picked));
-    if (announce && channel) await channel.send({ content: `🎉 ${tr({ en: 'Congratulations', fr: 'Félicitations' })} ${winnersLine(picked)}! **${g.prize}**`, allowedMentions: { users: picked } });
+    await msg?.edit(render({ ...g, ended: 1 }, cfg, picked));
+    if (announce && channel) {
+      const text = picked.length ? `🎉 ${T('Congratulations', 'Félicitations')} ${names(picked)}! **${g.prize}**` : `😕 ${T('Nobody entered', "Personne n'a participé")}: **${g.prize}**`;
+      await channel.send({ ...v2.msg(v2.card({ color: 0xf0b232, parts: [v2.text(text), msg ? v2.row(v2.button(msg.url, T('Giveaway', 'Concours'))) : null] }), { users: picked }) });
+    }
+    if (cfg.dmWinners) for (const id of picked) (await client.users.fetch(id).catch(() => null))?.send(`🎉 ${T('You won', 'Tu as gagné')} **${g.prize}** — ${guild?.name ?? ''}`).catch(() => {});
     return picked;
   }
 
+  async function manage(i, cfg, g) {
+    if (!i.member.permissions.has(P.ManageGuild)) return i.reply({ content: T('Only staff can manage giveaways.', 'Seul le personnel peut gérer les concours.'), flags: 64 });
+    const parts = [
+      v2.text(`### ⚙️ ${g.prize}\n${count(g.id)} ${T('entries', 'participations')} · ${g.ended ? T('ended', 'terminé') : T('running', 'en cours')}`),
+      v2.row(g.ended
+        ? [v2.button(`giveaways:reroll:${g.id}`, T('Reroll winners', 'Nouveau tirage'), 'primary', '🔁')]
+        : [v2.button(`giveaways:end:${g.id}`, T('End now', 'Terminer maintenant'), 'danger', '⏹️'), v2.button(`giveaways:cancel:${g.id}`, T('Cancel (no winner)', 'Annuler (sans gagnant)'), 'secondary', '🗑️')]),
+    ];
+    return i.reply(v2.msg(v2.card({ parts }), { ephemeral: true }));
+  }
+
   return {
-    schema: z.object({}),
-    fields: [],
-    migrations: [`
-      CREATE TABLE giveaways (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, message_id TEXT, prize TEXT NOT NULL, winners INTEGER NOT NULL, ends_at INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0, winner_ids TEXT NOT NULL DEFAULT '[]');
-      CREATE TABLE giveaway_entries (giveaway_id INTEGER NOT NULL, user_id TEXT NOT NULL, PRIMARY KEY (giveaway_id, user_id));
-    `],
-    commands: [{
-      data: new SlashCommandBuilder().setName('giveaway').setDescription('Giveaways').setDescriptionLocalizations({ fr: 'Concours' })
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild).setContexts(0)
-        .addSubcommand((s) => s.setName('start').setDescription('Start a giveaway')
-          .addStringOption((o) => o.setName('prize').setDescription('Prize').setMaxLength(200).setRequired(true))
-          .addStringOption((o) => o.setName('duration').setDescription('Like 30m, 2h or 3d').setRequired(true))
-          .addIntegerOption((o) => o.setName('winners').setDescription('Number of winners').setMinValue(1).setMaxValue(10)))
-        .addSubcommand((s) => s.setName('end').setDescription('End a giveaway now').addIntegerOption((o) => o.setName('id').setDescription('Giveaway number').setRequired(true)))
-        .addSubcommand((s) => s.setName('reroll').setDescription('Pick new winners').addIntegerOption((o) => o.setName('id').setDescription('Giveaway number').setRequired(true))),
-      async execute(i) {
-        const sub = i.options.getSubcommand();
-        if (sub === 'start') {
-          const seconds = parse(i.options.getString('duration'));
-          if (!seconds) return i.reply({ content: tr({ en: 'Use a duration like 30m, 2h or 3d (30 seconds to 90 days).', fr: 'Utilise une durée comme 30m, 2h ou 3d (30 secondes à 90 jours).' }), flags: 64 });
-          const id = Number(db.run('INSERT INTO giveaways (guild_id, channel_id, prize, winners, ends_at) VALUES (?, ?, ?, ?, ?)', i.guildId, i.channelId, i.options.getString('prize'), i.options.getInteger('winners') ?? 1, now() + seconds).lastInsertRowid);
-          const msg = await i.channel.send(render(db.get('SELECT * FROM giveaways WHERE id = ?', id)));
-          db.run('UPDATE giveaways SET message_id = ? WHERE id = ?', msg.id, id);
-          return i.reply({ content: `✅ #${id}`, flags: 64 });
-        }
-        const g = db.get('SELECT * FROM giveaways WHERE id = ? AND guild_id = ?', i.options.getInteger('id'), i.guildId);
-        if (!g) return i.reply({ content: tr({ en: 'Unknown giveaway.', fr: 'Concours inconnu.' }), flags: 64 });
-        if (sub === 'end' && g.ended) return i.reply({ content: tr({ en: 'Already ended. Use reroll.', fr: 'Déjà terminé. Utilise reroll.' }), flags: 64 });
-        if (sub === 'reroll' && !g.ended) return i.reply({ content: tr({ en: 'Not ended yet.', fr: 'Pas encore terminé.' }), flags: 64 });
-        await i.deferReply({ flags: 64 });
-        await finish(g);
-        await i.editReply('✅');
+    schema: z.object({
+      color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#f0b232'),
+      emoji: z.string().max(40).default('🎉'),
+      buttonLabel: z.string().max(80).default('Enter'),
+      defaultWinners: z.number().int().min(1).max(20).default(1),
+      defaultDuration: z.string().max(20).default('1d'),
+      pingRole: snowflake.nullable().default(null),
+      dmWinners: z.boolean().default(true),
+      bonusRoles: z.array(snowflake).max(10).default([]),
+      bonusEntries: z.number().int().min(1).max(10).default(1),
+    }),
+    fields: [
+      { type: 'group', label: { en: 'Look', fr: 'Apparence' } },
+      { key: 'color', type: 'color', label: { en: 'Card color', fr: 'Couleur de la carte' } },
+      { key: 'emoji', type: 'text', label: { en: 'Emoji', fr: 'Émoji' } },
+      { key: 'buttonLabel', type: 'text', label: { en: 'Button text', fr: 'Texte du bouton' } },
+      { type: 'group', label: { en: 'Defaults', fr: 'Valeurs par défaut' } },
+      { key: 'defaultWinners', type: 'number', label: { en: 'Number of winners', fr: 'Nombre de gagnants' } },
+      { key: 'defaultDuration', type: 'text', label: { en: 'Duration (30m, 2h, 3d, 1w)', fr: 'Durée (30m, 2h, 3d, 1w)' } },
+      { key: 'pingRole', type: 'role', label: { en: 'Role to ping when a giveaway starts', fr: 'Rôle à mentionner au lancement' } },
+      { key: 'dmWinners', type: 'bool', label: { en: 'Message the winners privately', fr: 'Écrire aux gagnants en privé' } },
+      { type: 'group', label: { en: 'Bonus entries', fr: 'Participations bonus' } },
+      { key: 'bonusRoles', type: 'roles', label: { en: 'Roles with more chances (boosters, supporters...)', fr: 'Rôles avec plus de chances (boosters, soutiens...)' } },
+      { key: 'bonusEntries', type: 'number', label: { en: 'Extra entries for those roles', fr: 'Participations en plus pour ces rôles' } },
+    ],
+    actions: [{
+      key: 'start',
+      channel: true,
+      label: { en: 'Start a giveaway', fr: 'Lancer un concours' },
+      help: { en: 'Posts the giveaway in the channel. Members enter with the button; staff manage it with the ⚙️ button (end, reroll, cancel).', fr: 'Publie le concours dans le salon. Les membres participent avec le bouton ; le personnel le gère avec le bouton ⚙️ (terminer, nouveau tirage, annuler).' },
+      fields: [
+        { key: 'prize', type: 'text', label: { en: 'Prize', fr: 'Prix' } },
+        { key: 'duration', type: 'text', label: { en: 'Duration (empty = default)', fr: 'Durée (vide = défaut)' } },
+        { key: 'winners', type: 'number', label: { en: 'Winners (0 = default)', fr: 'Gagnants (0 = défaut)' } },
+        { key: 'roles', type: 'roles', label: { en: 'Only members with one of these roles can win (optional)', fr: 'Seuls les membres avec un de ces rôles peuvent gagner (optionnel)' } },
+      ],
+      async run({ cfg, guild, channel, body }) {
+        const prize = String(body.prize ?? '').trim().slice(0, 200);
+        if (!prize) throw Object.assign(new Error(T('Write the prize.', 'Écris le prix.')), { code: 400 });
+        const seconds = parse(body.duration || cfg.defaultDuration);
+        if (!seconds) throw Object.assign(new Error(T('Use a duration like 30m, 2h or 3d (30 seconds to 90 days).', 'Utilise une durée comme 30m, 2h ou 3d (30 secondes à 90 jours).')), { code: 400 });
+        const winners = Math.min(20, Math.max(1, Number(body.winners) || cfg.defaultWinners));
+        const roles = Array.isArray(body.roles) ? body.roles.filter((r) => /^\d{17,20}$/.test(r)).slice(0, 5) : [];
+        const id = Number(db.run('INSERT INTO giveaways (guild_id, channel_id, prize, winners, ends_at, rules) VALUES (?, ?, ?, ?, ?, ?)', guild.id, channel.id, prize, winners, now() + seconds, JSON.stringify({ roles })).lastInsertRowid);
+        const msg = await channel.send(render(db.get('SELECT * FROM giveaways WHERE id = ?', id), cfg));
+        db.run('UPDATE giveaways SET message_id = ? WHERE id = ?', msg.id, id);
+        if (cfg.pingRole) await channel.send({ content: `<@&${cfg.pingRole}>`, allowedMentions: { roles: [cfg.pingRole] } }).then((m) => setTimeout(() => m.delete().catch(() => {}), 2000)).catch(() => {});
+        return { message: `#${id} → #${channel.name}` };
       },
     }],
-    async interactions(i, { args }) {
-      if (args[0] !== 'enter') return;
+    migrations: [
+      `CREATE TABLE giveaways (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, message_id TEXT, prize TEXT NOT NULL, winners INTEGER NOT NULL, ends_at INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0, winner_ids TEXT NOT NULL DEFAULT '[]');
+       CREATE TABLE giveaway_entries (giveaway_id INTEGER NOT NULL, user_id TEXT NOT NULL, PRIMARY KEY (giveaway_id, user_id));`,
+      "ALTER TABLE giveaways ADD COLUMN rules TEXT NOT NULL DEFAULT '{}';",
+    ],
+    async interactions(i, { cfg, args }) {
       const g = db.get('SELECT * FROM giveaways WHERE id = ? AND guild_id = ?', Number(args[1]), i.guildId);
-      if (!g || g.ended) return i.reply({ content: tr({ en: 'This giveaway is over.', fr: 'Ce concours est terminé.' }), flags: 64 });
-      db.run('INSERT OR IGNORE INTO giveaway_entries (giveaway_id, user_id) VALUES (?, ?)', g.id, i.user.id);
-      await i.update(render(g));
+      if (!g) return i.reply({ content: T('Unknown giveaway.', 'Concours inconnu.'), flags: 64 });
+      if (args[0] === 'manage') return manage(i, cfg, g);
+      if (args[0] === 'enter') {
+        if (g.ended) return i.reply({ content: T('This giveaway is over.', 'Ce concours est terminé.'), flags: 64 });
+        const rules = JSON.parse(g.rules || '{}');
+        if (rules.roles?.length && !rules.roles.some((r) => i.member.roles.cache.has(r))) return i.reply({ content: T('You need a specific role to enter.', 'Il faut un rôle précis pour participer.'), flags: 64 });
+        db.run('INSERT OR IGNORE INTO giveaway_entries (giveaway_id, user_id) VALUES (?, ?)', g.id, i.user.id);
+        return i.update(render(g, cfg));
+      }
+      if (!i.member.permissions.has(P.ManageGuild)) return i.reply({ content: T('Only staff can do that.', 'Réservé au personnel.'), flags: 64 });
+      if (args[0] === 'end' && !g.ended) { await i.update(v2.msg(v2.card({ parts: [v2.text('…')] }), { ephemeral: true })); await finish(g, cfg); return; }
+      if (args[0] === 'reroll' && g.ended) { await i.update(v2.msg(v2.card({ parts: [v2.text('…')] }), { ephemeral: true })); await finish({ ...g, ended: 0 }, cfg); return; }
+      if (args[0] === 'cancel' && !g.ended) {
+        db.run('UPDATE giveaways SET ended = 1 WHERE id = ?', g.id);
+        await client.guilds.cache.get(g.guild_id)?.channels.cache.get(g.channel_id)?.messages.delete(g.message_id).catch(() => {});
+        return i.update(v2.msg(v2.card({ parts: [v2.text(T('Giveaway cancelled.', 'Concours annulé.'))] }), { ephemeral: true }));
+      }
     },
     jobs: [{
       every: 15_000,
-      async run({ guildId }) {
-        for (const g of db.all('SELECT * FROM giveaways WHERE guild_id = ? AND ended = 0 AND ends_at <= ?', guildId, now())) await finish(g);
+      async run({ cfg, guildId }) {
+        for (const g of db.all('SELECT * FROM giveaways WHERE guild_id = ? AND ended = 0 AND ends_at <= ?', guildId, now())) await finish(g, cfg);
       },
     }],
   };

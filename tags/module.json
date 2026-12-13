@@ -1,6 +1,6 @@
 {
   "name": "tags",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "utility",
   "author": "GuildOP",
@@ -9,24 +9,24 @@
     "fr": "Étiquettes (FAQ)"
   },
   "description": {
-    "en": "Saved answers members can call with /tag name. Great for rules, links and common questions.",
-    "fr": "Réponses enregistrées que les membres appellent avec /tag nom. Idéal pour règles, liens et questions fréquentes."
+    "en": "A FAQ panel: questions and answers with images, shown as a dropdown or buttons. Only the asker sees the answer.",
+    "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant ou en boutons. Seul celui qui demande voit la réponse."
   },
-  "commands": [
-    "/tag"
-  ],
+  "commands": [],
   "botPermissions": [
     "Send Messages"
   ],
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on and write your answers, one per line: name = text."
+      "Install and restart the bot.",
+      "Turn the module on and add your answers.",
+      "Save, then press \"Post the FAQ panel\" and choose a channel."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module et écris tes réponses, une par ligne : nom = texte."
+      "Installe et redémarre le bot.",
+      "Active le module et ajoute tes réponses.",
+      "Enregistre, puis appuie sur « Publier le panneau FAQ » et choisis un salon."
     ]
   }
 }

@@ -1,7 +1,7 @@
 [
   {
     "name": "automod",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -10,8 +10,8 @@
       "fr": "AutoMod"
     },
     "description": {
-      "en": "Deletes messages with blocked words, invite links, unwanted links, mention floods or spam, and can time the member out.",
-      "fr": "Supprime les messages avec mots bloqués, liens d'invitation, liens indésirables, abus de mentions ou pourriel, et peut mettre le membre en sourdine."
+      "en": "Deletes messages with blocked words, invites, links, too many mentions, capitals or emojis, repeats or spam, and can time the member out.",
+      "fr": "Supprime les messages avec mots bloqués, invitations, liens, trop de mentions, majuscules ou émojis, répétitions ou pourriel, et peut mettre le membre en sourdine."
     },
     "commands": [],
     "botPermissions": [
@@ -37,7 +37,7 @@
   },
   {
     "name": "birthdays",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -46,33 +46,31 @@
       "fr": "Anniversaires"
     },
     "description": {
-      "en": "Members save their birthday and the bot wishes them well on the day. Only day and month are stored.",
-      "fr": "Les membres enregistrent leur anniversaire et le bot le souhaite le jour même. Seuls le jour et le mois sont gardés."
+      "en": "Birthdays with a member panel, announcement card, birthday role for the day and a list of the next ones.",
+      "fr": "Anniversaires avec un panneau pour les membres, carte d'annonce, rôle d'anniversaire pour la journée et liste des prochains."
     },
-    "commands": [
-      "/birthday set",
-      "/birthday remove"
-    ],
+    "commands": [],
     "botPermissions": [
-      "Send Messages"
+      "Send Messages",
+      "Manage Roles"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
+        "Install and restart the bot.",
         "Turn the module on, pick the channel and your time zone.",
-        "Members use /birthday set."
+        "Press \"Post the birthday panel\" so members can add theirs."
       ],
       "fr": [
-        "Installe et redémarre.",
+        "Installe et redémarre le bot.",
         "Active le module, choisis le salon et ton fuseau horaire.",
-        "Les membres utilisent /birthday set."
+        "Appuie sur « Publier le panneau d'anniversaires » pour que les membres ajoutent le leur."
       ]
     }
   },
   {
     "name": "giveaways",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -81,14 +79,10 @@
       "fr": "Concours"
     },
     "description": {
-      "en": "Run giveaways with a join button, automatic winners and rerolls.",
-      "fr": "Lance des concours avec bouton de participation, gagnants automatiques et nouveau tirage."
+      "en": "Giveaways started from the panel: live card, bonus entries, role requirements, auto draw and reroll.",
+      "fr": "Concours lancés depuis le panneau : carte en direct, participations bonus, rôle requis, tirage auto et nouveau tirage."
     },
-    "commands": [
-      "/giveaway start",
-      "/giveaway end",
-      "/giveaway reroll"
-    ],
+    "commands": [],
     "botPermissions": [
       "Send Messages",
       "Embed Links"
@@ -96,20 +90,20 @@
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on.",
-        "Run /giveaway start with a prize and a duration like 2h or 3d."
+        "Install and restart the bot.",
+        "Turn the module on and set the defaults.",
+        "Press \"Start a giveaway\", fill the prize and duration, choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module.",
-        "Lance /giveaway start avec un prix et une durée comme 2h ou 3d."
+        "Installe et redémarre le bot.",
+        "Active le module et règle les valeurs par défaut.",
+        "Appuie sur « Lancer un concours », remplis le prix et la durée, choisis un salon."
       ]
     }
   },
   {
     "name": "logs",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -118,8 +112,8 @@
       "fr": "Journaux"
     },
     "description": {
-      "en": "Writes deleted and edited messages, joins, leaves, nickname and role changes to a private channel.",
-      "fr": "Écrit les messages supprimés et modifiés, arrivées, départs, pseudos et rôles dans un salon privé."
+      "en": "Logs messages, members, roles, channels, bans, voice and threads in one channel.",
+      "fr": "Journalise messages, membres, rôles, salons, bannissements, vocal et fils dans un salon."
     },
     "commands": [],
     "botPermissions": [
@@ -145,7 +139,7 @@
   },
   {
     "name": "polls",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -154,13 +148,10 @@
       "fr": "Sondages"
     },
     "description": {
-      "en": "Create polls with up to 5 options. Members vote with buttons and results update live.",
-      "fr": "Crée des sondages jusqu'à 5 options. Les membres votent avec des boutons et les résultats se mettent à jour."
+      "en": "Polls created from the panel with live result bars, multiple choices and automatic closing.",
+      "fr": "Sondages créés depuis le panneau avec barres de résultats en direct, choix multiples et fermeture automatique."
     },
-    "commands": [
-      "/poll create",
-      "/poll end"
-    ],
+    "commands": [],
     "botPermissions": [
       "Send Messages",
       "Embed Links"
@@ -168,20 +159,20 @@
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on.",
-        "Type /poll create in any channel."
+        "Install and restart the bot.",
+        "Turn the module on and set the voting rules.",
+        "Press \"Create a poll\", write the question and options, choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module.",
-        "Tape /poll create dans un salon."
+        "Installe et redémarre le bot.",
+        "Active le module et règle les règles de vote.",
+        "Appuie sur « Créer un sondage », écris la question et les options, choisis un salon."
       ]
     }
   },
   {
     "name": "reminders",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -190,30 +181,30 @@
       "fr": "Rappels"
     },
     "description": {
-      "en": "Members set personal reminders with /remind 2h text. Up to 20 each.",
-      "fr": "Les membres créent des rappels avec /remind 2h texte. Jusqu'à 20 chacun."
+      "en": "Members set reminders from a panel button. Delivered in the channel or by private message.",
+      "fr": "Les membres créent des rappels avec un bouton du panneau. Livrés dans le salon ou en message privé."
     },
-    "commands": [
-      "/remind"
-    ],
+    "commands": [],
     "botPermissions": [
       "Send Messages"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on. No settings."
+        "Install and restart the bot.",
+        "Turn the module on.",
+        "Press \"Post the reminders panel\" and choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module. Aucun réglage."
+        "Installe et redémarre le bot.",
+        "Active le module.",
+        "Appuie sur « Publier le panneau de rappels » et choisis un salon."
       ]
     }
   },
   {
     "name": "rolebuttons",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -222,32 +213,31 @@
       "fr": "Boutons de rôles"
     },
     "description": {
-      "en": "Post a panel where members get or remove roles with one button.",
-      "fr": "Poste un panneau où les membres prennent ou retirent des rôles en un clic."
+      "en": "Role panels with buttons or a dropdown, several panels, exclusive mode and descriptions. Built entirely in the panel.",
+      "fr": "Panneaux de rôles avec boutons ou menu déroulant, plusieurs panneaux, mode exclusif et descriptions. Tout se construit dans le panneau."
     },
-    "commands": [
-      "/rolepanel"
-    ],
+    "commands": [],
     "botPermissions": [
-      "Manage Roles"
+      "Manage Roles",
+      "Send Messages"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on and put the bot role above the roles you hand out.",
-        "Run /rolepanel with a title and up to 5 roles."
+        "Install and restart the bot.",
+        "Turn the module on, add a role panel and its roles.",
+        "Save, then press \"Post a role panel\" and choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module et place le rôle du bot au-dessus des rôles distribués.",
-        "Lance /rolepanel avec un titre et jusqu'à 5 rôles."
+        "Installe et redémarre le bot.",
+        "Active le module, ajoute un panneau de rôles et ses rôles.",
+        "Enregistre, puis appuie sur « Publier un panneau de rôles » et choisis un salon."
       ]
     }
   },
   {
     "name": "starboard",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -282,7 +272,7 @@
   },
   {
     "name": "suggestions",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -291,14 +281,10 @@
       "fr": "Suggestions"
     },
     "description": {
-      "en": "Members suggest ideas with /suggest, everyone votes with buttons, staff approve or deny.",
-      "fr": "Les membres proposent des idées avec /suggest, tout le monde vote avec des boutons, le personnel approuve ou refuse."
+      "en": "Suggestions with a form button, live votes, staff review buttons, threads and result channel.",
+      "fr": "Suggestions avec bouton de formulaire, votes en direct, boutons de traitement pour le personnel, fils et salon des résultats."
     },
-    "commands": [
-      "/suggest",
-      "/suggestion approve",
-      "/suggestion deny"
-    ],
+    "commands": [],
     "botPermissions": [
       "View Channel",
       "Send Messages",
@@ -307,20 +293,20 @@
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
+        "Install and restart the bot.",
         "Turn the module on and pick the suggestions channel.",
-        "Members type /suggest. Staff use /suggestion approve or /suggestion deny with the suggestion number."
+        "Press \"Post the suggestion button\" in a public channel."
       ],
       "fr": [
-        "Installe et redémarre.",
+        "Installe et redémarre le bot.",
         "Active le module et choisis le salon des suggestions.",
-        "Les membres tapent /suggest. Le personnel utilise /suggestion approve ou /suggestion deny avec le numéro."
+        "Appuie sur « Publier le bouton de suggestion » dans un salon public."
       ]
     }
   },
   {
     "name": "tags",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -329,30 +315,30 @@
       "fr": "Étiquettes (FAQ)"
     },
     "description": {
-      "en": "Saved answers members can call with /tag name. Great for rules, links and common questions.",
-      "fr": "Réponses enregistrées que les membres appellent avec /tag nom. Idéal pour règles, liens et questions fréquentes."
+      "en": "A FAQ panel: questions and answers with images, shown as a dropdown or buttons. Only the asker sees the answer.",
+      "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant ou en boutons. Seul celui qui demande voit la réponse."
     },
-    "commands": [
-      "/tag"
-    ],
+    "commands": [],
     "botPermissions": [
       "Send Messages"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on and write your answers, one per line: name = text."
+        "Install and restart the bot.",
+        "Turn the module on and add your answers.",
+        "Save, then press \"Post the FAQ panel\" and choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module et écris tes réponses, une par ligne : nom = texte."
+        "Installe et redémarre le bot.",
+        "Active le module et ajoute tes réponses.",
+        "Enregistre, puis appuie sur « Publier le panneau FAQ » et choisis un salon."
       ]
     }
   },
   {
     "name": "tickets",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "support",
     "author": "GuildOP",
@@ -361,35 +347,34 @@
       "fr": "Tickets"
     },
     "description": {
-      "en": "A button opens a private channel with the staff. Closing deletes the channel. Nothing is saved.",
-      "fr": "Un bouton ouvre un salon privé avec le personnel. La fermeture supprime le salon. Rien n'est conservé."
+      "en": "Support tickets with types, questions, claim, priority, transcripts and auto-close. Everything is set from the panel.",
+      "fr": "Tickets de support avec types, questions, prise en charge, priorité, transcriptions et fermeture auto. Tout se règle depuis le panneau."
     },
-    "commands": [
-      "/ticketpanel"
-    ],
+    "commands": [],
     "botPermissions": [
       "Manage Channels",
       "View Channel",
       "Send Messages",
-      "Embed Links"
+      "Manage Messages",
+      "Attach Files"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on, pick a category and the staff roles.",
-        "Run /ticketpanel in the channel where members should see the button."
+        "Install and restart the bot.",
+        "Turn the module on, pick a category, the staff roles and the ticket types.",
+        "Press \"Post the ticket panel\", choose a channel and publish."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module, choisis une catégorie et les rôles du personnel.",
-        "Lance /ticketpanel dans le salon où les membres verront le bouton."
+        "Installe et redémarre le bot.",
+        "Active le module, choisis une catégorie, les rôles du personnel et les types de ticket.",
+        "Appuie sur « Publier le panneau de tickets », choisis un salon et publie."
       ]
     }
   },
   {
     "name": "verification",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -398,28 +383,26 @@
       "fr": "Vérification"
     },
     "description": {
-      "en": "A button that gives a role to new members, with an optional minimum account age.",
-      "fr": "Un bouton qui donne un rôle aux nouveaux membres, avec un âge de compte minimum optionnel."
+      "en": "A verification panel with one-click or small-sum check, account age rule, logs and optional removal of members who never verify.",
+      "fr": "Un panneau de vérification en un clic ou avec un petit calcul, âge de compte minimum, journal et expulsion facultative des non-vérifiés."
     },
-    "commands": [
-      "/verifypanel"
-    ],
+    "commands": [],
     "botPermissions": [
       "Manage Roles",
       "Send Messages",
-      "Embed Links"
+      "Kick Members"
     ],
     "intents": [],
     "setup": {
       "en": [
-        "Install and restart.",
-        "Turn the module on, pick the role to give (and one to remove).",
-        "Run /verifypanel in your welcome channel. Put the bot role above the roles it gives."
+        "Install and restart the bot.",
+        "Turn the module on and pick the verified role.",
+        "Press \"Post the verification panel\" and choose a channel."
       ],
       "fr": [
-        "Installe et redémarre.",
-        "Active le module, choisis le rôle à donner (et un à retirer).",
-        "Lance /verifypanel dans ton salon de bienvenue. Place le rôle du bot au-dessus des rôles donnés."
+        "Installe et redémarre le bot.",
+        "Active le module et choisis le rôle vérifié.",
+        "Appuie sur « Publier le panneau de vérification » et choisis un salon."
       ]
     }
   }

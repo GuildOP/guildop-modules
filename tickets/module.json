@@ -1,6 +1,6 @@
 {
   "name": "tickets",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "support",
   "author": "GuildOP",
@@ -9,29 +9,28 @@
     "fr": "Tickets"
   },
   "description": {
-    "en": "A button opens a private channel with the staff. Closing deletes the channel. Nothing is saved.",
-    "fr": "Un bouton ouvre un salon privé avec le personnel. La fermeture supprime le salon. Rien n'est conservé."
+    "en": "Support tickets with types, questions, claim, priority, transcripts and auto-close. Everything is set from the panel.",
+    "fr": "Tickets de support avec types, questions, prise en charge, priorité, transcriptions et fermeture auto. Tout se règle depuis le panneau."
   },
-  "commands": [
-    "/ticketpanel"
-  ],
+  "commands": [],
   "botPermissions": [
     "Manage Channels",
     "View Channel",
     "Send Messages",
-    "Embed Links"
+    "Manage Messages",
+    "Attach Files"
   ],
   "intents": [],
   "setup": {
     "en": [
-      "Install and restart.",
-      "Turn the module on, pick a category and the staff roles.",
-      "Run /ticketpanel in the channel where members should see the button."
+      "Install and restart the bot.",
+      "Turn the module on, pick a category, the staff roles and the ticket types.",
+      "Press \"Post the ticket panel\", choose a channel and publish."
     ],
     "fr": [
-      "Installe et redémarre.",
-      "Active le module, choisis une catégorie et les rôles du personnel.",
-      "Lance /ticketpanel dans le salon où les membres verront le bouton."
+      "Installe et redémarre le bot.",
+      "Active le module, choisis une catégorie, les rôles du personnel et les types de ticket.",
+      "Appuie sur « Publier le panneau de tickets », choisis un salon et publie."
     ]
   }
 }
