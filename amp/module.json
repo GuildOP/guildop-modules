@@ -1,0 +1,32 @@
+{
+  "name": "amp",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "AMP servers",
+    "fr": "Serveurs AMP"
+  },
+  "description": {
+    "en": "Live status of your CubeCoders AMP game servers, with start, stop and restart buttons for chosen roles.",
+    "fr": "État en direct de tes serveurs de jeu CubeCoders AMP, avec les boutons démarrer, arrêter et redémarrer pour les rôles choisis."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Create an AMP user made only for the bot, with the smallest rights possible.",
+      "Write its address, name and password (kept encrypted), then post the board."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Crée un utilisateur AMP réservé au bot, avec le moins de droits possible.",
+      "Écris son adresse, son nom et son mot de passe (gardé chiffré), puis publie le tableau."
+    ]
+  }
+}

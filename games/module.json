@@ -1,0 +1,32 @@
+{
+  "name": "games",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Mini-games",
+    "fr": "Mini-jeux"
+  },
+  "description": {
+    "en": "Coin flip, dice, magic ball, rock paper scissors, tic-tac-toe, trivia and a ranking.",
+    "fr": "Pile ou face, dés, boule magique, roche papier ciseaux, tic-tac-toe, quiz et un classement."
+  },
+  "commands": [
+    "/game"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on, then type /game."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le, puis écris /game."
+    ]
+  }
+}

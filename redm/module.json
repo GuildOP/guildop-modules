@@ -1,0 +1,32 @@
+{
+  "name": "redm",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "RedM server",
+    "fr": "Serveur RedM"
+  },
+  "description": {
+    "en": "Live board of your RedM server: online or not, players, join button, alert when it falls.",
+    "fr": "Tableau en direct de ton serveur RedM : en ligne ou non, joueurs, bouton rejoindre, alerte quand il tombe."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Write your cfx.re join code or the public address of the server.",
+      "Post the board in a channel. It refreshes by itself."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Écris ton code cfx.re ou l'adresse publique du serveur.",
+      "Publie le tableau dans un salon. Il se met à jour tout seul."
+    ]
+  }
+}

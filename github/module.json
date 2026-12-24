@@ -1,0 +1,30 @@
+{
+  "name": "github",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "GitHub feed",
+    "fr": "Fil GitHub"
+  },
+  "description": {
+    "en": "Posts the new commits and releases of any public repository. No key needed.",
+    "fr": "Publie les nouveaux commits et les nouvelles versions de n'importe quel dépôt public. Aucune clé requise."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add a repository and its channel."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute un dépôt et son salon."
+    ]
+  }
+}

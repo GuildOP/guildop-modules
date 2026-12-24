@@ -1,0 +1,30 @@
+{
+  "name": "freegames",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Free games",
+    "fr": "Jeux gratuits"
+  },
+  "description": {
+    "en": "Announces the games that are free to keep on Epic, Steam, GOG, Ubisoft and itch.io.",
+    "fr": "Annonce les jeux gratuits à garder sur Epic, Steam, GOG, Ubisoft et itch.io."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick the channel and the stores."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis le salon et les boutiques."
+    ]
+  }
+}

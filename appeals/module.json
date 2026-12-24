@@ -1,0 +1,33 @@
+{
+  "name": "appeals",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Ban appeals",
+    "fr": "Appels de bannissement"
+  },
+  "description": {
+    "en": "Banned people send one appeal, the staff votes, and the ban is lifted when enough say yes.",
+    "fr": "Les personnes bannies envoient un appel, le staff vote, et le bannissement est levé quand assez de votes disent oui."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Ban Members",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "A banned person cannot see your server: post the panel on a second server of the bot.",
+      "Pick the staff channel and the roles that vote."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Une personne bannie ne voit pas ton serveur : publie le panneau sur un deuxième serveur du bot.",
+      "Choisis le salon du staff et les rôles qui votent."
+    ]
+  }
+}

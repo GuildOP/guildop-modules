@@ -1,0 +1,37 @@
+{
+  "name": "voicesupport",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "support",
+  "author": "GuildOP",
+  "title": {
+    "en": "Voice support",
+    "fr": "Soutien vocal"
+  },
+  "description": {
+    "en": "A waiting room calls the staff, who take the person into a free support room with one button.",
+    "fr": "Une salle d'attente appelle le staff, qui amène la personne dans une salle libre avec un bouton."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Channels",
+    "Move Members",
+    "Deafen Members",
+    "Connect",
+    "Manage Roles",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick the staff roles, save, then create the rooms with the button.",
+      "Pick the new rooms in the settings and save."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis les rôles du staff, enregistre, puis crée les salles avec le bouton.",
+      "Choisis les nouvelles salles dans les réglages et enregistre."
+    ]
+  }
+}

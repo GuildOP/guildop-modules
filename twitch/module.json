@@ -1,0 +1,32 @@
+{
+  "name": "twitch",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Twitch alerts",
+    "fr": "Alertes Twitch"
+  },
+  "description": {
+    "en": "Announces when Twitch streamers go live, keeps the card fresh, then closes it.",
+    "fr": "Annonce quand des streameurs Twitch sont en direct, garde la carte à jour, puis la ferme."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Create a free application at dev.twitch.tv/console and copy its ID and secret.",
+      "Write the channels, press Check, then turn it on."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Crée une application gratuite sur dev.twitch.tv/console et copie son ID et son secret.",
+      "Écris les chaînes, appuie sur Vérifier, puis active-le."
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "rolemanager",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Role actions",
+    "fr": "Actions de rôle"
+  },
+  "description": {
+    "en": "Lets chosen staff give or remove precise roles, without the Manage Roles permission.",
+    "fr": "Permet à des membres du staff de donner ou retirer des rôles précis, sans la permission Gérer les rôles."
+  },
+  "commands": [
+    "/role"
+  ],
+  "botPermissions": [
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add an action: who can use it, roles to give, roles to remove.",
+      "Use /role, or right-click a member, Apps, Role actions."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute une action : qui peut l'utiliser, rôles à donner, rôles à retirer.",
+      "Utilise /role, ou clic droit sur un membre, Applications, Actions de rôle."
+    ]
+  }
+}

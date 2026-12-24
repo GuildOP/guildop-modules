@@ -1,0 +1,30 @@
+{
+  "name": "rolebackup",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Role backup",
+    "fr": "Sauvegarde des rôles"
+  },
+  "description": {
+    "en": "Saves every role and who has it, each day, and brings them back after an accident or an attack.",
+    "fr": "Sauvegarde chaque rôle et qui le porte, chaque jour, et les ramène après un accident ou une attaque."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on: one backup a day. Press Back up now for the first."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le : une sauvegarde par jour. Appuie sur Sauvegarder maintenant pour la première."
+    ]
+  }
+}

@@ -82,6 +82,12 @@ export default ({ z, client, db, tr, v2, discord }) => {
         return { message: `#${id} → #${channel.name}` };
       },
     }],
+    userData: [
+      { table: 'polls', column: 'user_id', onDelete: 'anonymize', label: { en: 'Polls you created', fr: 'Sondages que tu as créés' } },
+      { table: 'poll_votes', column: 'user_id', label: { en: 'Your votes in polls (old format)', fr: 'Tes votes aux sondages (ancien format)' } },
+      { table: 'poll_choices', column: 'user_id', label: { en: 'Your votes in polls', fr: 'Tes votes aux sondages' } },
+    ],
+    tables: ['polls', 'poll_votes', 'poll_choices'],
     migrations: [
       `CREATE TABLE polls (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, channel_id TEXT, message_id TEXT, user_id TEXT NOT NULL, question TEXT NOT NULL, options TEXT NOT NULL, closed INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
        CREATE TABLE poll_votes (poll_id INTEGER NOT NULL, user_id TEXT NOT NULL, choice INTEGER NOT NULL, PRIMARY KEY (poll_id, user_id));`,

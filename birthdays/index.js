@@ -47,6 +47,8 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
           v2.button('birthdays:set', T('Set my birthday', 'Mon anniversaire'), 'primary', '🎂'), v2.button('birthdays:list', T('Next birthdays', 'Prochains anniversaires'), 'secondary', '📅'), v2.button('birthdays:remove', T('Remove mine', 'Retirer le mien'), 'secondary', '🗑️'))] })));
       },
     }],
+    userData: [{ table: 'birthdays', column: 'user_id', label: { en: 'Your birthday (day and month)', fr: 'Ton anniversaire (jour et mois)' } }],
+    tables: ['birthdays'],
     migrations: ['CREATE TABLE birthdays (guild_id TEXT NOT NULL, user_id TEXT NOT NULL, day INTEGER NOT NULL, month INTEGER NOT NULL, last_year INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (guild_id, user_id));'],
     async interactions(i, { cfg, args }) {
       if (args[0] === 'set') {

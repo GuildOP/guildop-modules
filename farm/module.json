@@ -1,0 +1,32 @@
+{
+  "name": "farm",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Farm",
+    "fr": "Ferme"
+  },
+  "description": {
+    "en": "Farming game: plant, harvest, sell, buy plots and climb the ranking.",
+    "fr": "Jeu de ferme : plante, récolte, vends, achète des parcelles et grimpe au classement."
+  },
+  "commands": [
+    "/farm"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on, then type /farm."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le, puis écris /farm."
+    ]
+  }
+}

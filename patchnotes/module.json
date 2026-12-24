@@ -1,0 +1,30 @@
+{
+  "name": "patchnotes",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Patch notes",
+    "fr": "Notes de mise à jour"
+  },
+  "description": {
+    "en": "Posts the patch notes of your Steam games as soon as they are out.",
+    "fr": "Publie les notes de mise à jour de tes jeux Steam dès leur sortie."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Paste the Steam store link of a game and pick a channel."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Colle le lien Steam d'un jeu et choisis un salon."
+    ]
+  }
+}

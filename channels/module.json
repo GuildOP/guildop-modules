@@ -1,0 +1,31 @@
+{
+  "name": "channels",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Server builder",
+    "fr": "Constructeur de serveur"
+  },
+  "description": {
+    "en": "Builds a full set of channels from a template or from your own list, exports your layout, locks channels.",
+    "fr": "Construit un ensemble de salons à partir d'un modèle ou de ta propre liste, exporte ta structure, verrouille des salons."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Channels",
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick a template or write your list, then press the button. Nothing is ever deleted."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis un modèle ou écris ta liste, puis appuie sur le bouton. Rien n'est jamais supprimé."
+    ]
+  }
+}

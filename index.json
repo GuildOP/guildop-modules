@@ -1,5 +1,178 @@
 [
   {
+    "name": "activity",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Activity report",
+      "fr": "Rapport d'activité"
+    },
+    "description": {
+      "en": "Counts messages and voice time, then posts a weekly ranking. No message text is kept.",
+      "fr": "Compte les messages et le temps vocal, puis publie un classement chaque semaine. Aucun texte de message n'est gardé."
+    },
+    "commands": [
+      "/activity"
+    ],
+    "botPermissions": [
+      "View Channel",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on and pick the report channel and its hour."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le, puis choisis le salon du rapport et son heure."
+      ]
+    }
+  },
+  {
+    "name": "amp",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "AMP servers",
+      "fr": "Serveurs AMP"
+    },
+    "description": {
+      "en": "Live status of your CubeCoders AMP game servers, with start, stop and restart buttons for chosen roles.",
+      "fr": "État en direct de tes serveurs de jeu CubeCoders AMP, avec les boutons démarrer, arrêter et redémarrer pour les rôles choisis."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Create an AMP user made only for the bot, with the smallest rights possible.",
+        "Write its address, name and password (kept encrypted), then post the board."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Crée un utilisateur AMP réservé au bot, avec le moins de droits possible.",
+        "Écris son adresse, son nom et son mot de passe (gardé chiffré), puis publie le tableau."
+      ]
+    }
+  },
+  {
+    "name": "antinuke",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Anti-nuke",
+      "fr": "Anti-nuke"
+    },
+    "description": {
+      "en": "Stops an admin account that suddenly deletes channels or roles, or bans people in series.",
+      "fr": "Arrête un compte administrateur qui se met à supprimer des salons ou des rôles, ou à bannir en série."
+    },
+    "commands": [
+      "/quarantine",
+      "/release"
+    ],
+    "botPermissions": [
+      "View Audit Log",
+      "Manage Roles",
+      "Kick Members",
+      "Ban Members",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Put the role of the bot at the top of the role list, or it cannot act on staff.",
+        "Pick the alert channel and the people you trust, then turn it on."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Place le rôle du bot tout en haut de la liste, sinon il ne peut pas agir sur le staff.",
+        "Choisis le salon d'alerte et les personnes de confiance, puis active-le."
+      ]
+    }
+  },
+  {
+    "name": "antiraid",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Anti-raid",
+      "fr": "Anti-raid"
+    },
+    "description": {
+      "en": "Detects waves of new accounts and mass mentions, pauses invites and acts on the raiders.",
+      "fr": "Détecte les vagues de nouveaux comptes et les mentions de masse, met les invitations en pause et agit sur les raiders."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Kick Members",
+      "Ban Members",
+      "Moderate Members",
+      "Manage Guild",
+      "Manage Roles",
+      "Manage Messages",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick the alert channel and the limits, then turn it on."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis le salon d'alerte et les limites, puis active-le."
+      ]
+    }
+  },
+  {
+    "name": "appeals",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Ban appeals",
+      "fr": "Appels de bannissement"
+    },
+    "description": {
+      "en": "Banned people send one appeal, the staff votes, and the ban is lifted when enough say yes.",
+      "fr": "Les personnes bannies envoient un appel, le staff vote, et le bannissement est levé quand assez de votes disent oui."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Ban Members",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "A banned person cannot see your server: post the panel on a second server of the bot.",
+        "Pick the staff channel and the roles that vote."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Une personne bannie ne voit pas ton serveur : publie le panneau sur un deuxième serveur du bot.",
+        "Choisis le salon du staff et les rôles qui votent."
+      ]
+    }
+  },
+  {
     "name": "automod",
     "version": "1.1.0",
     "api": 1,
@@ -36,8 +209,40 @@
     }
   },
   {
+    "name": "bastion",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Bastion",
+      "fr": "Bastion"
+    },
+    "description": {
+      "en": "Castle game: collect gold, build, raise an army and raid the other members.",
+      "fr": "Jeu de château : récolte de l'or, construis, lève une armée et attaque les autres membres."
+    },
+    "commands": [
+      "/bastion"
+    ],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on, then type /bastion."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le, puis écris /bastion."
+      ]
+    }
+  },
+  {
     "name": "birthdays",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -69,8 +274,417 @@
     }
   },
   {
+    "name": "cashtags",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Word triggers",
+      "fr": "Mots déclencheurs"
+    },
+    "description": {
+      "en": "The bot answers, or gives a role, when a message holds a word you chose, like $rules.",
+      "fr": "Le bot répond, ou donne un rôle, quand un message contient un mot choisi, comme $regles."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages",
+      "Manage Roles"
+    ],
+    "intents": [
+      "Message Content"
+    ],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add a trigger with its answer.",
+        "Needs the Message Content intent: turn it on in the Discord Developer Portal and set MESSAGE_CONTENT=1."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute un déclencheur et sa réponse.",
+        "Exige l'intention Message Content : active-la dans le portail développeur de Discord et mets MESSAGE_CONTENT=1."
+      ]
+    }
+  },
+  {
+    "name": "channels",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Server builder",
+      "fr": "Constructeur de serveur"
+    },
+    "description": {
+      "en": "Builds a full set of channels from a template or from your own list, exports your layout, locks channels.",
+      "fr": "Construit un ensemble de salons à partir d'un modèle ou de ta propre liste, exporte ta structure, verrouille des salons."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Channels",
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick a template or write your list, then press the button. Nothing is ever deleted."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis un modèle ou écris ta liste, puis appuie sur le bouton. Rien n'est jamais supprimé."
+      ]
+    }
+  },
+  {
+    "name": "chanstats",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Counter channels",
+      "fr": "Salons compteurs"
+    },
+    "description": {
+      "en": "Voice channels whose name shows a live number: members, online, boosts, people with a role.",
+      "fr": "Des salons vocaux dont le nom affiche un nombre en direct : membres, en ligne, boosts, porteurs d'un rôle."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Channels",
+      "Connect"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add your counters, save, then press the create button."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute tes compteurs, enregistre, puis appuie sur le bouton de création."
+      ]
+    }
+  },
+  {
+    "name": "confessions",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Confessions",
+      "fr": "Confessions"
+    },
+    "description": {
+      "en": "Anonymous messages with an anonymous reply button. You choose whether the staff can see who wrote.",
+      "fr": "Messages anonymes avec un bouton pour répondre anonymement. Tu choisis si le staff peut voir qui a écrit."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick the channel, then post the panel."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis le salon, puis publie le panneau."
+      ]
+    }
+  },
+  {
+    "name": "crossroles",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Cross-server roles",
+      "fr": "Rôles entre serveurs"
+    },
+    "description": {
+      "en": "A role on one server gives a role on another. For communities with more than one server.",
+      "fr": "Un rôle sur un serveur donne un rôle sur un autre. Pour les communautés qui ont plus d'un serveur."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "The bot must be on both servers (EXTRA_GUILD_IDS).",
+        "Add a link: source server and role, then the role to give here."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Le bot doit être sur les deux serveurs (EXTRA_GUILD_IDS).",
+        "Ajoute un lien : serveur et rôle de départ, puis le rôle à donner ici."
+      ]
+    }
+  },
+  {
+    "name": "customcommands",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "Custom commands",
+      "fr": "Commandes personnalisées"
+    },
+    "description": {
+      "en": "Create your own slash commands: text or card, picture, roles to give or remove, who may use it.",
+      "fr": "Crée tes propres commandes : texte ou carte, image, rôles à donner ou à retirer, qui peut l'utiliser."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages",
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add a command and save. It shows up in Discord right away."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute une commande et enregistre. Elle apparaît tout de suite dans Discord."
+      ]
+    }
+  },
+  {
+    "name": "esport",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Esport teams",
+      "fr": "Équipes esport"
+    },
+    "description": {
+      "en": "Team cards with roster, staff and links, plus match and result announcements.",
+      "fr": "Fiches d'équipe avec alignement, encadrement et liens, plus les annonces de matchs et de résultats."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add a team, save, then post its card."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute une équipe, enregistre, puis publie sa fiche."
+      ]
+    }
+  },
+  {
+    "name": "farm",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Farm",
+      "fr": "Ferme"
+    },
+    "description": {
+      "en": "Farming game: plant, harvest, sell, buy plots and climb the ranking.",
+      "fr": "Jeu de ferme : plante, récolte, vends, achète des parcelles et grimpe au classement."
+    },
+    "commands": [
+      "/farm"
+    ],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on, then type /farm."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le, puis écris /farm."
+      ]
+    }
+  },
+  {
+    "name": "fivem",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "FiveM server",
+      "fr": "Serveur FiveM"
+    },
+    "description": {
+      "en": "Live board of your FiveM server: online or not, players, join button, alert when it falls.",
+      "fr": "Tableau en direct de ton serveur FiveM : en ligne ou non, joueurs, bouton rejoindre, alerte quand il tombe."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Write your cfx.re join code or the public address of the server.",
+        "Post the board in a channel. It refreshes by itself."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Écris ton code cfx.re ou l'adresse publique du serveur.",
+        "Publie le tableau dans un salon. Il se met à jour tout seul."
+      ]
+    }
+  },
+  {
+    "name": "forms",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "support",
+    "author": "GuildOP",
+    "title": {
+      "en": "Forms",
+      "fr": "Formulaires"
+    },
+    "description": {
+      "en": "Applications and forms with up to 5 questions. The staff accepts or denies with a button, roles follow.",
+      "fr": "Candidatures et formulaires jusqu'à 5 questions. Le staff accepte ou refuse avec un bouton, les rôles suivent."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages",
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Create a form, its questions, the staff channel and the reviewer roles.",
+        "Save, then post it."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Crée un formulaire, ses questions, le salon du staff et les rôles qui décident.",
+        "Enregistre, puis publie-le."
+      ]
+    }
+  },
+  {
+    "name": "freegames",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Free games",
+      "fr": "Jeux gratuits"
+    },
+    "description": {
+      "en": "Announces the games that are free to keep on Epic, Steam, GOG, Ubisoft and itch.io.",
+      "fr": "Annonce les jeux gratuits à garder sur Epic, Steam, GOG, Ubisoft et itch.io."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick the channel and the stores."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis le salon et les boutiques."
+      ]
+    }
+  },
+  {
+    "name": "games",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Mini-games",
+      "fr": "Mini-jeux"
+    },
+    "description": {
+      "en": "Coin flip, dice, magic ball, rock paper scissors, tic-tac-toe, trivia and a ranking.",
+      "fr": "Pile ou face, dés, boule magique, roche papier ciseaux, tic-tac-toe, quiz et un classement."
+    },
+    "commands": [
+      "/game"
+    ],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on, then type /game."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le, puis écris /game."
+      ]
+    }
+  },
+  {
+    "name": "github",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "utility",
+    "author": "GuildOP",
+    "title": {
+      "en": "GitHub feed",
+      "fr": "Fil GitHub"
+    },
+    "description": {
+      "en": "Posts the new commits and releases of any public repository. No key needed.",
+      "fr": "Publie les nouveaux commits et les nouvelles versions de n'importe quel dépôt public. Aucune clé requise."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add a repository and its channel."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute un dépôt et son salon."
+      ]
+    }
+  },
+  {
     "name": "giveaways",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -98,6 +712,107 @@
         "Installe et redémarre le bot.",
         "Active le module et règle les valeurs par défaut.",
         "Appuie sur « Lancer un concours », remplis le prix et la durée, choisis un salon."
+      ]
+    }
+  },
+  {
+    "name": "honeypot",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Honeypot",
+      "fr": "Pot de miel"
+    },
+    "description": {
+      "en": "A trap channel: spam bots and stolen accounts that write in it are removed at once.",
+      "fr": "Un salon piège : les bots de pourriel et les comptes volés qui y écrivent sont retirés aussitôt."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Channels",
+      "Manage Messages",
+      "Kick Members",
+      "Ban Members",
+      "Moderate Members",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Press the button that creates the trap, pick the channel below and save."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Appuie sur le bouton qui crée le piège, choisis le salon plus bas et enregistre."
+      ]
+    }
+  },
+  {
+    "name": "invites",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Invite tracker",
+      "fr": "Suivi des invitations"
+    },
+    "description": {
+      "en": "Says who invited whom, ranks the recruiters and gives roles for a number of invites.",
+      "fr": "Dit qui a invité qui, classe les recruteurs et donne des rôles selon le nombre d'invitations."
+    },
+    "commands": [
+      "/invites"
+    ],
+    "botPermissions": [
+      "Manage Guild",
+      "Manage Roles",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Give the bot the Manage Server permission: Discord requires it to read invites."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Donne au bot la permission Gérer le serveur : Discord l'exige pour lire les invitations."
+      ]
+    }
+  },
+  {
+    "name": "kick",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Kick alerts",
+      "fr": "Alertes Kick"
+    },
+    "description": {
+      "en": "Announces when Kick streamers go live, keeps the card fresh, then closes it.",
+      "fr": "Annonce quand des streameurs Kick sont en direct, garde la carte à jour, puis la ferme."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Create a free application at dev.kick.com and copy its ID and secret.",
+        "Write the channels, press Check, then turn it on."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Crée une application gratuite sur dev.kick.com et copie son ID et son secret.",
+        "Écris les chaînes, appuie sur Vérifier, puis active-le."
       ]
     }
   },
@@ -138,8 +853,70 @@
     }
   },
   {
+    "name": "mechanic",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Mechanic",
+      "fr": "Mécano"
+    },
+    "description": {
+      "en": "Garage game: repair cars while you are away, get paid, buy bays and tools.",
+      "fr": "Jeu de garage : répare des autos pendant ton absence, gagne ta paie, achète des baies et des outils."
+    },
+    "commands": [
+      "/garage"
+    ],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on, then type /garage."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le, puis écris /garage."
+      ]
+    }
+  },
+  {
+    "name": "patchnotes",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "Patch notes",
+      "fr": "Notes de mise à jour"
+    },
+    "description": {
+      "en": "Posts the patch notes of your Steam games as soon as they are out.",
+      "fr": "Publie les notes de mise à jour de tes jeux Steam dès leur sortie."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Paste the Steam store link of a game and pick a channel."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Colle le lien Steam d'un jeu et choisis un salon."
+      ]
+    }
+  },
+  {
     "name": "polls",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -171,8 +948,40 @@
     }
   },
   {
+    "name": "redm",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "games",
+    "author": "GuildOP",
+    "title": {
+      "en": "RedM server",
+      "fr": "Serveur RedM"
+    },
+    "description": {
+      "en": "Live board of your RedM server: online or not, players, join button, alert when it falls.",
+      "fr": "Tableau en direct de ton serveur RedM : en ligne ou non, joueurs, bouton rejoindre, alerte quand il tombe."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Write your cfx.re join code or the public address of the server.",
+        "Post the board in a channel. It refreshes by itself."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Écris ton code cfx.re ou l'adresse publique du serveur.",
+        "Publie le tableau dans un salon. Il se met à jour tout seul."
+      ]
+    }
+  },
+  {
     "name": "reminders",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -199,6 +1008,36 @@
         "Installe et redémarre le bot.",
         "Active le module.",
         "Appuie sur « Publier le panneau de rappels » et choisis un salon."
+      ]
+    }
+  },
+  {
+    "name": "rolebackup",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Role backup",
+      "fr": "Sauvegarde des rôles"
+    },
+    "description": {
+      "en": "Saves every role and who has it, each day, and brings them back after an accident or an attack.",
+      "fr": "Sauvegarde chaque rôle et qui le porte, chaque jour, et les ramène après un accident ou une attaque."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Turn it on: one backup a day. Press Back up now for the first."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Active-le : une sauvegarde par jour. Appuie sur Sauvegarder maintenant pour la première."
       ]
     }
   },
@@ -236,8 +1075,42 @@
     }
   },
   {
+    "name": "rolemanager",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Role actions",
+      "fr": "Actions de rôle"
+    },
+    "description": {
+      "en": "Lets chosen staff give or remove precise roles, without the Manage Roles permission.",
+      "fr": "Permet à des membres du staff de donner ou retirer des rôles précis, sans la permission Gérer les rôles."
+    },
+    "commands": [
+      "/role"
+    ],
+    "botPermissions": [
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add an action: who can use it, roles to give, roles to remove.",
+        "Use /role, or right-click a member, Apps, Role actions."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute une action : qui peut l'utiliser, rôles à donner, rôles à retirer.",
+        "Utilise /role, ou clic droit sur un membre, Applications, Actions de rôle."
+      ]
+    }
+  },
+  {
     "name": "starboard",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -272,7 +1145,7 @@
   },
   {
     "name": "suggestions",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -337,8 +1210,41 @@
     }
   },
   {
+    "name": "tempvoice",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Temporary voice",
+      "fr": "Vocaux temporaires"
+    },
+    "description": {
+      "en": "Join a channel, get your own. Buttons to rename, limit, lock. It disappears when empty.",
+      "fr": "Rejoins un salon, obtiens le tien. Boutons pour renommer, limiter, verrouiller. Il disparaît une fois vide."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Channels",
+      "Move Members",
+      "Connect",
+      "Manage Roles"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Press the button that creates the hub, pick it below and save."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Appuie sur le bouton qui crée le salon de départ, choisis-le plus bas et enregistre."
+      ]
+    }
+  },
+  {
     "name": "tickets",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "support",
     "author": "GuildOP",
@@ -373,6 +1279,38 @@
     }
   },
   {
+    "name": "twitch",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Twitch alerts",
+      "fr": "Alertes Twitch"
+    },
+    "description": {
+      "en": "Announces when Twitch streamers go live, keeps the card fresh, then closes it.",
+      "fr": "Annonce quand des streameurs Twitch sont en direct, garde la carte à jour, puis la ferme."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Create a free application at dev.twitch.tv/console and copy its ID and secret.",
+        "Write the channels, press Check, then turn it on."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Crée une application gratuite sur dev.twitch.tv/console et copie son ID et son secret.",
+        "Écris les chaînes, appuie sur Vérifier, puis active-le."
+      ]
+    }
+  },
+  {
     "name": "verification",
     "version": "2.0.0",
     "api": 1,
@@ -403,6 +1341,79 @@
         "Installe et redémarre le bot.",
         "Active le module et choisis le rôle vérifié.",
         "Appuie sur « Publier le panneau de vérification » et choisis un salon."
+      ]
+    }
+  },
+  {
+    "name": "voicesupport",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "support",
+    "author": "GuildOP",
+    "title": {
+      "en": "Voice support",
+      "fr": "Soutien vocal"
+    },
+    "description": {
+      "en": "A waiting room calls the staff, who take the person into a free support room with one button.",
+      "fr": "Une salle d'attente appelle le staff, qui amène la personne dans une salle libre avec un bouton."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Channels",
+      "Move Members",
+      "Deafen Members",
+      "Connect",
+      "Manage Roles",
+      "Send Messages"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick the staff roles, save, then create the rooms with the button.",
+        "Pick the new rooms in the settings and save."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis les rôles du staff, enregistre, puis crée les salles avec le bouton.",
+        "Choisis les nouvelles salles dans les réglages et enregistre."
+      ]
+    }
+  },
+  {
+    "name": "wordfilter",
+    "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Word filter",
+      "fr": "Filtre de mots"
+    },
+    "description": {
+      "en": "Removes messages with forbidden words. Sees through accents, l33t and invisible characters.",
+      "fr": "Retire les messages qui contiennent des mots interdits. Voit à travers les accents, le l33t et les caractères invisibles."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Messages",
+      "Moderate Members",
+      "Send Messages"
+    ],
+    "intents": [
+      "Message Content"
+    ],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Add a list, one word per line, and turn it on.",
+        "Needs the Message Content intent: turn it on in the Discord Developer Portal and set MESSAGE_CONTENT=1."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Ajoute une liste, un mot par ligne, et active-le.",
+        "Exige l'intention Message Content : active-la dans le portail développeur de Discord et mets MESSAGE_CONTENT=1."
       ]
     }
   }

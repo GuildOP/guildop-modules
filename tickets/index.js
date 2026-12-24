@@ -344,6 +344,8 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
       help: { en: 'Save first. Posting again in the same channel updates the existing message.', fr: 'Enregistre d\'abord. Publier de nouveau dans le même salon met à jour le message existant.' },
       run: async ({ cfg, guild, publish }) => { await publish(panelMessage(cfg, guild)); },
     }],
+    userData: [{ table: 'tickets', column: 'user_id', hide: ['claimed_by', 'closed_by'], label: { en: 'Your tickets and the answers you gave when opening them', fr: "Tes tickets et les réponses données à l'ouverture" } }],
+    tables: ['tickets'],
     migrations: [
       'CREATE TABLE tickets (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, user_id TEXT NOT NULL, closed INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);',
       `ALTER TABLE tickets ADD COLUMN number INTEGER NOT NULL DEFAULT 0;

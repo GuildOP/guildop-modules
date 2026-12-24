@@ -43,6 +43,7 @@ export default ({ z, discord, db, tr }) => {
       { key: 'skipNsfw', type: 'bool', label: { en: 'Ignore age-restricted channels', fr: 'Ignorer les salons réservés aux adultes' } },
       { key: 'removeBelow', type: 'bool', label: { en: 'Remove the post if it falls under the threshold', fr: 'Retirer le message s\'il repasse sous le seuil' } },
     ],
+    tables: ['starboard'],
     migrations: ['CREATE TABLE starboard (message_id TEXT PRIMARY KEY, star_message_id TEXT NOT NULL);'],
     events: { messageReactionAdd: check, messageReactionRemove: check },
   };

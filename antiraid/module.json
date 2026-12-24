@@ -1,0 +1,36 @@
+{
+  "name": "antiraid",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Anti-raid",
+    "fr": "Anti-raid"
+  },
+  "description": {
+    "en": "Detects waves of new accounts and mass mentions, pauses invites and acts on the raiders.",
+    "fr": "Détecte les vagues de nouveaux comptes et les mentions de masse, met les invitations en pause et agit sur les raiders."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Kick Members",
+    "Ban Members",
+    "Moderate Members",
+    "Manage Guild",
+    "Manage Roles",
+    "Manage Messages",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick the alert channel and the limits, then turn it on."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis le salon d'alerte et les limites, puis active-le."
+    ]
+  }
+}

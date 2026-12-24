@@ -1,0 +1,30 @@
+{
+  "name": "esport",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Esport teams",
+    "fr": "Équipes esport"
+  },
+  "description": {
+    "en": "Team cards with roster, staff and links, plus match and result announcements.",
+    "fr": "Fiches d'équipe avec alignement, encadrement et liens, plus les annonces de matchs et de résultats."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add a team, save, then post its card."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute une équipe, enregistre, puis publie sa fiche."
+    ]
+  }
+}

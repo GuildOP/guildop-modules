@@ -1,0 +1,31 @@
+{
+  "name": "customcommands",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Custom commands",
+    "fr": "Commandes personnalisées"
+  },
+  "description": {
+    "en": "Create your own slash commands: text or card, picture, roles to give or remove, who may use it.",
+    "fr": "Crée tes propres commandes : texte ou carte, image, rôles à donner ou à retirer, qui peut l'utiliser."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages",
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add a command and save. It shows up in Discord right away."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute une commande et enregistre. Elle apparaît tout de suite dans Discord."
+    ]
+  }
+}

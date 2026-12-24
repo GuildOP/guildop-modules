@@ -1,0 +1,31 @@
+{
+  "name": "chanstats",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Counter channels",
+    "fr": "Salons compteurs"
+  },
+  "description": {
+    "en": "Voice channels whose name shows a live number: members, online, boosts, people with a role.",
+    "fr": "Des salons vocaux dont le nom affiche un nombre en direct : membres, en ligne, boosts, porteurs d'un rôle."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Channels",
+    "Connect"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add your counters, save, then press the create button."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute tes compteurs, enregistre, puis appuie sur le bouton de création."
+    ]
+  }
+}

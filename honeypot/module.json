@@ -1,0 +1,35 @@
+{
+  "name": "honeypot",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Honeypot",
+    "fr": "Pot de miel"
+  },
+  "description": {
+    "en": "A trap channel: spam bots and stolen accounts that write in it are removed at once.",
+    "fr": "Un salon piège : les bots de pourriel et les comptes volés qui y écrivent sont retirés aussitôt."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Channels",
+    "Manage Messages",
+    "Kick Members",
+    "Ban Members",
+    "Moderate Members",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Press the button that creates the trap, pick the channel below and save."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Appuie sur le bouton qui crée le piège, choisis le salon plus bas et enregistre."
+    ]
+  }
+}

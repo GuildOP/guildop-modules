@@ -1,0 +1,39 @@
+{
+  "name": "antinuke",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Anti-nuke",
+    "fr": "Anti-nuke"
+  },
+  "description": {
+    "en": "Stops an admin account that suddenly deletes channels or roles, or bans people in series.",
+    "fr": "Arrête un compte administrateur qui se met à supprimer des salons ou des rôles, ou à bannir en série."
+  },
+  "commands": [
+    "/quarantine",
+    "/release"
+  ],
+  "botPermissions": [
+    "View Audit Log",
+    "Manage Roles",
+    "Kick Members",
+    "Ban Members",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Put the role of the bot at the top of the role list, or it cannot act on staff.",
+      "Pick the alert channel and the people you trust, then turn it on."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Place le rôle du bot tout en haut de la liste, sinon il ne peut pas agir sur le staff.",
+      "Choisis le salon d'alerte et les personnes de confiance, puis active-le."
+    ]
+  }
+}

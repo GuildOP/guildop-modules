@@ -1,0 +1,33 @@
+{
+  "name": "activity",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Activity report",
+    "fr": "Rapport d'activité"
+  },
+  "description": {
+    "en": "Counts messages and voice time, then posts a weekly ranking. No message text is kept.",
+    "fr": "Compte les messages et le temps vocal, puis publie un classement chaque semaine. Aucun texte de message n'est gardé."
+  },
+  "commands": [
+    "/activity"
+  ],
+  "botPermissions": [
+    "View Channel",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on and pick the report channel and its hour."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le, puis choisis le salon du rapport et son heure."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "mechanic",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Mechanic",
+    "fr": "Mécano"
+  },
+  "description": {
+    "en": "Garage game: repair cars while you are away, get paid, buy bays and tools.",
+    "fr": "Jeu de garage : répare des autos pendant ton absence, gagne ta paie, achète des baies et des outils."
+  },
+  "commands": [
+    "/garage"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on, then type /garage."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le, puis écris /garage."
+    ]
+  }
+}

@@ -95,6 +95,11 @@ export default ({ z, discord, client, db, tr, v2 }) => {
         await publish(v2.msg(v2.card({ parts: [v2.text(`## ${cfg.panelTitle}\n${cfg.panelText}`), v2.sep(), v2.row(v2.button('suggestions:ask', cfg.buttonLabel, 'primary', '💡'))] })));
       },
     }],
+    userData: [
+      { table: 'suggestions', column: 'user_id', onDelete: 'anonymize', label: { en: 'Your suggestions', fr: 'Tes suggestions' } },
+      { table: 'suggestion_votes', column: 'user_id', label: { en: 'Your votes on suggestions', fr: 'Tes votes sur les suggestions' } },
+    ],
+    tables: ['suggestions', 'suggestion_votes'],
     migrations: [
       `CREATE TABLE suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, user_id TEXT NOT NULL, channel_id TEXT, message_id TEXT, text TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', reason TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL);
        CREATE TABLE suggestion_votes (suggestion_id INTEGER NOT NULL, user_id TEXT NOT NULL, vote TEXT NOT NULL, PRIMARY KEY (suggestion_id, user_id));`,

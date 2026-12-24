@@ -47,6 +47,8 @@ export default ({ z, discord, client, db, tr, v2 }) => {
         await publish(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.text(`## ${cfg.panelTitle}\n${cfg.panelText}`), v2.sep(), v2.row(v2.button('reminders:new', T('New reminder', 'Nouveau rappel'), 'primary', '⏰'), v2.button('reminders:list', T('My reminders', 'Mes rappels'), 'secondary', '📋'))] })));
       },
     }],
+    userData: [{ table: 'reminders', column: 'user_id', label: { en: 'Your reminders', fr: 'Tes rappels' } }],
+    tables: ['reminders'],
     migrations: ['CREATE TABLE reminders (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, user_id TEXT NOT NULL, channel_id TEXT NOT NULL, text TEXT NOT NULL, due_at INTEGER NOT NULL); CREATE INDEX reminders_due ON reminders (due_at);'],
     async interactions(i, { cfg, args }) {
       if (args[0] === 'new') {

@@ -1,0 +1,36 @@
+{
+  "name": "wordfilter",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Word filter",
+    "fr": "Filtre de mots"
+  },
+  "description": {
+    "en": "Removes messages with forbidden words. Sees through accents, l33t and invisible characters.",
+    "fr": "Retire les messages qui contiennent des mots interdits. Voit à travers les accents, le l33t et les caractères invisibles."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Messages",
+    "Moderate Members",
+    "Send Messages"
+  ],
+  "intents": [
+    "Message Content"
+  ],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add a list, one word per line, and turn it on.",
+      "Needs the Message Content intent: turn it on in the Discord Developer Portal and set MESSAGE_CONTENT=1."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute une liste, un mot par ligne, et active-le.",
+      "Exige l'intention Message Content : active-la dans le portail développeur de Discord et mets MESSAGE_CONTENT=1."
+    ]
+  }
+}

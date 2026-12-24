@@ -1,0 +1,32 @@
+{
+  "name": "crossroles",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Cross-server roles",
+    "fr": "Rôles entre serveurs"
+  },
+  "description": {
+    "en": "A role on one server gives a role on another. For communities with more than one server.",
+    "fr": "Un rôle sur un serveur donne un rôle sur un autre. Pour les communautés qui ont plus d'un serveur."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "The bot must be on both servers (EXTRA_GUILD_IDS).",
+      "Add a link: source server and role, then the role to give here."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Le bot doit être sur les deux serveurs (EXTRA_GUILD_IDS).",
+      "Ajoute un lien : serveur et rôle de départ, puis le rôle à donner ici."
+    ]
+  }
+}

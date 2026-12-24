@@ -1,0 +1,30 @@
+{
+  "name": "confessions",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Confessions",
+    "fr": "Confessions"
+  },
+  "description": {
+    "en": "Anonymous messages with an anonymous reply button. You choose whether the staff can see who wrote.",
+    "fr": "Messages anonymes avec un bouton pour répondre anonymement. Tu choisis si le staff peut voir qui a écrit."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick the channel, then post the panel."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis le salon, puis publie le panneau."
+    ]
+  }
+}

@@ -124,6 +124,8 @@ export default ({ z, client, db, tr, v2, discord }) => {
         return { message: `#${id} → #${channel.name}` };
       },
     }],
+    userData: [{ table: 'giveaway_entries', column: 'user_id', label: { en: 'Giveaways you joined', fr: 'Concours auxquels tu participes' } }],
+    tables: ['giveaways', 'giveaway_entries'],
     migrations: [
       `CREATE TABLE giveaways (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, message_id TEXT, prize TEXT NOT NULL, winners INTEGER NOT NULL, ends_at INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0, winner_ids TEXT NOT NULL DEFAULT '[]');
        CREATE TABLE giveaway_entries (giveaway_id INTEGER NOT NULL, user_id TEXT NOT NULL, PRIMARY KEY (giveaway_id, user_id));`,
@@ -148,6 +150,7 @@ export default ({ z, client, db, tr, v2, discord }) => {
         await client.guilds.cache.get(g.guild_id)?.channels.cache.get(g.channel_id)?.messages.delete(g.message_id).catch(() => {});
         return i.update(v2.msg(v2.card({ parts: [v2.text(T('Giveaway cancelled.', 'Concours annulé.'))] }), { ephemeral: true }));
       }
+      return i.reply({ content: T('The giveaway already changed. Open the menu again.', 'Le concours a déjà changé. Ouvre le menu de nouveau.'), flags: 64 });
     },
     jobs: [{
       every: 15_000,

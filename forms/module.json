@@ -1,0 +1,33 @@
+{
+  "name": "forms",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "support",
+  "author": "GuildOP",
+  "title": {
+    "en": "Forms",
+    "fr": "Formulaires"
+  },
+  "description": {
+    "en": "Applications and forms with up to 5 questions. The staff accepts or denies with a button, roles follow.",
+    "fr": "Candidatures et formulaires jusqu'à 5 questions. Le staff accepte ou refuse avec un bouton, les rôles suivent."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages",
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Create a form, its questions, the staff channel and the reviewer roles.",
+      "Save, then post it."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Crée un formulaire, ses questions, le salon du staff et les rôles qui décident.",
+      "Enregistre, puis publie-le."
+    ]
+  }
+}

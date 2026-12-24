@@ -1,0 +1,34 @@
+{
+  "name": "invites",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Invite tracker",
+    "fr": "Suivi des invitations"
+  },
+  "description": {
+    "en": "Says who invited whom, ranks the recruiters and gives roles for a number of invites.",
+    "fr": "Dit qui a invité qui, classe les recruteurs et donne des rôles selon le nombre d'invitations."
+  },
+  "commands": [
+    "/invites"
+  ],
+  "botPermissions": [
+    "Manage Guild",
+    "Manage Roles",
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Give the bot the Manage Server permission: Discord requires it to read invites."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Donne au bot la permission Gérer le serveur : Discord l'exige pour lire les invitations."
+    ]
+  }
+}

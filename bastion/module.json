@@ -1,0 +1,32 @@
+{
+  "name": "bastion",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "games",
+  "author": "GuildOP",
+  "title": {
+    "en": "Bastion",
+    "fr": "Bastion"
+  },
+  "description": {
+    "en": "Castle game: collect gold, build, raise an army and raid the other members.",
+    "fr": "Jeu de château : récolte de l'or, construis, lève une armée et attaque les autres membres."
+  },
+  "commands": [
+    "/bastion"
+  ],
+  "botPermissions": [
+    "Send Messages"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Turn it on, then type /bastion."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Active-le, puis écris /bastion."
+    ]
+  }
+}

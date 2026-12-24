@@ -1,0 +1,33 @@
+{
+  "name": "tempvoice",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Temporary voice",
+    "fr": "Vocaux temporaires"
+  },
+  "description": {
+    "en": "Join a channel, get your own. Buttons to rename, limit, lock. It disappears when empty.",
+    "fr": "Rejoins un salon, obtiens le tien. Boutons pour renommer, limiter, verrouiller. Il disparaît une fois vide."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Channels",
+    "Move Members",
+    "Connect",
+    "Manage Roles"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Press the button that creates the hub, pick it below and save."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Appuie sur le bouton qui crée le salon de départ, choisis-le plus bas et enregistre."
+    ]
+  }
+}

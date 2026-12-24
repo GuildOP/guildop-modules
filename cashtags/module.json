@@ -1,0 +1,35 @@
+{
+  "name": "cashtags",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "utility",
+  "author": "GuildOP",
+  "title": {
+    "en": "Word triggers",
+    "fr": "Mots déclencheurs"
+  },
+  "description": {
+    "en": "The bot answers, or gives a role, when a message holds a word you chose, like $rules.",
+    "fr": "Le bot répond, ou donne un rôle, quand un message contient un mot choisi, comme $regles."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Send Messages",
+    "Manage Roles"
+  ],
+  "intents": [
+    "Message Content"
+  ],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Add a trigger with its answer.",
+      "Needs the Message Content intent: turn it on in the Discord Developer Portal and set MESSAGE_CONTENT=1."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Ajoute un déclencheur et sa réponse.",
+      "Exige l'intention Message Content : active-la dans le portail développeur de Discord et mets MESSAGE_CONTENT=1."
+    ]
+  }
+}
