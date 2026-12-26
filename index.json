@@ -1,7 +1,7 @@
 [
   {
     "name": "activity",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -10,8 +10,8 @@
       "fr": "Rapport d'activité"
     },
     "description": {
-      "en": "Counts messages and voice time, then posts a weekly ranking. No message text is kept.",
-      "fr": "Compte les messages et le temps vocal, puis publie un classement chaque semaine. Aucun texte de message n'est gardé."
+      "en": "Counts messages and voice time, then posts a daily ranking. No message text is kept.",
+      "fr": "Compte les messages et le temps vocal, puis publie un classement chaque jour. Aucun texte de message n'est gardé."
     },
     "commands": [
       "/activity"
@@ -105,7 +105,7 @@
   },
   {
     "name": "antiraid",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -114,10 +114,12 @@
       "fr": "Anti-raid"
     },
     "description": {
-      "en": "Detects waves of new accounts and mass mentions, pauses invites and acts on the raiders.",
-      "fr": "Détecte les vagues de nouveaux comptes et les mentions de masse, met les invitations en pause et agit sur les raiders."
+      "en": "Detects waves of arrivals, suspicious accounts and mass mentions. Pauses invites, bans a whole wave in one press and can lock the server.",
+      "fr": "Détecte les vagues d'arrivées, les comptes suspects et les mentions de masse. Met les invitations en pause, bannit toute une vague en un bouton et peut verrouiller le serveur."
     },
-    "commands": [],
+    "commands": [
+      "/lockdown"
+    ],
     "botPermissions": [
       "Kick Members",
       "Ban Members",
@@ -125,7 +127,8 @@
       "Manage Guild",
       "Manage Roles",
       "Manage Messages",
-      "Send Messages"
+      "Send Messages",
+      "Manage Channels"
     ],
     "intents": [],
     "setup": {
@@ -141,7 +144,7 @@
   },
   {
     "name": "appeals",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -150,8 +153,8 @@
       "fr": "Appels de bannissement"
     },
     "description": {
-      "en": "Banned people send one appeal, the staff votes, and the ban is lifted when enough say yes.",
-      "fr": "Les personnes bannies envoient un appel, le staff vote, et le bannissement est levé quand assez de votes disent oui."
+      "en": "Banned people appeal from a private message or a panel, the staff votes, and the ban is lifted when enough say yes or when the time is up.",
+      "fr": "Les personnes bannies font appel depuis un message privé ou un panneau, le staff vote, et le bannissement est levé quand assez de votes disent oui ou à la fin du délai."
     },
     "commands": [],
     "botPermissions": [
@@ -162,19 +165,21 @@
     "setup": {
       "en": [
         "Install it, then restart the bot from the panel.",
-        "A banned person cannot see your server: post the panel on a second server of the bot.",
-        "Pick the staff channel and the roles that vote."
+        "Pick the staff channel and the roles that vote.",
+        "Turn on the appeal by private message: /ban then sends the button by itself.",
+        "Or post the panel on a second server of the bot, because a banned person cannot see yours."
       ],
       "fr": [
         "Installe-le, puis redémarre le bot depuis le panneau.",
-        "Une personne bannie ne voit pas ton serveur : publie le panneau sur un deuxième serveur du bot.",
-        "Choisis le salon du staff et les rôles qui votent."
+        "Choisis le salon du staff et les rôles qui votent.",
+        "Active l'appel en message privé : /ban envoie alors le bouton tout seul.",
+        "Ou publie le panneau sur un deuxième serveur du bot, car une personne bannie ne voit pas le tien."
       ]
     }
   },
   {
     "name": "automod",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -209,8 +214,41 @@
     }
   },
   {
-    "name": "bastion",
+    "name": "automodrules",
     "version": "1.0.0",
+    "api": 1,
+    "category": "moderation",
+    "author": "GuildOP",
+    "title": {
+      "en": "Discord AutoMod",
+      "fr": "AutoMod de Discord"
+    },
+    "description": {
+      "en": "Sets up Discord's own AutoMod: bad messages are stopped before anyone sees them, even when the bot is off.",
+      "fr": "Configure l'AutoMod de Discord : les mauvais messages sont arrêtés avant que quelqu'un les voie, même quand le bot est éteint."
+    },
+    "commands": [],
+    "botPermissions": [
+      "Manage Guild",
+      "Moderate Members"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Choose your rules and save.",
+        "Press \"Send the rules to Discord\". Press it again after each change. No Message Content intent needed."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis tes règles et enregistre.",
+        "Appuie sur « Envoyer les règles à Discord ». Appuie de nouveau après chaque changement. L'intention Message Content n'est pas requise."
+      ]
+    }
+  },
+  {
+    "name": "bastion",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -242,7 +280,7 @@
   },
   {
     "name": "birthdays",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -254,7 +292,9 @@
       "en": "Birthdays with a member panel, announcement card, birthday role for the day and a list of the next ones.",
       "fr": "Anniversaires avec un panneau pour les membres, carte d'annonce, rôle d'anniversaire pour la journée et liste des prochains."
     },
-    "commands": [],
+    "commands": [
+      "/birthday"
+    ],
     "botPermissions": [
       "Send Messages",
       "Manage Roles"
@@ -372,7 +412,7 @@
   },
   {
     "name": "confessions",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -434,7 +474,7 @@
   },
   {
     "name": "customcommands",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -465,7 +505,7 @@
   },
   {
     "name": "esport",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -494,8 +534,44 @@
     }
   },
   {
-    "name": "farm",
+    "name": "events",
     "version": "1.0.0",
+    "api": 1,
+    "category": "community",
+    "author": "GuildOP",
+    "title": {
+      "en": "Events",
+      "fr": "Événements"
+    },
+    "description": {
+      "en": "Creates real Discord events, once or every week, announces them and reminds people before they start.",
+      "fr": "Crée de vrais événements Discord, une fois ou chaque semaine, les annonce et les rappelle avant le début."
+    },
+    "commands": [
+      "/event"
+    ],
+    "botPermissions": [
+      "Send Messages",
+      "Create Events",
+      "Manage Events"
+    ],
+    "intents": [],
+    "setup": {
+      "en": [
+        "Install it, then restart the bot from the panel.",
+        "Pick your time zone and the announcement channel.",
+        "Type /event, or press \"Create an event\" in the panel."
+      ],
+      "fr": [
+        "Installe-le, puis redémarre le bot depuis le panneau.",
+        "Choisis ton fuseau horaire et le salon des annonces.",
+        "Écris /event, ou appuie sur « Créer un événement » dans le panneau."
+      ]
+    }
+  },
+  {
+    "name": "farm",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -527,7 +603,7 @@
   },
   {
     "name": "fivem",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -559,7 +635,7 @@
   },
   {
     "name": "forms",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "api": 1,
     "category": "support",
     "author": "GuildOP",
@@ -568,8 +644,8 @@
       "fr": "Formulaires"
     },
     "description": {
-      "en": "Applications and forms with up to 5 questions. The staff accepts or denies with a button, roles follow.",
-      "fr": "Candidatures et formulaires jusqu'à 5 questions. Le staff accepte ou refuse avec un bouton, les rôles suivent."
+      "en": "Applications and forms: text, choices, menus, boxes to check, members and files. The staff accepts or denies with a button, roles follow.",
+      "fr": "Candidatures et formulaires : texte, choix, menus, cases à cocher, membres et fichiers. Le staff accepte ou refuse avec un bouton, les rôles suivent."
     },
     "commands": [],
     "botPermissions": [
@@ -684,7 +760,7 @@
   },
   {
     "name": "giveaways",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -696,7 +772,9 @@
       "en": "Giveaways started from the panel: live card, bonus entries, role requirements, auto draw and reroll.",
       "fr": "Concours lancés depuis le panneau : carte en direct, participations bonus, rôle requis, tirage auto et nouveau tirage."
     },
-    "commands": [],
+    "commands": [
+      "/giveaway"
+    ],
     "botPermissions": [
       "Send Messages",
       "Embed Links"
@@ -752,7 +830,7 @@
   },
   {
     "name": "invites",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -761,8 +839,8 @@
       "fr": "Suivi des invitations"
     },
     "description": {
-      "en": "Says who invited whom, ranks the recruiters and gives roles for a number of invites.",
-      "fr": "Dit qui a invité qui, classe les recruteurs et donne des rôles selon le nombre d'invitations."
+      "en": "Says who invited whom, ranks the recruiters, gives roles for a number of invites, and makes invites that give roles.",
+      "fr": "Dit qui a invité qui, classe les recruteurs, donne des rôles selon le nombre d'invitations, et crée des invitations qui donnent des rôles."
     },
     "commands": [
       "/invites"
@@ -854,7 +932,7 @@
   },
   {
     "name": "mechanic",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -916,7 +994,7 @@
   },
   {
     "name": "polls",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -925,13 +1003,16 @@
       "fr": "Sondages"
     },
     "description": {
-      "en": "Polls created from the panel with live result bars, multiple choices and automatic closing.",
-      "fr": "Sondages créés depuis le panneau avec barres de résultats en direct, choix multiples et fermeture automatique."
+      "en": "Polls with /poll or from the panel: live results on a card, or Discord's own polls. Multiple choices, hidden results, automatic closing.",
+      "fr": "Sondages avec /poll ou depuis le panneau : résultats en direct sur une carte, ou sondages de Discord. Choix multiples, résultats cachés, fermeture automatique."
     },
-    "commands": [],
+    "commands": [
+      "/poll"
+    ],
     "botPermissions": [
       "Send Messages",
-      "Embed Links"
+      "Embed Links",
+      "Send Polls"
     ],
     "intents": [],
     "setup": {
@@ -949,7 +1030,7 @@
   },
   {
     "name": "redm",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "games",
     "author": "GuildOP",
@@ -981,7 +1062,7 @@
   },
   {
     "name": "reminders",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -990,10 +1071,13 @@
       "fr": "Rappels"
     },
     "description": {
-      "en": "Members set reminders from a panel button. Delivered in the channel or by private message.",
-      "fr": "Les membres créent des rappels avec un bouton du panneau. Livrés dans le salon ou en message privé."
+      "en": "Members set reminders with /remind, a right-click on a message, or a panel button. Once, every day or every week.",
+      "fr": "Les membres créent des rappels avec /remind, un clic droit sur un message ou un bouton. Une fois, chaque jour ou chaque semaine."
     },
-    "commands": [],
+    "commands": [
+      "/remind",
+      "/reminders"
+    ],
     "botPermissions": [
       "Send Messages"
     ],
@@ -1013,7 +1097,7 @@
   },
   {
     "name": "rolebackup",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -1027,7 +1111,8 @@
     },
     "commands": [],
     "botPermissions": [
-      "Manage Roles"
+      "Manage Roles",
+      "View Audit Log"
     ],
     "intents": [],
     "setup": {
@@ -1043,7 +1128,7 @@
   },
   {
     "name": "rolebuttons",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -1076,7 +1161,7 @@
   },
   {
     "name": "rolemanager",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -1110,7 +1195,7 @@
   },
   {
     "name": "starboard",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -1145,7 +1230,7 @@
   },
   {
     "name": "suggestions",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -1157,7 +1242,9 @@
       "en": "Suggestions with a form button, live votes, staff review buttons, threads and result channel.",
       "fr": "Suggestions avec bouton de formulaire, votes en direct, boutons de traitement pour le personnel, fils et salon des résultats."
     },
-    "commands": [],
+    "commands": [
+      "/suggest"
+    ],
     "botPermissions": [
       "View Channel",
       "Send Messages",
@@ -1179,7 +1266,7 @@
   },
   {
     "name": "tags",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "api": 1,
     "category": "utility",
     "author": "GuildOP",
@@ -1188,8 +1275,8 @@
       "fr": "Étiquettes (FAQ)"
     },
     "description": {
-      "en": "A FAQ panel: questions and answers with images, shown as a dropdown or buttons. Only the asker sees the answer.",
-      "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant ou en boutons. Seul celui qui demande voit la réponse."
+      "en": "A FAQ panel: questions and answers with images, as a dropdown, buttons or sections that fold open.",
+      "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant, en boutons ou en sections à déplier."
     },
     "commands": [],
     "botPermissions": [
@@ -1211,7 +1298,7 @@
   },
   {
     "name": "tempvoice",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "community",
     "author": "GuildOP",
@@ -1244,7 +1331,7 @@
   },
   {
     "name": "tickets",
-    "version": "2.1.0",
+    "version": "3.2.0",
     "api": 1,
     "category": "support",
     "author": "GuildOP",
@@ -1253,10 +1340,12 @@
       "fr": "Tickets"
     },
     "description": {
-      "en": "Support tickets with types, questions, claim, priority, transcripts and auto-close. Everything is set from the panel.",
-      "fr": "Tickets de support avec types, questions, prise en charge, priorité, transcriptions et fermeture auto. Tout se règle depuis le panneau."
+      "en": "Tickets in private channels or threads: types with their own questions, claim, priority, answers and transcripts on the site, restoring and automatic closing.",
+      "fr": "Tickets dans des salons ou des fils privés : types avec leurs questions, prise en charge, priorité, réponses et transcriptions sur le site, restauration et fermeture automatique."
     },
-    "commands": [],
+    "commands": [
+      "/ticket"
+    ],
     "botPermissions": [
       "Manage Channels",
       "View Channel",
@@ -1268,13 +1357,13 @@
     "setup": {
       "en": [
         "Install and restart the bot.",
-        "Turn the module on, pick a category, the staff roles and the ticket types.",
-        "Press \"Post the ticket panel\", choose a channel and publish."
+        "Press \"Set up everything\" in the settings of the module and choose who answers.",
+        "Or pick a category and roles yourself, then press \"Post the ticket panel\"."
       ],
       "fr": [
         "Installe et redémarre le bot.",
-        "Active le module, choisis une catégorie, les rôles du personnel et les types de ticket.",
-        "Appuie sur « Publier le panneau de tickets », choisis un salon et publie."
+        "Appuie sur « Tout installer » dans les réglages du module et choisis qui répond.",
+        "Ou choisis toi-même une catégorie et des rôles, puis appuie sur « Publier le panneau de tickets »."
       ]
     }
   },
@@ -1312,7 +1401,7 @@
   },
   {
     "name": "verification",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "api": 1,
     "category": "moderation",
     "author": "GuildOP",
@@ -1321,32 +1410,33 @@
       "fr": "Vérification"
     },
     "description": {
-      "en": "A verification panel with one-click or small-sum check, account age rule, logs and optional removal of members who never verify.",
-      "fr": "Un panneau de vérification en un clic ou avec un petit calcul, âge de compte minimum, journal et expulsion facultative des non-vérifiés."
+      "en": "Newcomers see one channel until they verify, with one click, a small sum or a code. Full setup in one press, account age rule, logs and optional removal of members who never verify.",
+      "fr": "Les nouveaux ne voient qu'un salon avant de se vérifier, en un clic, avec un petit calcul ou un code. Installation complète en un bouton, âge de compte minimum, journal et expulsion facultative des non-vérifiés."
     },
     "commands": [],
     "botPermissions": [
       "Manage Roles",
       "Send Messages",
-      "Kick Members"
+      "Kick Members",
+      "Manage Channels"
     ],
     "intents": [],
     "setup": {
       "en": [
         "Install and restart the bot.",
-        "Turn the module on and pick the verified role.",
-        "Press \"Post the verification panel\" and choose a channel."
+        "Press \"Set up everything\" in the settings of the module.",
+        "Or pick your own role, then press \"Post the verification panel\" and choose a channel."
       ],
       "fr": [
         "Installe et redémarre le bot.",
-        "Active le module et choisis le rôle vérifié.",
-        "Appuie sur « Publier le panneau de vérification » et choisis un salon."
+        "Appuie sur « Tout installer » dans les réglages du module.",
+        "Ou choisis ton propre rôle, puis appuie sur « Publier le panneau de vérification » et choisis un salon."
       ]
     }
   },
   {
     "name": "voicesupport",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "api": 1,
     "category": "support",
     "author": "GuildOP",

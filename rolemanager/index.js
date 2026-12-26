@@ -13,7 +13,7 @@ export default ({ z, discord, tr, v2, send }) => {
     if (!list.length) return i.reply({ content: T('You have no role action.', "Tu n'as aucune action de rôle."), flags: 64 });
     if (!member || member.user.bot) return i.reply({ content: T('Pick a member of the server.', 'Choisis un membre du serveur.'), flags: 64 });
     const menu = new StringSelectMenuBuilder().setCustomId(`rolemanager:do:${member.id}`).setPlaceholder(T('Pick an action', 'Choisis une action')).addOptions(list.map((a) => ({ label: a.name, value: a.key, ...(emo(a.emoji) ? { emoji: a.emoji } : {}) })));
-    return i.reply(v2.msg(v2.card({ parts: [v2.section(`### 🏷️ ${member}\n${T('What do you want to do?', 'Que veux-tu faire ?')}`, v2.thumb(member.displayAvatarURL({ size: 128 }))), new ActionRowBuilder().addComponents(menu)] }), { ephemeral: true }));
+    return i.reply(v2.msg(v2.card({ parts: [v2.section(`### 🏷️ ${member}\n${T('What do you want to do?', 'Que veux-tu faire ?')}`, v2.thumb(member.displayAvatarURL({ size: 128 }), T('Avatar', 'Photo de profil'))), new ActionRowBuilder().addComponents(menu)] }), { ephemeral: true }));
   }
 
   return {

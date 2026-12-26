@@ -2,8 +2,11 @@ export default ({ z, discord, db, tr }) => {
   const { EmbedBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
 
+  // A server emoji is written <:name:id>; an ordinary one is itself.
+  const same = (setting, emoji) => { const id = /^<a?:\w+:(\d+)>$/.exec(setting)?.[1]; return id ? emoji.id === id : !emoji.id && emoji.name === setting; };
+
   async function check({ cfg }, reaction) {
-    if (!cfg.channel || reaction.emoji.name !== cfg.emoji) return;
+    if (!cfg.channel || !same(cfg.emoji, reaction.emoji)) return;
     if (reaction.partial) reaction = await reaction.fetch().catch(() => null);
     const msg = reaction.message.partial ? await reaction.message.fetch().catch(() => null) : reaction.message;
     if (!reaction || !msg || msg.author?.bot || msg.channelId === cfg.channel || cfg.ignoredChannels.includes(msg.channelId) || (cfg.skipNsfw && msg.channel?.nsfw)) return;
@@ -28,7 +31,7 @@ export default ({ z, discord, db, tr }) => {
 
   return {
     schema: z.object({
-      channel: snowflake.nullable().default(null), threshold: z.number().int().min(1).max(50).default(3), emoji: z.string().min(1).max(8).default('⭐'),
+      channel: snowflake.nullable().default(null), threshold: z.number().int().min(1).max(50).default(3), emoji: z.string().trim().min(1).max(60).default('⭐'),
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#f0b232'),
       ignoredChannels: z.array(snowflake).max(25).default([]),
       skipNsfw: z.boolean().default(true),
@@ -37,7 +40,7 @@ export default ({ z, discord, db, tr }) => {
     fields: [
       { key: 'channel', type: 'channel', label: { en: 'Starboard channel', fr: 'Salon du starboard' } },
       { key: 'threshold', type: 'number', label: { en: 'Stars needed', fr: "Nombre d'étoiles requis" }, min: 1, max: 50 },
-      { key: 'emoji', type: 'text', label: { en: 'Emoji', fr: 'Émoji' } },
+      { key: 'emoji', type: 'text', label: { en: 'Emoji', fr: 'Émoji' }, help: { en: 'An ordinary emoji, or one of your server written <:name:id>', fr: 'Un émoji ordinaire, ou un de ton serveur écrit <:nom:id>' } },
       { key: 'color', type: 'color', label: { en: 'Card color', fr: 'Couleur de la carte' } },
       { key: 'ignoredChannels', type: 'channels', label: { en: 'Channels that never reach the starboard', fr: 'Salons qui ne vont jamais au starboard' } },
       { key: 'skipNsfw', type: 'bool', label: { en: 'Ignore age-restricted channels', fr: 'Ignorer les salons réservés aux adultes' } },

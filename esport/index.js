@@ -46,7 +46,7 @@ export default ({ z, tr, v2, send }) => {
       ] }],
     actions: [
       {
-        key: 'team', channel: true, label: { en: 'Post or update a team card', fr: "Publier ou mettre à jour la fiche d'une équipe" },
+        key: 'team', channel: true, preview: true, label: { en: 'Post or update a team card', fr: "Publier ou mettre à jour la fiche d'une équipe" },
         help: { en: 'The card stays one message: post again in the same channel to update it.', fr: "La fiche reste un seul message : publie de nouveau dans le même salon pour la mettre à jour." },
         fields: [{ key: 'team', type: 'select', default: '', label: { en: 'Team', fr: 'Équipe' }, from: { list: 'teams', value: 'key', label: 'name' } }],
         async run({ cfg, body, publish }) {

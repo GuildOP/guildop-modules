@@ -3,16 +3,21 @@ export default ({ z, discord, tr, fill, v2, send }) => {
   const { SlashCommandBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const T = (en, fr) => tr({ en, fr });
-  // Names the bot already uses. Discord refuses two commands with the same name.
+  // The bot needs these. Any other name wins over the command of a module, and the panel says so.
+  // Never add a name here: settings that already use it would stop loading.
   const RESERVED = ['privacy', 'rank', 'leaderboard', 'warn', 'warnings', 'timeout', 'kick', 'ban', 'embed'];
+
+  const answer = (c, vars, userId) => {
+    const text = fill(c.response, vars);
+    return c.card
+      ? v2.msg(v2.card({ color: v2.hex(c.color), parts: [v2.text(text), c.image ? v2.gallery(c.image) : null] }), { ephemeral: c.hidden, users: [userId] })
+      : { content: text.slice(0, 2000), flags: c.hidden ? 64 : undefined, allowedMentions: { users: [userId] } };
+  };
+  const varsOf = (user, member, channel) => ({ user: `${user}`, username: member.displayName, server: member.guild.name, channel: `${channel ?? '#channel'}`, members: member.guild.memberCount });
 
   const run = async (i, c) => {
     if (c.roles.length && !c.roles.some((r) => i.member.roles.cache.has(r))) return i.reply({ content: T('You cannot use this command.', 'Tu ne peux pas utiliser cette commande.'), flags: 64 });
-    const text = fill(c.response, { user: `${i.user}`, username: i.member.displayName, server: i.guild.name, channel: `${i.channel}`, members: i.guild.memberCount });
-    const users = [i.user.id];
-    await i.reply(c.card
-      ? v2.msg(v2.card({ color: v2.hex(c.color), parts: [v2.text(text), c.image ? v2.gallery(c.image) : null] }), { ephemeral: c.hidden, users })
-      : { content: text.slice(0, 2000), flags: c.hidden ? 64 : undefined, allowedMentions: { users } });
+    await i.reply(answer(c, varsOf(i.user, i.member, i.channel), i.user.id));
     if (c.addRole) await i.member.roles.add(c.addRole, `/${c.name}`).catch(() => {});
     if (c.removeRole) await i.member.roles.remove(c.removeRole, `/${c.name}`).catch(() => {});
   };
@@ -47,6 +52,7 @@ export default ({ z, discord, tr, fill, v2, send }) => {
         { key: 'addRole', type: 'role', label: { en: 'Role to give', fr: 'Rôle à donner' } },
         { key: 'removeRole', type: 'role', label: { en: 'Role to remove', fr: 'Rôle à retirer' } },
       ] }],
+    previews: ({ cfg, member }) => cfg.commands.slice(0, 5).map((c) => ({ label: { en: `/${c.name}`, fr: `/${c.name}` }, payload: () => answer(c, varsOf(member.user, member), member.id) })),
     dynamicCommands: (cfg) => cfg.commands.map((c) => ({ data: new SlashCommandBuilder().setName(c.name).setDescription(c.description).setContexts(0), execute: (i) => run(i, c) })),
   };
 };

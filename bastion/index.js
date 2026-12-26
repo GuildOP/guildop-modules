@@ -1,4 +1,4 @@
-export default ({ z, discord, db, tr, now, v2, send }) => {
+export default ({ z, discord, db, tr, now, v2, send, shared = (f) => f }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { SlashCommandBuilder, UserSelectMenuBuilder, ActionRowBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -44,6 +44,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
   }
 
   return {
+    memberLanguage: true,
     schema: z.object({
       channel: snowflake.nullable().default(null),
       goldPercent: z.number().int().min(25).max(400).default(100),
@@ -91,7 +92,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
         if (!foe || foe.user_id === i.user.id) return i.update({ content: T('This member has no bastion.', "Ce membre n'a pas de bastion."), components: [] });
         if (foe.shield_until > now()) return i.update({ content: `🛡️ ${T('Protected until', "Protégé jusqu'à")} <t:${foe.shield_until}:t>`, components: [] });
         const r = fight(me, foe, cfg);
-        const text = r.won ? `⚔️ <@${me.user_id}> ${T('broke through the walls of', 'a percé les murs de')} <@${foe.user_id}> · +${r.loot} 🪙` : `🧱 <@${foe.user_id}> ${T('pushed back', 'a repoussé')} <@${me.user_id}>`;
+        const text = shared(() => (r.won ? `⚔️ <@${me.user_id}> ${T('broke through the walls of', 'a percé les murs de')} <@${foe.user_id}> · +${r.loot} 🪙` : `🧱 <@${foe.user_id}> ${T('pushed back', 'a repoussé')} <@${me.user_id}>`))();
         await i.update({ content: text, components: [] });
         await send(i.guildId, cfg.channel, { content: text, allowedMentions: { parse: [] } });
       }

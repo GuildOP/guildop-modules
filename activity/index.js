@@ -96,7 +96,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
       data: new discord.SlashCommandBuilder().setName('activity').setDescription('Your activity in the last 30 days').setDescriptionLocalizations({ fr: 'Ton activité des 30 derniers jours' }).setContexts(0),
       async execute(i, { cfg }) {
         const r = db.get('SELECT COALESCE(SUM(messages), 0) AS m, COALESCE(SUM(voice), 0) AS v, COUNT(*) AS d FROM activity WHERE guild_id = ? AND user_id = ? AND day >= ?', i.guildId, i.user.id, dayOf(cfg.utcOffset, Date.now() - 30 * 86_400_000));
-        await i.reply(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.section(`### 📈 ${i.member.displayName}\n**${r.m}** messages · **${hours(r.v)}** ${T('in voice', 'en vocal')} · ${r.d} ${T('active days', 'jours actifs')}\n-# ${T('Last 30 days. Erase it any time with /privacy.', '30 derniers jours. Efface-le en tout temps avec /privacy.')}`, v2.thumb(i.user.displayAvatarURL({ size: 128 })))] }), { ephemeral: true }));
+        await i.reply(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.section(`### 📈 ${i.member.displayName}\n**${r.m}** messages · **${hours(r.v)}** ${T('in voice', 'en vocal')} · ${r.d} ${T('active days', 'jours actifs')}\n-# ${T('Last 30 days. Erase it any time with /privacy.', '30 derniers jours. Efface-le en tout temps avec /privacy.')}`, v2.thumb(i.user.displayAvatarURL({ size: 128 }), T('Avatar', 'Photo de profil')))] }), { ephemeral: true }));
       },
     }],
   };

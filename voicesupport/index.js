@@ -6,7 +6,7 @@ export default ({ z, discord, tr, v2, send }) => {
   const calls = new Map(); // member waiting -> the alert message
   const muted = new Set(); // members deafened by the waiting room
 
-  const card = (m, text, button) => v2.msg(v2.card({ color: button ? 0xf0b232 : 0x4e5058, parts: [v2.section(`### 🎧 ${m} ${T('waits for support', 'attend du soutien')}\n${text}`, v2.thumb(m.displayAvatarURL({ size: 128 }))), button ? v2.row(button) : null] }));
+  const card = (m, text, button) => v2.msg(v2.card({ color: button ? 0xf0b232 : 0x4e5058, parts: [v2.section(`### 🎧 ${m} ${T('waits for support', 'attend du soutien')}\n${text}`, v2.thumb(m.displayAvatarURL({ size: 128 }), T('Avatar', 'Photo de profil'))), button ? v2.row(button) : null] }));
   const close = async (m, text) => { const msg = calls.get(m.id); calls.delete(m.id); await msg?.edit(card(m, text)).catch(() => {}); };
 
   return {

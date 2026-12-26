@@ -36,6 +36,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
   }
 
   return {
+    memberLanguage: true,
     schema: z.object({
       channels: z.array(snowflake).max(25).default([]),
       startPlots: z.number().int().min(3).max(12).default(4),

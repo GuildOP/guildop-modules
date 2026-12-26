@@ -1,6 +1,6 @@
 {
   "name": "polls",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,13 +9,16 @@
     "fr": "Sondages"
   },
   "description": {
-    "en": "Polls created from the panel with live result bars, multiple choices and automatic closing.",
-    "fr": "Sondages créés depuis le panneau avec barres de résultats en direct, choix multiples et fermeture automatique."
+    "en": "Polls with /poll or from the panel: live results on a card, or Discord's own polls. Multiple choices, hidden results, automatic closing.",
+    "fr": "Sondages avec /poll ou depuis le panneau : résultats en direct sur une carte, ou sondages de Discord. Choix multiples, résultats cachés, fermeture automatique."
   },
-  "commands": [],
+  "commands": [
+    "/poll"
+  ],
   "botPermissions": [
     "Send Messages",
-    "Embed Links"
+    "Embed Links",
+    "Send Polls"
   ],
   "intents": [],
   "setup": {

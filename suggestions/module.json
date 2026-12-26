@@ -1,6 +1,6 @@
 {
   "name": "suggestions",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -12,7 +12,9 @@
     "en": "Suggestions with a form button, live votes, staff review buttons, threads and result channel.",
     "fr": "Suggestions avec bouton de formulaire, votes en direct, boutons de traitement pour le personnel, fils et salon des résultats."
   },
-  "commands": [],
+  "commands": [
+    "/suggest"
+  ],
   "botPermissions": [
     "View Channel",
     "Send Messages",

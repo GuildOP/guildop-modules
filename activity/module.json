@@ -1,6 +1,6 @@
 {
   "name": "activity",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Rapport d'activité"
   },
   "description": {
-    "en": "Counts messages and voice time, then posts a weekly ranking. No message text is kept.",
-    "fr": "Compte les messages et le temps vocal, puis publie un classement chaque semaine. Aucun texte de message n'est gardé."
+    "en": "Counts messages and voice time, then posts a daily ranking. No message text is kept.",
+    "fr": "Compte les messages et le temps vocal, puis publie un classement chaque jour. Aucun texte de message n'est gardé."
   },
   "commands": [
     "/activity"

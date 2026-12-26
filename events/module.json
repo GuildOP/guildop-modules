@@ -1,0 +1,36 @@
+{
+  "name": "events",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "community",
+  "author": "GuildOP",
+  "title": {
+    "en": "Events",
+    "fr": "Événements"
+  },
+  "description": {
+    "en": "Creates real Discord events, once or every week, announces them and reminds people before they start.",
+    "fr": "Crée de vrais événements Discord, une fois ou chaque semaine, les annonce et les rappelle avant le début."
+  },
+  "commands": [
+    "/event"
+  ],
+  "botPermissions": [
+    "Send Messages",
+    "Create Events",
+    "Manage Events"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Pick your time zone and the announcement channel.",
+      "Type /event, or press \"Create an event\" in the panel."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis ton fuseau horaire et le salon des annonces.",
+      "Écris /event, ou appuie sur « Créer un événement » dans le panneau."
+    ]
+  }
+}

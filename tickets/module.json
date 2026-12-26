@@ -1,6 +1,6 @@
 {
   "name": "tickets",
-  "version": "2.1.0",
+  "version": "3.2.0",
   "api": 1,
   "category": "support",
   "author": "GuildOP",
@@ -9,10 +9,12 @@
     "fr": "Tickets"
   },
   "description": {
-    "en": "Support tickets with types, questions, claim, priority, transcripts and auto-close. Everything is set from the panel.",
-    "fr": "Tickets de support avec types, questions, prise en charge, priorité, transcriptions et fermeture auto. Tout se règle depuis le panneau."
+    "en": "Tickets in private channels or threads: types with their own questions, claim, priority, answers and transcripts on the site, restoring and automatic closing.",
+    "fr": "Tickets dans des salons ou des fils privés : types avec leurs questions, prise en charge, priorité, réponses et transcriptions sur le site, restauration et fermeture automatique."
   },
-  "commands": [],
+  "commands": [
+    "/ticket"
+  ],
   "botPermissions": [
     "Manage Channels",
     "View Channel",
@@ -24,13 +26,13 @@
   "setup": {
     "en": [
       "Install and restart the bot.",
-      "Turn the module on, pick a category, the staff roles and the ticket types.",
-      "Press \"Post the ticket panel\", choose a channel and publish."
+      "Press \"Set up everything\" in the settings of the module and choose who answers.",
+      "Or pick a category and roles yourself, then press \"Post the ticket panel\"."
     ],
     "fr": [
       "Installe et redémarre le bot.",
-      "Active le module, choisis une catégorie, les rôles du personnel et les types de ticket.",
-      "Appuie sur « Publier le panneau de tickets », choisis un salon et publie."
+      "Appuie sur « Tout installer » dans les réglages du module et choisis qui répond.",
+      "Ou choisis toi-même une catégorie et des rôles, puis appuie sur « Publier le panneau de tickets »."
     ]
   }
 }

@@ -1,4 +1,4 @@
-export default ({ z, discord, client, db, tr, fill, v2, send }) => {
+export default ({ z, discord, client, db, tr, fill, v2, send, shared = (f) => f }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { ChannelType, PermissionFlagsBits: P, ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -7,10 +7,10 @@ export default ({ z, discord, client, db, tr, fill, v2, send }) => {
   const row = (id) => db.get('SELECT * FROM tempvoice WHERE channel_id = ?', id);
   const forget = (id) => db.run('DELETE FROM tempvoice WHERE channel_id = ?', id);
 
-  const panel = (owner) => v2.msg(v2.card({ color: 0x23a559, parts: [
+  const panel = shared((owner) => v2.msg(v2.card({ color: 0x23a559, parts: [
     v2.text(`### 🎛️ ${T('Your voice channel', 'Ton salon vocal')}\n<@${owner}> ${T('can change it with these buttons. It disappears when everyone leaves.', 'peut le modifier avec ces boutons. Il disparaît quand tout le monde part.')}`),
     v2.row(v2.button('tempvoice:name', T('Rename', 'Renommer'), 'secondary', '✏️'), v2.button('tempvoice:limit', T('Limit', 'Limite'), 'secondary', '👥'), v2.button('tempvoice:lock', T('Lock', 'Verrouiller'), 'secondary', '🔒'), v2.button('tempvoice:open', T('Open', 'Ouvrir'), 'secondary', '🔓'), v2.button('tempvoice:claim', T('Claim', 'Reprendre'), 'secondary', '👑')),
-  ] }), { users: [owner] });
+  ] }), { users: [owner] }));
 
   async function leave(ch) {
     if (!ch || !row(ch.id) || ch.members.size) return;
@@ -19,6 +19,7 @@ export default ({ z, discord, client, db, tr, fill, v2, send }) => {
   }
 
   return {
+    memberLanguage: true,
     schema: z.object({
       hubs: z.array(snowflake).max(10).default([]),
       name: z.string().trim().min(1).max(80).default('🔊 {user}'),

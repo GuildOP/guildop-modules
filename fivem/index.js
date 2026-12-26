@@ -32,7 +32,7 @@ export default ({ z, tr, now, v2, http, posts, send }) => {
     return v2.msg(v2.card({ color: s ? v2.hex(cfg.color) : 0xf23f43, parts: [
       cfg.image ? v2.gallery(cfg.image) : null,
       v2.text(`## ${BRAND.emoji} ${cfg.title || s?.name || BRAND.label}\n${s ? `🟢 ${T('Online', 'En ligne')}` : `🔴 ${T('Offline', 'Hors ligne')}`}`),
-      s ? v2.text(`### 👥 ${s.players} / ${s.max}\n${'▰'.repeat(pct)}${'▱'.repeat(12 - pct)}`) : null,
+      s ? v2.text(`### 👥 ${s.players} / ${s.max}\n${v2.bar ? v2.bar(s.players, s.max, { after: '' }) : `${'▰'.repeat(pct)}${'▱'.repeat(12 - pct)}`}`) : null,
       names ? v2.text(`-# ${names}`) : null, v2.sep(),
       v2.text(`-# ${T('Updated', 'Mis à jour')} <t:${now()}:R>`),
       join ? v2.row(v2.button(join, T('Join', 'Rejoindre'))) : null,

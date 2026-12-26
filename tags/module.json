@@ -1,6 +1,6 @@
 {
   "name": "tags",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "api": 1,
   "category": "utility",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Étiquettes (FAQ)"
   },
   "description": {
-    "en": "A FAQ panel: questions and answers with images, shown as a dropdown or buttons. Only the asker sees the answer.",
-    "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant ou en boutons. Seul celui qui demande voit la réponse."
+    "en": "A FAQ panel: questions and answers with images, as a dropdown, buttons or sections that fold open.",
+    "fr": "Un panneau FAQ : questions et réponses avec images, en menu déroulant, en boutons ou en sections à déplier."
   },
   "commands": [],
   "botPermissions": [

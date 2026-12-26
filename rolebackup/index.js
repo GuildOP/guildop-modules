@@ -44,11 +44,26 @@ export default ({ z, client, db, tr, now, send }) => {
   }
 
   return {
-    schema: z.object({ daily: z.boolean().default(true), keep: z.number().int().min(1).max(30).default(7) }),
+    schema: z.object({ daily: z.boolean().default(true), keep: z.number().int().min(1).max(30).default(7), alertChannel: z.string().regex(/^\d{17,20}$/).nullable().default(null) }),
     fields: [
       { key: 'daily', type: 'bool', label: { en: 'One backup a day', fr: 'Une sauvegarde par jour' } },
       { key: 'keep', type: 'number', label: { en: 'Backups to keep (1 to 30)', fr: 'Sauvegardes à garder (1 à 30)' } },
+      { key: 'alertChannel', type: 'channel', label: { en: 'Tell this channel when a role is deleted (keep it private)', fr: 'Avertir ce salon quand un rôle est supprimé (garde-le privé)' }, create: { name: { en: 'alerts', fr: 'alertes' }, private: true } },
     ],
+    events: {
+      // Who deleted it needs View Audit Log; without it the alert is sent all the same.
+      async roleDelete({ cfg, guildId }, role) {
+        if (!cfg.alertChannel || role.managed) return;
+        const logs = await role.guild.fetchAuditLogs({ type: 32, limit: 5 }).catch(() => null);
+        const by = logs?.entries.find((e) => (e.targetId ?? e.target?.id) === role.id)?.executorId;
+        const kept = db.all('SELECT id, roles FROM rolebackup WHERE guild_id = ? ORDER BY id DESC', guildId).find((b) => JSON.parse(b.roles).some((r) => r.id === role.id));
+        const had = kept ? db.all('SELECT roles FROM rolebackup_members WHERE backup_id = ?', kept.id).filter((m) => JSON.parse(m.roles).includes(role.id)).length : 0;
+        const back = kept
+          ? T(`Backup #${kept.id} has it, with ${had} members. Restore it from the panel: Role backup, Restore a backup.`, `La sauvegarde #${kept.id} l'a encore, avec ${had} membres. Restaure-la depuis le panneau : Sauvegarde des rôles, Restaurer une sauvegarde.`)
+          : T('No backup has this role.', "Aucune sauvegarde n'a ce rôle.");
+        await send(guildId, cfg.alertChannel, { content: `⚠️ ${T('Role deleted:', 'Rôle supprimé :')} **${role.name.replace(/[*_`~|\\]/g, '')}**${by ? ` · <@${by}>` : ''}\n${back}`, allowedMentions: { parse: [] } });
+      },
+    },
     actions: [
       { key: 'save', label: { en: 'Back up the roles now', fr: 'Sauvegarder les rôles maintenant' }, help: { en: 'Saves every role, its permissions and who has it.', fr: 'Sauvegarde chaque rôle, ses permissions et qui le porte.' }, async run({ cfg, guild }) { const r = save(guild, cfg, false); return { message: `#${r.id} · ${r.count} ${T('roles', 'rôles')}` }; } },
       { key: 'list', label: { en: 'Show my backups', fr: 'Voir mes sauvegardes' }, async run({ guildId }) { return { message: db.all('SELECT id, created_at, auto, (SELECT COUNT(*) FROM rolebackup_members m WHERE m.backup_id = b.id) AS n FROM rolebackup b WHERE guild_id = ? ORDER BY id DESC', guildId).map((r) => `#${r.id} · ${new Date(r.created_at * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC · ${r.n} ${T('members', 'membres')}${r.auto ? '' : ` · ${T('by hand', 'manuelle')}`}`).join('\n') || T('No backup yet.', 'Aucune sauvegarde.') }; } },

@@ -26,7 +26,28 @@ export default ({ z, discord, client, db, tr, now, v2, fill, send }) => {
       { key: 'fakeDays', type: 'number', label: { en: 'Accounts younger than this do not count (days)', fr: 'Les comptes plus jeunes ne comptent pas (jours)' } },
       { key: 'rewards', type: 'rewards', label: { en: 'Roles for a number of invites', fr: "Rôles pour un nombre d'invitations" } },
     ],
-    actions: [{ key: 'board', channel: true, label: { en: 'Post the ranking', fr: 'Publier le classement' }, async run({ guildId, publish }) { await publish(board(guildId)); } }],
+    actions: [{
+      key: 'create', channel: true, label: { en: 'Make an invite that gives roles', fr: 'Créer une invitation qui donne des rôles' },
+      help: { en: 'Whoever joins with this link gets the roles right away.', fr: 'Toute personne qui arrive avec ce lien reçoit les rôles tout de suite.' },
+      fields: [
+        { key: 'roles', type: 'roles', max: 5, label: { en: 'Roles', fr: 'Rôles' } },
+        { key: 'days', type: 'number', unit: 'd', min: 0, max: 30, default: 7, label: { en: 'Works for (0 = forever, 30 days at most)', fr: 'Fonctionne pendant (0 = toujours, 30 jours au maximum)' } },
+        { key: 'uses', type: 'number', min: 0, max: 100, default: 0, label: { en: 'Number of people (0 = no limit)', fr: 'Nombre de personnes (0 = aucune limite)' } },
+      ],
+      async run({ guild, channel, body }) {
+        const d = z.object({ roles: z.array(snowflake).min(1).max(5), days: z.coerce.number().int().min(0).max(30), uses: z.coerce.number().int().min(0).max(100) }).safeParse(body);
+        if (!d.success) throw new Error(T('Pick 1 to 5 roles, 30 days and 100 uses at most.', 'Choisis de 1 à 5 rôles, 30 jours et 100 utilisations au maximum.'));
+        // A link can end up anywhere: it never gives power over the server.
+        const strong = ['Administrator', 'ManageGuild', 'ManageRoles', 'ManageChannels', 'BanMembers', 'KickMembers', 'ManageWebhooks', 'ModerateMembers', 'ManageMessages'];
+        for (const id of d.data.roles) {
+          const r = guild.roles.cache.get(id);
+          if (!r?.editable) throw new Error(T(`I cannot give "${r?.name ?? id}". Move my role above it.`, `Je ne peux pas donner « ${r?.name ?? id} ». Place mon rôle au-dessus.`));
+          if (r.permissions.any(strong)) throw new Error(T(`"${r.name}" has staff permissions: a link must not give it.`, `« ${r.name} » a des permissions de staff : un lien ne doit pas le donner.`));
+        }
+        const inv = await guild.invites.create(channel, { roles: d.data.roles, maxAge: d.data.days * 86400, maxUses: d.data.uses, unique: true, reason: 'Invite with roles' });
+        return { message: inv.url };
+      },
+    }, { key: 'board', channel: true, label: { en: 'Post the ranking', fr: 'Publier le classement' }, async run({ guildId, publish }) { await publish(board(guildId)); } }],
     userData: [
       { table: 'invites', column: 'user_id', hide: ['inviter_id'], label: { en: 'Which invite you used to join, and when', fr: "Quelle invitation tu as utilisée pour arriver, et quand" } },
       { table: 'invites', column: 'inviter_id', onDelete: 'anonymize', hide: ['user_id'], label: { en: 'The people who joined with your invites (count)', fr: 'Les arrivées grâce à tes invitations (nombre)' } },
@@ -69,7 +90,7 @@ export default ({ z, discord, client, db, tr, now, v2, fill, send }) => {
       async execute(i) {
         const u = i.options.getUser('user') ?? i.user;
         const c = count(i.guildId, u.id);
-        await i.reply(v2.msg(v2.card({ parts: [v2.section(`### 📨 ${u}\n**${c.good ?? 0}** ${T('invites', 'invitations')}\n-# ${c.total} ${T('joined', 'arrivés')} · ${c.gone ?? 0} ${T('left', 'partis')} · ${c.fake ?? 0} ${T('accounts too recent', 'comptes trop récents')}`, v2.thumb(u.displayAvatarURL({ size: 128 })))] })));
+        await i.reply(v2.msg(v2.card({ parts: [v2.section(`### 📨 ${u}\n**${c.good ?? 0}** ${T('invites', 'invitations')}\n-# ${c.total} ${T('joined', 'arrivés')} · ${c.gone ?? 0} ${T('left', 'partis')} · ${c.fake ?? 0} ${T('accounts too recent', 'comptes trop récents')}`, v2.thumb(u.displayAvatarURL({ size: 128 }), T('Avatar', 'Photo de profil')))] })));
       },
     }],
   };

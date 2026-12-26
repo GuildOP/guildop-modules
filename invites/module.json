@@ -1,6 +1,6 @@
 {
   "name": "invites",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Suivi des invitations"
   },
   "description": {
-    "en": "Says who invited whom, ranks the recruiters and gives roles for a number of invites.",
-    "fr": "Dit qui a invité qui, classe les recruteurs et donne des rôles selon le nombre d'invitations."
+    "en": "Says who invited whom, ranks the recruiters, gives roles for a number of invites, and makes invites that give roles.",
+    "fr": "Dit qui a invité qui, classe les recruteurs, donne des rôles selon le nombre d'invitations, et crée des invitations qui donnent des rôles."
   },
   "commands": [
     "/invites"

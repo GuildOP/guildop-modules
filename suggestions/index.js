@@ -1,6 +1,6 @@
-export default ({ z, discord, client, db, tr, v2 }) => {
+export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
-  const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, PermissionFlagsBits: P } = discord;
+  const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, SlashCommandBuilder, PermissionFlagsBits: P } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const T = (en, fr) => tr({ en, fr });
   const now = () => Math.floor(Date.now() / 1000);
@@ -10,18 +10,20 @@ export default ({ z, discord, client, db, tr, v2 }) => {
   const isStaff = (m, cfg) => m.permissions.has(P.ManageGuild) || cfg.staffRoles.some((r) => m.roles.cache.has(r));
   const vote = (id, v) => db.get('SELECT COUNT(*) AS n FROM suggestion_votes WHERE suggestion_id = ? AND vote = ?', id, v).n;
 
-  function render(s, cfg, author) {
+  const bar = v2.bar ?? ((n, total, { on, off, size }) => `${on.repeat(Math.round((n / (total || 1)) * size))}${off.repeat(size - Math.round((n / (total || 1)) * size))}\n`);
+
+  // Everyone reads the card, so it stays in the language of the site.
+  const render = shared((s, cfg, author) => {
     const open = s.status === 'open' || s.status === 'considering';
     const up = vote(s.id, 'up'), down = vote(s.id, 'down');
     const total = up + down;
-    const w = total ? Math.round((up / total) * 10) : 5;
     const head = `### #${s.id} · ${T(...LABEL[s.status])}\n${s.text}`;
     const who = cfg.anonymous ? '' : `-# ${T('by', 'par')} <@${s.user_id}>`;
     const parts = [
-      author && !cfg.anonymous ? v2.section(head, v2.thumb(author.displayAvatarURL({ size: 128 }))) : v2.text(head),
+      author && !cfg.anonymous ? v2.section(head, v2.thumb(author.displayAvatarURL({ size: 128 }), T(`Avatar of ${author.username}`, `Photo de ${author.username}`))) : v2.text(head),
       who ? v2.text(who) : null,
       v2.sep(),
-      v2.text(`${'🟩'.repeat(total ? w : 0)}${'🟥'.repeat(total ? 10 - w : 0)}${total ? '' : '⬜'.repeat(10)}\n👍 **${up}** · 👎 **${down}**`),
+      v2.text(`${total ? bar(up, total, { size: 10, on: '🟩', off: '🟥' }) : bar(0, 1, { size: 10, on: '⬜', off: '⬜' })}👍 **${up}** · 👎 **${down}**`),
       s.reason ? v2.text(`**${T('Staff answer', 'Réponse du personnel')}**\n${s.reason}`) : null,
       v2.row(
         v2.button(`suggestions:vote:${s.id}:up`, String(up), 'success', emo(cfg.upEmoji)).setDisabled(!open),
@@ -30,7 +32,7 @@ export default ({ z, discord, client, db, tr, v2 }) => {
       ),
     ];
     return v2.msg(v2.card({ color: COLORS[s.status], parts }));
-  }
+  });
 
   async function post(guild, cfg, user, text) {
     const ch = cfg.channel && guild.channels.cache.get(cfg.channel);
@@ -42,7 +44,7 @@ export default ({ z, discord, client, db, tr, v2 }) => {
     return { id, ch };
   }
 
-  async function decide(i, cfg, s, status, reason) {
+  const decide = shared(async (i, cfg, s, status, reason) => {
     db.run('UPDATE suggestions SET status = ?, reason = ? WHERE id = ?', status, reason, s.id);
     const msg = await i.guild.channels.cache.get(s.channel_id)?.messages.fetch(s.message_id).catch(() => null);
     const author = await client.users.fetch(s.user_id).catch(() => null);
@@ -52,6 +54,14 @@ export default ({ z, discord, client, db, tr, v2 }) => {
       await out?.send?.({ ...v2.msg(v2.card({ color: COLORS[status], parts: [v2.text(`**#${s.id} · ${T(...LABEL[status])}**\n${s.text}${reason ? `\n\n> ${reason}` : ''}`), msg ? v2.row(v2.button(msg.url, T('Open', 'Ouvrir'))) : null] })) }).catch(() => {});
     }
     if (cfg.dmAuthor && author) await author.send(`${T('Your suggestion', 'Ta suggestion')} #${s.id} — **${T(...LABEL[status])}**${reason ? `\n> ${reason}` : ''}`).catch(() => {});
+  });
+
+  async function send(i, cfg, text) {
+    await i.deferReply({ flags: 64 });
+    try {
+      const { id, ch } = await post(i.guild, cfg, i.user, text);
+      return i.editReply({ content: `✅ #${id} → ${ch}` });
+    } catch (e) { return i.editReply({ content: e.message }); }
   }
 
   const modal = () => new ModalBuilder().setCustomId('suggestions:new').setTitle(T('New suggestion', 'Nouvelle suggestion')).addComponents(
@@ -86,9 +96,10 @@ export default ({ z, discord, client, db, tr, v2 }) => {
       { key: 'panelText', type: 'textarea', label: { en: 'Panel text', fr: 'Texte du panneau' } },
       { key: 'buttonLabel', type: 'text', label: { en: 'Panel button text', fr: 'Texte du bouton' } },
     ],
+    previews: ({ cfg, member }) => [{ label: { en: 'A suggestion', fr: 'Une suggestion' }, payload: () => render({ id: 0, user_id: member.id, text: T('Add a music channel', 'Ajouter un salon de musique'), status: 'open', reason: '' }, cfg, member.user) }],
     actions: [{
       key: 'panel',
-      channel: true,
+      channel: true, preview: true,
       label: { en: 'Post the "make a suggestion" button', fr: 'Publier le bouton « faire une suggestion »' },
       help: { en: 'Members press it, fill a small form, and the suggestion appears in the suggestions channel.', fr: 'Les membres appuient, remplissent un petit formulaire et la suggestion apparaît dans le salon des suggestions.' },
       async run({ cfg, publish }) {
@@ -99,6 +110,12 @@ export default ({ z, discord, client, db, tr, v2 }) => {
       { table: 'suggestions', column: 'user_id', onDelete: 'anonymize', label: { en: 'Your suggestions', fr: 'Tes suggestions' } },
       { table: 'suggestion_votes', column: 'user_id', label: { en: 'Your votes on suggestions', fr: 'Tes votes sur les suggestions' } },
     ],
+    memberLanguage: true,
+    commands: [{
+      data: new SlashCommandBuilder().setName('suggest').setNameLocalizations({ fr: 'suggérer' }).setDescription('Share an idea for the server').setDescriptionLocalizations({ fr: 'Proposer une idée pour le serveur' }).setContexts(0)
+        .addStringOption((o) => o.setName('idea').setNameLocalizations({ fr: 'idée' }).setDescription('Your idea (empty = a bigger form)').setDescriptionLocalizations({ fr: 'Ton idée (vide = un plus grand formulaire)' }).setMaxLength(1500)),
+      execute(i, { cfg }) { const text = i.options.getString('idea')?.trim(); return text ? send(i, cfg, text) : i.showModal(modal()); },
+    }],
     tables: ['suggestions', 'suggestion_votes'],
     migrations: [
       `CREATE TABLE suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, user_id TEXT NOT NULL, channel_id TEXT, message_id TEXT, text TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', reason TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL);
@@ -115,11 +132,7 @@ export default ({ z, discord, client, db, tr, v2 }) => {
       const [kind, id, arg] = args;
       if (kind === 'ask') return i.showModal(modal());
       if (kind === 'new') {
-        await i.deferReply({ flags: 64 });
-        try {
-          const { id: sid, ch } = await post(i.guild, cfg, i.user, i.fields.getTextInputValue('text'));
-          return i.editReply({ content: `✅ #${sid} → ${ch}` });
-        } catch (e) { return i.editReply({ content: e.message }); }
+        return send(i, cfg, i.fields.getTextInputValue('text'));
       }
       const s = db.get('SELECT * FROM suggestions WHERE id = ? AND guild_id = ?', Number(id), i.guildId);
       if (!s) return i.reply({ content: T('Unknown suggestion.', 'Suggestion inconnue.'), flags: 64 });

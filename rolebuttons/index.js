@@ -29,7 +29,7 @@ export default ({ z, discord, tr, v2 }) => {
       controls = [0, 5, 10].map((n) => (btns.length > n ? v2.row(btns.slice(n, n + 5)) : null));
     }
     const list = p.mode === 'select' || roles.every((r) => !r.description) ? null : v2.text(roles.filter((r) => r.description).map((r) => `${emo(r.emoji) ?? '•'} <@&${r.roleId}> — ${r.description}`).join('\n'));
-    return v2.msg(v2.card({ color: v2.hex(p.color), parts: [guild.iconURL() ? v2.section(head, v2.thumb(guild.iconURL({ size: 128 }))) : v2.text(head), list, v2.sep(), ...controls] }));
+    return v2.msg(v2.card({ color: v2.hex(p.color), parts: [guild.iconURL() ? v2.section(head, v2.thumb(guild.iconURL({ size: 128 }), T('Server icon', 'Icône du serveur'))) : v2.text(head), list, v2.sep(), ...controls] }));
   }
 
   async function change(i, add, remove) {
@@ -45,6 +45,7 @@ export default ({ z, discord, tr, v2 }) => {
   }
 
   return {
+    memberLanguage: true,
     schema: z.object({ panels: z.array(panelSchema).max(10).default([]) }),
     fields: [
       { key: 'panels', type: 'list', idKey: 'key', itemLabel: 'title', max: 10, addLabel: { en: 'Add a role panel', fr: 'Ajouter un panneau de rôles' },
@@ -66,7 +67,7 @@ export default ({ z, discord, tr, v2 }) => {
     ],
     actions: [{
       key: 'post',
-      channel: true,
+      channel: true, preview: true,
       label: { en: 'Post a role panel', fr: 'Publier un panneau de rôles' },
       help: { en: 'Save first. Posting the same panel again in the same channel updates it.', fr: "Enregistre d'abord. Publier le même panneau dans le même salon le met à jour." },
       fields: [{ key: 'panel', type: 'select', label: { en: 'Panel', fr: 'Panneau' }, from: { list: 'panels', value: 'key', label: 'title' } }],

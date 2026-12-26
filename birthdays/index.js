@@ -1,12 +1,16 @@
-export default ({ z, discord, client, db, tr, fill, v2 }) => {
+export default ({ z, discord, client, db, tr, fill, v2, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
-  const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder } = discord;
+  const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, SlashCommandBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const T = (en, fr) => tr({ en, fr });
   const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   const MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] };
   const monthName = (m) => T(MONTHS.en[m - 1], MONTHS.fr[m - 1]);
+  const yearOf = (cfg) => local(cfg).getUTCFullYear();
+  const wished = new Map(); // "guild:member" -> year. Removing a birthday and adding it back does not announce it twice.
   const local = (cfg) => new Date(Date.now() + cfg.utcOffset * 3_600_000);
+
+  const wish = (cfg, m) => v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.section(fill(cfg.message, { user: `<@${m.id}>` }), v2.thumb(m.displayAvatarURL({ size: 128 }), T(`Avatar of ${m.displayName}`, `Photo de ${m.displayName}`)))] }), { users: [m.id], roles: cfg.pingRole ? [cfg.pingRole] : [] });
 
   function upcoming(guild, cfg) {
     const d = local(cfg);
@@ -15,6 +19,18 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
       .map((r) => ({ ...r, key: r.month * 100 + r.day })).sort((a, b) => ((a.key - today + 1300) % 1300) - ((b.key - today + 1300) % 1300));
     return rows.slice(0, 10).map((r) => `${r.key === today ? '🎂' : '•'} <@${r.user_id}> — ${r.day} ${monthName(r.month)}`).join('\n') || T('No birthday yet.', 'Aucun anniversaire pour le moment.');
   }
+
+  function save(i, cfg, day, month) {
+    if (!Number.isInteger(day) || !Number.isInteger(month) || month < 1 || month > 12 || day < 1 || day > DAYS[month - 1]) return i.reply({ content: T('That date does not exist.', "Cette date n'existe pas."), flags: 64 });
+    // last_year stays when the date changes: one announcement a year.
+    db.run('INSERT INTO birthdays (guild_id, user_id, day, month, last_year) VALUES (?, ?, ?, ?, ?) ON CONFLICT(guild_id, user_id) DO UPDATE SET day = excluded.day, month = excluded.month', i.guildId, i.user.id, day, month, wished.get(`${i.guildId}:${i.user.id}`) === yearOf(cfg) ? yearOf(cfg) : 0);
+    return i.reply({ content: T(`Saved: ${day} ${monthName(month)}. Only the day and month are stored.`, `Enregistré : ${day} ${monthName(month)}. Seuls le jour et le mois sont gardés.`), flags: 64 });
+  }
+  function remove(i) {
+    db.run('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?', i.guildId, i.user.id);
+    return i.reply({ content: `✅ ${T('Forgotten.', 'Oublié.')}`, flags: 64 });
+  }
+  const next = (i, cfg) => i.reply(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.text(`### 📅 ${T('Next birthdays', 'Prochains anniversaires')}\n${upcoming(i.guild, cfg)}`)] }), { ephemeral: true }));
 
   return {
     schema: z.object({
@@ -37,9 +53,10 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
       { key: 'panelTitle', type: 'text', label: { en: 'Panel title', fr: 'Titre du panneau' } },
       { key: 'panelText', type: 'textarea', label: { en: 'Panel text', fr: 'Texte du panneau' } },
     ],
+    previews: ({ cfg, member }) => [{ label: { en: 'On the day', fr: 'Le jour même' }, payload: () => wish(cfg, member) }],
     actions: [{
       key: 'panel',
-      channel: true,
+      channel: true, preview: true,
       label: { en: 'Post the birthday panel', fr: "Publier le panneau d'anniversaires" },
       help: { en: 'Members set or remove their birthday with the buttons and see the next ones.', fr: 'Les membres ajoutent ou retirent leur anniversaire avec les boutons et voient les prochains.' },
       async run({ cfg, guild, publish }) {
@@ -57,17 +74,24 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
           new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId('month').setLabel(T('Month (1-12)', 'Mois (1-12)')).setStyle(TextInputStyle.Short).setMaxLength(2).setRequired(true))));
       }
       if (args[0] === 'save') {
-        const day = Number(i.fields.getTextInputValue('day')), month = Number(i.fields.getTextInputValue('month'));
-        if (!Number.isInteger(day) || !Number.isInteger(month) || month < 1 || month > 12 || day < 1 || day > DAYS[month - 1]) return i.reply({ content: T('That date does not exist.', "Cette date n'existe pas."), flags: 64 });
-        db.run('INSERT INTO birthdays (guild_id, user_id, day, month) VALUES (?, ?, ?, ?) ON CONFLICT(guild_id, user_id) DO UPDATE SET day = excluded.day, month = excluded.month, last_year = 0', i.guildId, i.user.id, day, month);
-        return i.reply({ content: T(`Saved: ${day} ${monthName(month)}. Only the day and month are stored.`, `Enregistré : ${day} ${monthName(month)}. Seuls le jour et le mois sont gardés.`), flags: 64 });
+        return save(i, cfg, Number(i.fields.getTextInputValue('day')), Number(i.fields.getTextInputValue('month')));
       }
-      if (args[0] === 'remove') {
-        db.run('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?', i.guildId, i.user.id);
-        return i.reply({ content: '✅', flags: 64 });
-      }
-      if (args[0] === 'list') return i.reply(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.text(`### 📅 ${T('Next birthdays', 'Prochains anniversaires')}\n${upcoming(i.guild, cfg)}`)] }), { ephemeral: true }));
+      if (args[0] === 'remove') return remove(i);
+      if (args[0] === 'list') return next(i, cfg);
     },
+    commands: [{
+      data: new SlashCommandBuilder().setName('birthday').setNameLocalizations({ fr: 'anniversaire' }).setDescription('Your birthday, and the next ones').setDescriptionLocalizations({ fr: 'Ton anniversaire, et les prochains' }).setContexts(0)
+        .addSubcommand((s) => s.setName('set').setDescription('Add or change your birthday').setDescriptionLocalizations({ fr: 'Ajouter ou changer ton anniversaire' })
+          .addIntegerOption((o) => o.setName('day').setNameLocalizations({ fr: 'jour' }).setDescription('Day').setDescriptionLocalizations({ fr: 'Jour' }).setRequired(true).setMinValue(1).setMaxValue(31))
+          .addIntegerOption((o) => o.setName('month').setNameLocalizations({ fr: 'mois' }).setDescription('Month').setDescriptionLocalizations({ fr: 'Mois' }).setRequired(true).addChoices(MONTHS.en.map((name, n) => ({ name, name_localizations: { fr: MONTHS.fr[n] }, value: n + 1 })))))
+        .addSubcommand((s) => s.setName('remove').setDescription('Forget my birthday').setDescriptionLocalizations({ fr: 'Oublier mon anniversaire' }))
+        .addSubcommand((s) => s.setName('next').setDescription('The next birthdays').setDescriptionLocalizations({ fr: 'Les prochains anniversaires' })),
+      execute(i, { cfg }) {
+        const what = i.options.getSubcommand();
+        return what === 'set' ? save(i, cfg, i.options.getInteger('day'), i.options.getInteger('month')) : what === 'remove' ? remove(i) : next(i, cfg);
+      },
+    }],
+    memberLanguage: true,
     jobs: [{
       every: 10 * 60_000,
       async run({ cfg, guildId }) {
@@ -86,11 +110,11 @@ export default ({ z, discord, client, db, tr, fill, v2 }) => {
         if (!channel?.isTextBased()) return;
         const due = db.all('SELECT user_id FROM birthdays WHERE guild_id = ? AND day = ? AND month = ? AND last_year < ?', guildId, day, month, year);
         for (const { user_id } of due) {
+          wished.set(`${guildId}:${user_id}`, year);
           db.run('UPDATE birthdays SET last_year = ? WHERE guild_id = ? AND user_id = ?', year, guildId, user_id);
           const m = guild.members.cache.get(user_id);
           if (!m) continue;
-          const parts = [v2.section(fill(cfg.message, { user: `<@${user_id}>` }), v2.thumb(m.displayAvatarURL({ size: 128 })))];
-          await channel.send({ ...v2.msg(v2.card({ color: v2.hex(cfg.color), parts }), { users: [user_id], roles: cfg.pingRole ? [cfg.pingRole] : [] }) }).catch(() => {});
+          await channel.send(wish(cfg, m)).catch(() => {});
           if (cfg.pingRole) await channel.send({ content: `<@&${cfg.pingRole}>`, allowedMentions: { roles: [cfg.pingRole] } }).then((x) => setTimeout(() => x.delete().catch(() => {}), 2000)).catch(() => {});
         }
       },

@@ -1,6 +1,6 @@
 {
   "name": "antiraid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": 1,
   "category": "moderation",
   "author": "GuildOP",
@@ -9,10 +9,12 @@
     "fr": "Anti-raid"
   },
   "description": {
-    "en": "Detects waves of new accounts and mass mentions, pauses invites and acts on the raiders.",
-    "fr": "Détecte les vagues de nouveaux comptes et les mentions de masse, met les invitations en pause et agit sur les raiders."
+    "en": "Detects waves of arrivals, suspicious accounts and mass mentions. Pauses invites, bans a whole wave in one press and can lock the server.",
+    "fr": "Détecte les vagues d'arrivées, les comptes suspects et les mentions de masse. Met les invitations en pause, bannit toute une vague en un bouton et peut verrouiller le serveur."
   },
-  "commands": [],
+  "commands": [
+    "/lockdown"
+  ],
   "botPermissions": [
     "Kick Members",
     "Ban Members",
@@ -20,7 +22,8 @@
     "Manage Guild",
     "Manage Roles",
     "Manage Messages",
-    "Send Messages"
+    "Send Messages",
+    "Manage Channels"
   ],
   "intents": [],
   "setup": {

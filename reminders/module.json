@@ -1,6 +1,6 @@
 {
   "name": "reminders",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "api": 1,
   "category": "utility",
   "author": "GuildOP",
@@ -9,10 +9,13 @@
     "fr": "Rappels"
   },
   "description": {
-    "en": "Members set reminders from a panel button. Delivered in the channel or by private message.",
-    "fr": "Les membres créent des rappels avec un bouton du panneau. Livrés dans le salon ou en message privé."
+    "en": "Members set reminders with /remind, a right-click on a message, or a panel button. Once, every day or every week.",
+    "fr": "Les membres créent des rappels avec /remind, un clic droit sur un message ou un bouton. Une fois, chaque jour ou chaque semaine."
   },
-  "commands": [],
+  "commands": [
+    "/remind",
+    "/reminders"
+  ],
   "botPermissions": [
     "Send Messages"
   ],

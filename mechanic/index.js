@@ -34,6 +34,7 @@ export default ({ z, discord, client, db, tr, now, v2, send }) => {
   }
 
   return {
+    memberLanguage: true,
     schema: z.object({ channels: z.array(snowflake).max(25).default([]), payPercent: z.number().int().min(25).max(300).default(100), speedPercent: z.number().int().min(25).max(400).default(100) }),
     fields: [
       { key: 'channels', type: 'channels', label: { en: 'Channels where /garage works (empty = everywhere)', fr: 'Salons où /garage fonctionne (vide = partout)' } },

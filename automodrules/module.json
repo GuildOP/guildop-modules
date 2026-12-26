@@ -1,0 +1,33 @@
+{
+  "name": "automodrules",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "moderation",
+  "author": "GuildOP",
+  "title": {
+    "en": "Discord AutoMod",
+    "fr": "AutoMod de Discord"
+  },
+  "description": {
+    "en": "Sets up Discord's own AutoMod: bad messages are stopped before anyone sees them, even when the bot is off.",
+    "fr": "Configure l'AutoMod de Discord : les mauvais messages sont arrêtés avant que quelqu'un les voie, même quand le bot est éteint."
+  },
+  "commands": [],
+  "botPermissions": [
+    "Manage Guild",
+    "Moderate Members"
+  ],
+  "intents": [],
+  "setup": {
+    "en": [
+      "Install it, then restart the bot from the panel.",
+      "Choose your rules and save.",
+      "Press \"Send the rules to Discord\". Press it again after each change. No Message Content intent needed."
+    ],
+    "fr": [
+      "Installe-le, puis redémarre le bot depuis le panneau.",
+      "Choisis tes règles et enregistre.",
+      "Appuie sur « Envoyer les règles à Discord ». Appuie de nouveau après chaque changement. L'intention Message Content n'est pas requise."
+    ]
+  }
+}

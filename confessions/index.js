@@ -1,4 +1,4 @@
-export default ({ z, discord, db, tr, v2, send }) => {
+export default ({ z, discord, db, tr, v2, send, shared = (f) => f }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -8,9 +8,10 @@ export default ({ z, discord, db, tr, v2, send }) => {
   // The author is never written to the database. With the staff log on, the staff sees the name in Discord,
   // and the member is told so before writing.
   const warning = (cfg) => (cfg.staffLog ? T('⚠️ Hidden from members, but the staff can see who wrote it.', "⚠️ Caché aux membres, mais l'équipe peut voir qui l'a écrit.") : T('Anonymous: the author is not recorded anywhere.', "Anonyme : l'auteur n'est enregistré nulle part."));
-  const buttons = () => v2.row(v2.button('confessions:write', T('Confess', 'Se confesser'), 'primary', '🤫'), v2.button('confessions:report', T('Report', 'Signaler'), 'secondary', '🚩'));
+  const buttons = shared(() => v2.row(v2.button('confessions:write', T('Confess', 'Se confesser'), 'primary', '🤫'), v2.button('confessions:report', T('Report', 'Signaler'), 'secondary', '🚩')));
 
   return {
+    memberLanguage: true,
     schema: z.object({
       channel: snowflake.nullable().default(null),
       staffChannel: snowflake.nullable().default(null),
@@ -28,7 +29,7 @@ export default ({ z, discord, db, tr, v2, send }) => {
       { key: 'color', type: 'color', label: { en: 'Card color', fr: 'Couleur de la carte' } },
     ],
     actions: [{
-      key: 'panel', channel: true, label: { en: 'Post the confession panel', fr: 'Publier le panneau de confession' },
+      key: 'panel', channel: true, preview: true, label: { en: 'Post the confession panel', fr: 'Publier le panneau de confession' },
       async run({ cfg, publish }) { await publish(v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.text(`## 🤫 Confessions\n${warning(cfg)}`), v2.row(v2.button('confessions:write', T('Confess', 'Se confesser'), 'primary', '🤫'))] }))); },
     }],
     tables: ['confessions'],
@@ -36,7 +37,7 @@ export default ({ z, discord, db, tr, v2, send }) => {
     async interactions(i, { cfg, args: [what] }) {
       const no = (text) => i.reply({ content: text, flags: 64 });
       if (what === 'report') {
-        const sent = await send(i.guildId, cfg.staffChannel, { content: `🚩 ${i.user} ${T('reports', 'signale')} ${i.message.url}`, allowedMentions: { parse: [] } });
+        const sent = await send(i.guildId, cfg.staffChannel, { content: `🚩 ${i.user} ${shared(() => T('reports', 'signale'))()} ${i.message.url}`, allowedMentions: { parse: [] } });
         return no(sent ? `✅ ${T('Reported to the staff.', "Signalé à l'équipe.")}` : T('The staff has not set up reports.', "L'équipe n'a pas configuré les signalements."));
       }
       const wait = (last.get(i.user.id) ?? 0) + cfg.cooldown * 60_000;

@@ -1,6 +1,6 @@
 {
   "name": "giveaways",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "api": 1,
   "category": "community",
   "author": "GuildOP",
@@ -12,7 +12,9 @@
     "en": "Giveaways started from the panel: live card, bonus entries, role requirements, auto draw and reroll.",
     "fr": "Concours lancés depuis le panneau : carte en direct, participations bonus, rôle requis, tirage auto et nouveau tirage."
   },
-  "commands": [],
+  "commands": [
+    "/giveaway"
+  ],
   "botPermissions": [
     "Send Messages",
     "Embed Links"

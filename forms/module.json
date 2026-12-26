@@ -1,6 +1,6 @@
 {
   "name": "forms",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "api": 1,
   "category": "support",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Formulaires"
   },
   "description": {
-    "en": "Applications and forms with up to 5 questions. The staff accepts or denies with a button, roles follow.",
-    "fr": "Candidatures et formulaires jusqu'à 5 questions. Le staff accepte ou refuse avec un bouton, les rôles suivent."
+    "en": "Applications and forms: text, choices, menus, boxes to check, members and files. The staff accepts or denies with a button, roles follow.",
+    "fr": "Candidatures et formulaires : texte, choix, menus, cases à cocher, membres et fichiers. Le staff accepte ou refuse avec un bouton, les rôles suivent."
   },
   "commands": [],
   "botPermissions": [

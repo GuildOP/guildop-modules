@@ -1,6 +1,6 @@
 {
   "name": "appeals",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": 1,
   "category": "moderation",
   "author": "GuildOP",
@@ -9,8 +9,8 @@
     "fr": "Appels de bannissement"
   },
   "description": {
-    "en": "Banned people send one appeal, the staff votes, and the ban is lifted when enough say yes.",
-    "fr": "Les personnes bannies envoient un appel, le staff vote, et le bannissement est levé quand assez de votes disent oui."
+    "en": "Banned people appeal from a private message or a panel, the staff votes, and the ban is lifted when enough say yes or when the time is up.",
+    "fr": "Les personnes bannies font appel depuis un message privé ou un panneau, le staff vote, et le bannissement est levé quand assez de votes disent oui ou à la fin du délai."
   },
   "commands": [],
   "botPermissions": [
@@ -21,13 +21,15 @@
   "setup": {
     "en": [
       "Install it, then restart the bot from the panel.",
-      "A banned person cannot see your server: post the panel on a second server of the bot.",
-      "Pick the staff channel and the roles that vote."
+      "Pick the staff channel and the roles that vote.",
+      "Turn on the appeal by private message: /ban then sends the button by itself.",
+      "Or post the panel on a second server of the bot, because a banned person cannot see yours."
     ],
     "fr": [
       "Installe-le, puis redémarre le bot depuis le panneau.",
-      "Une personne bannie ne voit pas ton serveur : publie le panneau sur un deuxième serveur du bot.",
-      "Choisis le salon du staff et les rôles qui votent."
+      "Choisis le salon du staff et les rôles qui votent.",
+      "Active l'appel en message privé : /ban envoie alors le bouton tout seul.",
+      "Ou publie le panneau sur un deuxième serveur du bot, car une personne bannie ne voit pas le tien."
     ]
   }
 }
