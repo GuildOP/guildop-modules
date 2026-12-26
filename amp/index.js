@@ -58,7 +58,7 @@ export default ({ z, db, tr, now, v2, http, posts, send }) => {
       url: z.string().trim().max(200).default(''),
       username: z.string().trim().max(100).default(''),
       password: z.string().max(200).default(''),
-      title: z.string().trim().min(1).max(80).default('Our servers'),
+      title: z.string().trim().min(1).max(80).default(() => tr({ en: 'Our servers' })),
       only: z.string().max(1000).default(''),
       resources: z.boolean().default(false),
       alertChannel: snowflake.nullable().default(null),

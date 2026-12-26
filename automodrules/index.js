@@ -4,7 +4,7 @@ export default ({ z, discord, db, tr, send }) => {
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const T = (en, fr) => tr({ en, fr });
   const lines = (s, max) => [...new Set(s.split('\n').map((w) => w.trim().slice(0, 60)).filter(Boolean))].slice(0, max);
-  const NAME = { words: ['GuildOP: words', 'GuildOP : mots'], presets: ['GuildOP: insults and sexual content', 'GuildOP : insultes et contenu sexuel'], spam: ['GuildOP: spam', 'GuildOP : pourriel'], mentions: ['GuildOP: mentions', 'GuildOP : mentions'] };
+  const NAME = { words: { en: 'GuildOP: words', fr: 'GuildOP : mots' }, presets: { en: 'GuildOP: insults and sexual content', fr: 'GuildOP : insultes et contenu sexuel' }, spam: { en: 'GuildOP: spam', fr: 'GuildOP : pourriel' }, mentions: { en: 'GuildOP: mentions', fr: 'GuildOP : mentions' } };
 
   // What each rule should be, or null when it is off. The bot only ever touches the rules it made.
   function wanted(cfg) {
@@ -73,18 +73,18 @@ export default ({ z, discord, db, tr, send }) => {
           const old = live.get(db.get('SELECT rule_id FROM automodrules WHERE guild_id = ? AND kind = ?', guildId, kind)?.rule_id);
           try {
             if (!rule) {
-              if (old) { await old.delete('GuildOP'); done.push(`➖ ${T(...NAME[kind])}`); }
+              if (old) { await old.delete('GuildOP'); done.push(`➖ ${tr(NAME[kind])}`); }
               db.run('DELETE FROM automodrules WHERE guild_id = ? AND kind = ?', guildId, kind);
               continue;
             }
             const roles = cfg.exemptRoles.filter((r) => guild.roles.cache.has(r)), channels = cfg.exemptChannels.filter((c) => guild.channels.cache.has(c));
-            const body = { name: T(...NAME[kind]), enabled: true, actions: rule.actions, ...(rule.triggerMetadata ? { triggerMetadata: rule.triggerMetadata } : {}), exemptRoles: roles, exemptChannels: channels, reason: 'GuildOP' };
+            const body = { name: tr(NAME[kind]), enabled: true, actions: rule.actions, ...(rule.triggerMetadata ? { triggerMetadata: rule.triggerMetadata } : {}), exemptRoles: roles, exemptChannels: channels, reason: 'GuildOP' };
             const now = old ? await old.edit(body) : await guild.autoModerationRules.create({ ...body, eventType: On.MessageSend, triggerType: rule.triggerType });
             db.run('INSERT INTO automodrules (guild_id, kind, rule_id) VALUES (?, ?, ?) ON CONFLICT(guild_id, kind) DO UPDATE SET rule_id = excluded.rule_id', guildId, kind, now.id);
-            done.push(`✅ ${T(...NAME[kind])}`);
+            done.push(`✅ ${tr(NAME[kind])}`);
           } catch (e) {
             // Discord allows one spam, one preset and one mention rule per server.
-            failed.push(`❌ ${T(...NAME[kind])}: ${/max/i.test(e.message) ? T('the server already has a rule of this kind. Delete it in Server Settings, AutoMod.', 'le serveur a déjà une règle de ce genre. Supprime-la dans Paramètres du serveur, AutoMod.') : e.message}`);
+            failed.push(`❌ ${tr(NAME[kind])}: ${/max/i.test(e.message) ? T('the server already has a rule of this kind. Delete it in Server Settings, AutoMod.', 'le serveur a déjà une règle de ce genre. Supprime-la dans Paramètres du serveur, AutoMod.') : e.message}`);
           }
         }
         if (failed.length) throw new Error([...done, ...failed].join('\n'));

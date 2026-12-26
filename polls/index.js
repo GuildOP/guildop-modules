@@ -1,4 +1,4 @@
-export default ({ z, client, db, tr, v2, discord, shared = (f) => f }) => {
+export default ({ fill, z, client, db, tr, v2, discord, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
   const { SlashCommandBuilder, PermissionFlagsBits: P } = discord;
   const T = (en, fr) => tr({ en, fr });
@@ -33,7 +33,7 @@ export default ({ z, client, db, tr, v2, discord, shared = (f) => f }) => {
       return `**${i + 1}. ${o}**${poll.closed && counts[i] === top && top > 0 ? ' 🏆' : ''}\n${drawn(counts[i], total, { after: ' ' })}**${pct}%** · ${counts[i]}`;
     });
     const hint = poll.closed ? T('Poll closed', 'Sondage terminé')
-      : poll.max_choices > 1 ? T(`Pick up to ${poll.max_choices}`, `Choisis jusqu'à ${poll.max_choices}`)
+      : poll.max_choices > 1 ? fill(T('Pick up to {n}', "Choisis jusqu'à {n}"), { n: poll.max_choices })
         : poll.allow_change ? T('You can change your vote', 'Tu peux changer ton vote') : T('One vote, final', 'Un seul vote, définitif');
     const buttons = options.map((o, i) => v2.button(`polls:vote:${poll.id}:${i}`, `${i + 1}. ${o}`, poll.closed ? 'secondary' : 'primary').setDisabled(!!poll.closed));
     const parts = [
@@ -157,7 +157,7 @@ export default ({ z, client, db, tr, v2, discord, shared = (f) => f }) => {
       } else if (mine.includes(n)) {
         db.run('DELETE FROM poll_choices WHERE poll_id = ? AND user_id = ? AND choice = ?', poll.id, i.user.id, n);
       } else if (mine.length >= poll.max_choices) {
-        return i.reply({ content: T(`You can pick ${poll.max_choices} at most. Tap one of yours to remove it.`, `Tu peux en choisir ${poll.max_choices} au maximum. Reclique sur un de tes choix pour le retirer.`), flags: 64 });
+        return i.reply({ content: fill(T('You can pick {n} at most. Tap one of yours to remove it.', 'Tu peux en choisir {n} au maximum. Reclique sur un de tes choix pour le retirer.'), { n: poll.max_choices }), flags: 64 });
       } else db.run('INSERT INTO poll_choices (poll_id, user_id, choice) VALUES (?, ?, ?)', poll.id, i.user.id, n);
       await i.update(render(poll, cfg));
     },

@@ -8,8 +8,8 @@ export default ({ z, discord, tr, v2 }) => {
   const roleSchema = z.object({ roleId: snowflake, label: z.string().max(80).default(''), emoji: z.string().max(40).default(''), description: z.string().max(100).default('') });
   const panelSchema = z.object({
     key: z.string().regex(/^[a-z0-9]{2,12}$/),
-    title: z.string().max(100).default('Pick your roles'),
-    text: z.string().max(1000).default('Press a button to get or remove a role.'),
+    title: z.string().max(100).default(() => tr({ en: 'Pick your roles' })),
+    text: z.string().max(1000).default(() => tr({ en: 'Press a button to get or remove a role.' })),
     color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#5865f2'),
     mode: z.enum(['buttons', 'select']).default('buttons'),
     exclusive: z.boolean().default(false),
@@ -49,7 +49,7 @@ export default ({ z, discord, tr, v2 }) => {
     schema: z.object({ panels: z.array(panelSchema).max(10).default([]) }),
     fields: [
       { key: 'panels', type: 'list', idKey: 'key', itemLabel: 'title', max: 10, addLabel: { en: 'Add a role panel', fr: 'Ajouter un panneau de rôles' },
-        blank: { title: 'Pick your roles', text: 'Press a button to get or remove a role.', color: '#5865f2', mode: 'buttons', exclusive: false, roles: [] },
+        blank: { title: tr({ en: 'Pick your roles' }), text: tr({ en: 'Press a button to get or remove a role.' }), color: '#5865f2', mode: 'buttons', exclusive: false, roles: [] },
         fields: [
           { key: 'title', type: 'text', label: { en: 'Title', fr: 'Titre' } },
           { key: 'text', type: 'textarea', label: { en: 'Text', fr: 'Texte' } },

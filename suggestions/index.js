@@ -1,4 +1,4 @@
-export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
+export default ({ fill, z, discord, client, db, tr, v2, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
   const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, SlashCommandBuilder, PermissionFlagsBits: P } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -20,7 +20,7 @@ export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
     const head = `### #${s.id} · ${T(...LABEL[s.status])}\n${s.text}`;
     const who = cfg.anonymous ? '' : `-# ${T('by', 'par')} <@${s.user_id}>`;
     const parts = [
-      author && !cfg.anonymous ? v2.section(head, v2.thumb(author.displayAvatarURL({ size: 128 }), T(`Avatar of ${author.username}`, `Photo de ${author.username}`))) : v2.text(head),
+      author && !cfg.anonymous ? v2.section(head, v2.thumb(author.displayAvatarURL({ size: 128 }), fill(T('Avatar of {name}', 'Photo de {name}'), { name: author.username }))) : v2.text(head),
       who ? v2.text(who) : null,
       v2.sep(),
       v2.text(`${total ? bar(up, total, { size: 10, on: '🟩', off: '🟥' }) : bar(0, 1, { size: 10, on: '⬜', off: '⬜' })}👍 **${up}** · 👎 **${down}**`),
@@ -78,9 +78,9 @@ export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
       dmAuthor: z.boolean().default(true),
       upEmoji: z.string().max(40).default('👍'),
       downEmoji: z.string().max(40).default('👎'),
-      panelTitle: z.string().max(100).default('Suggestions'),
-      panelText: z.string().max(1000).default('Got an idea for the server? Press the button and tell us.'),
-      buttonLabel: z.string().max(80).default('Make a suggestion'),
+      panelTitle: z.string().max(100).default(() => tr({ en: 'Suggestions' })),
+      panelText: z.string().max(1000).default(() => tr({ en: 'Got an idea for the server? Press the button and tell us.' })),
+      buttonLabel: z.string().max(80).default(() => tr({ en: 'Make a suggestion' })),
     }),
     fields: [
       { key: 'channel', type: 'channel', label: { en: 'Suggestions channel', fr: 'Salon des suggestions' } },

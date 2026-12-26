@@ -1,4 +1,4 @@
-export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
+export default ({ fill, z, discord, client, db, tr, v2, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
   const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, StringSelectMenuBuilder, SlashCommandBuilder, ContextMenuCommandBuilder, ApplicationCommandType } = discord;
   const T = (en, fr) => tr({ en, fr });
@@ -23,10 +23,10 @@ export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
     const no = (t) => i.reply({ content: t, flags: 64 });
     const seconds = parse(when);
     if (!seconds) return no(T('Use a time like 30m, 2h or 1d12h (10 seconds to 1 year).', 'Utilise une durée comme 30m, 2h ou 1d12h (10 secondes à 1 an).'));
-    if (mine(i.guildId, i.user.id).length >= cfg.maxPerUser) return no(T(`You already have ${cfg.maxPerUser} reminders.`, `Tu as déjà ${cfg.maxPerUser} rappels.`));
+    if (mine(i.guildId, i.user.id).length >= cfg.maxPerUser) return no(fill(T('You already have {n} reminders.', 'Tu as déjà {n} rappels.'), { n: cfg.maxPerUser }));
     const due = now() + seconds;
     db.run('INSERT INTO reminders (guild_id, user_id, channel_id, text, due_at, every, link) VALUES (?, ?, ?, ?, ?, ?, ?)', i.guildId, i.user.id, i.channelId, text, due, EVERY[every] ?? null, link);
-    return no(`⏰ ${T(`I will remind you <t:${due}:R>`, `Je te le rappellerai <t:${due}:R>`)}${every ? T(`, then every ${every === 'daily' ? 'day' : 'week'}`, `, puis chaque ${every === 'daily' ? 'jour' : 'semaine'}`) : ''}.`);
+    return no(`⏰ ${fill(T('I will remind you <t:{due}:R>', 'Je te le rappellerai <t:{due}:R>'), { due })}${every ? every === 'daily' ? T(', then every day', ', puis chaque jour') : T(', then every week', ', puis chaque semaine') : ''}.`);
   }
 
   function listMessage(guildId, userId, cfg) {
@@ -41,8 +41,8 @@ export default ({ z, discord, client, db, tr, v2, shared = (f) => f }) => {
       deliver: z.enum(['channel', 'dm']).default('channel'),
       maxPerUser: z.number().int().min(1).max(50).default(20),
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#5865f2'),
-      panelTitle: z.string().max(100).default('⏰ Reminders'),
-      panelText: z.string().max(1000).default('Never forget anything: set a reminder and the bot pings you when it is time.'),
+      panelTitle: z.string().max(100).default(() => tr({ en: '⏰ Reminders' })),
+      panelText: z.string().max(1000).default(() => tr({ en: 'Never forget anything: set a reminder and the bot pings you when it is time.' })),
     }),
     fields: [
       { key: 'deliver', type: 'select', label: { en: 'Where reminders are sent', fr: 'Où les rappels sont envoyés' }, options: [

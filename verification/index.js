@@ -1,4 +1,4 @@
-export default ({ z, discord, client, db, tr, v2, can = [], logChannel, shared = (f) => f }) => {
+export default ({ fill, z, discord, client, db, tr, v2, can = [], logChannel, shared = (f) => f }) => {
   if (!v2) throw new Error('needs a newer GuildOP (Components V2 support). Update GuildOP first.');
   const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, ChannelType, OverwriteType, PermissionFlagsBits: P } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -56,15 +56,15 @@ export default ({ z, discord, client, db, tr, v2, can = [], logChannel, shared =
     let timer;
     const failed = await Promise.race([work, new Promise((r) => { timer = setTimeout(r, 15_000, null); })]);
     clearTimeout(timer);
-    const about = T(`Newcomers get @${waiting.name} and only see #${channel.name} until they verify. Members who are already here keep everything.`, `Les nouveaux reçoivent @${waiting.name} et ne voient que #${channel.name} avant de se vérifier. Les membres déjà présents gardent tout.`);
-    return { message: [about, failed === null ? T('The other channels are still being hidden, give it a minute.', 'Les autres salons se cachent encore, laisse une minute.') : failed ? T(`I could not hide ${failed} channels: check my permissions there.`, `Je n'ai pas pu cacher ${failed} salons : vérifie mes permissions dans ceux-ci.`) : null].filter(Boolean).join('\n') };
+    const about = fill(T('Newcomers get @{name} and only see #{name2} until they verify. Members who are already here keep everything.', 'Les nouveaux reçoivent @{name} et ne voient que #{name2} avant de se vérifier. Les membres déjà présents gardent tout.'), { name: waiting.name, name2: channel.name });
+    return { message: [about, failed === null ? T('The other channels are still being hidden, give it a minute.', 'Les autres salons se cachent encore, laisse une minute.') : failed ? fill(T('I could not hide {n} channels: check my permissions there.', "Je n'ai pas pu cacher {n} salons : vérifie mes permissions dans ceux-ci."), { n: failed }) : null].filter(Boolean).join('\n') };
   }
 
   async function verify(i, cfg) {
     const ageDays = (Date.now() - i.user.createdTimestamp) / 86_400_000;
     if (cfg.minAccountDays && ageDays < cfg.minAccountDays) {
       const ok = `<t:${Math.floor(i.user.createdTimestamp / 1000) + cfg.minAccountDays * 86400}:R>`;
-      return i.reply({ content: T(`Your account is too new. You can verify ${ok}.`, `Ton compte est trop récent. Tu pourras te vérifier ${ok}.`), flags: 64 });
+      return i.reply({ content: fill(T('Your account is too new. You can verify {ok}.', 'Ton compte est trop récent. Tu pourras te vérifier {ok}.'), { ok }), flags: 64 });
     }
     try {
       if (cfg.verifiedRoles.length) await i.member.roles.add(cfg.verifiedRoles);
@@ -92,11 +92,11 @@ export default ({ z, discord, client, db, tr, v2, can = [], logChannel, shared =
       logChannel: snowflake.nullable().default(null),
       successMessage: z.string().max(300).default(''),
       dmMessage: z.string().max(500).default(''),
-      title: z.string().max(100).default('Verify'),
-      text: z.string().max(1000).default('Press the button to confirm you are a person and get access to the server.'),
+      title: z.string().max(100).default(() => tr({ en: 'Verify' })),
+      text: z.string().max(1000).default(() => tr({ en: 'Press the button to confirm you are a person and get access to the server.' })),
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#23a559'),
       image: z.string().max(500).default(''),
-      buttonLabel: z.string().max(80).default('Verify me'),
+      buttonLabel: z.string().max(80).default(() => tr({ en: 'Verify me' })),
       buttonEmoji: z.string().max(40).default('✅'),
     }),
     fields: [
@@ -190,7 +190,7 @@ export default ({ z, discord, client, db, tr, v2, can = [], logChannel, shared =
         for (const m of guild.members.cache.values()) {
           if (m.user.bot || !m.kickable || (m.joinedTimestamp ?? Infinity) > limit || m.joinedTimestamp < since || m.permissions.has('Administrator')) continue;
           if (cfg.verifiedRoles.some((r) => m.roles.cache.has(r))) continue;
-          await m.send(T(`You were removed from ${guild.name} because you did not verify in time. You can join again.`, `Tu as été retiré de ${guild.name} car tu ne t'es pas vérifié à temps. Tu peux revenir.`)).catch(() => {});
+          await m.send(fill(T('You were removed from {name} because you did not verify in time. You can join again.', "Tu as été retiré de {name} car tu ne t'es pas vérifié à temps. Tu peux revenir."), { name: guild.name })).catch(() => {});
           await m.kick('Did not verify in time').catch(() => {});
         }
       },

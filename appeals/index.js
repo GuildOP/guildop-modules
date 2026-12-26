@@ -91,7 +91,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, config, can = [], s
       voteHours: z.number().int().min(0).max(168).default(0),
       ...(canDm ? { invite: z.boolean().default(false) } : {}),
       waitDays: z.number().int().min(0).max(365).default(30),
-      intro: z.string().max(1000).default('Banned from our server? Explain what happened. The staff reads every appeal.'),
+      intro: z.string().max(1000).default(() => tr({ en: 'Banned from our server? Explain what happened. The staff reads every appeal.' })),
     }),
     fields: [
       { key: 'staffChannel', type: 'channel', label: { en: 'Staff channel that receives the appeals', fr: "Salon du staff qui reçoit les appels" } },

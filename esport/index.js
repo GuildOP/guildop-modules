@@ -2,15 +2,15 @@ export default ({ z, tr, v2, send }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const T = (en, fr) => tr({ en, fr });
   const https = z.string().trim().max(400).regex(/^https:\/\/\S+$/).or(z.literal('')).default('');
-  const STATUS = { competing: ['🏆', 'Competing', 'En compétition'], recruiting: ['📣', 'Recruiting', 'Recrute'], tryouts: ['🎯', 'Tryouts open', 'Essais ouverts'], break: ['🌙', 'On a break', 'En pause'], inactive: ['💤', 'Inactive', 'Inactive'] };
+  const STATUS = { competing: ['🏆', { en: 'Competing', fr: 'En compétition' }], recruiting: ['📣', { en: 'Recruiting', fr: 'Recrute' }], tryouts: ['🎯', { en: 'Tryouts open', fr: 'Essais ouverts' }], break: ['🌙', { en: 'On a break', fr: 'En pause' }], inactive: ['💤', { en: 'Inactive', fr: 'Inactive' }] };
   const rows = (s) => s.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((r) => r[0]);
   const person = ([name, role, extra]) => `**${/^\d{17,20}$/.test(name) ? `<@${name}>` : name}**${role ? ` · ${role}` : ''}${extra ? ` · ${extra}` : ''}`;
 
   function teamCard(t) {
-    const [emoji, en, fr] = STATUS[t.status];
+    const [emoji, name] = STATUS[t.status];
     const players = rows(t.players), subs = rows(t.subs), staff = rows(t.staff);
     const links = rows(t.links).filter(([, url]) => /^https:\/\/\S+$/.test(url ?? '')).slice(0, 5);
-    const head = `# ${t.name}\n${emoji} ${T(en, fr)}${t.game ? ` · 🎮 ${t.game}` : ''}`;
+    const head = `# ${t.name}\n${emoji} ${tr(name)}${t.game ? ` · 🎮 ${t.game}` : ''}`;
     const block = (title, list) => (list.length ? v2.text(`### ${title}\n${list.map(person).join('\n')}`) : null);
     return v2.msg(v2.card({ color: v2.hex(t.color), parts: [
       t.banner ? v2.gallery(t.banner) : null,
@@ -34,7 +34,7 @@ export default ({ z, tr, v2, send }) => {
       fields: [
         { key: 'name', type: 'text', label: { en: 'Team name', fr: "Nom de l'équipe" } },
         { key: 'game', type: 'text', label: { en: 'Game', fr: 'Jeu' } },
-        { key: 'status', type: 'select', label: { en: 'Status', fr: 'Statut' }, options: Object.entries(STATUS).map(([value, [e, en, fr]]) => ({ value, label: { en: `${e} ${en}`, fr: `${e} ${fr}` } })) },
+        { key: 'status', type: 'select', label: { en: 'Status', fr: 'Statut' }, options: Object.entries(STATUS).map(([value, [, label]]) => ({ value, label })) },
         { key: 'color', type: 'color', label: { en: 'Color', fr: 'Couleur' } },
         { key: 'logo', type: 'text', label: { en: 'Logo (https)', fr: 'Logo (https)' } },
         { key: 'banner', type: 'text', label: { en: 'Banner (https)', fr: 'Bannière (https)' } },

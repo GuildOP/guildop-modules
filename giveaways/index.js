@@ -92,7 +92,7 @@ export default ({ z, client, db, tr, v2, discord, shared = (f) => f }) => {
     schema: z.object({
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#f0b232'),
       emoji: z.string().max(40).default('🎉'),
-      buttonLabel: z.string().max(80).default('Enter'),
+      buttonLabel: z.string().max(80).default(() => tr({ en: 'Enter' })),
       defaultWinners: z.number().int().min(1).max(20).default(1),
       defaultDuration: z.string().max(20).default('1d'),
       pingRole: snowflake.nullable().default(null),

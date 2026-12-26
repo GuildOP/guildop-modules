@@ -67,7 +67,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
     schema: z.object({
       keepDays: z.number().int().min(0).max(3650).default(365),
       forms: z.array(z.object({
-        key: z.string().regex(/^[a-z0-9]{2,12}$/), name: z.string().trim().min(1).max(45), description: z.string().max(1500).default(''), button: z.string().trim().min(1).max(80).default('Apply'),
+        key: z.string().regex(/^[a-z0-9]{2,12}$/), name: z.string().trim().min(1).max(45), description: z.string().max(1500).default(''), button: z.string().trim().min(1).max(80).default(() => tr({ en: 'Apply' })),
         color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#5865f2'), questions: questionsSchema,
         reviewChannel: snowflake.nullable().default(null), reviewerRoles: roles, pingRoles: roles, submitRoles: roles, acceptRoles: roles, removeRoles: roles,
         cooldownHours: z.number().int().min(0).max(8760).default(24), acceptText: z.string().max(1000).default(''), denyText: z.string().max(1000).default(''),
@@ -76,7 +76,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
     fields: [
       { key: 'keepDays', type: 'number', label: { en: 'Erase decided answers after (days, 0 = keep)', fr: 'Effacer les réponses traitées après (jours, 0 = garder)' } },
       { key: 'forms', type: 'list', idKey: 'key', itemLabel: 'name', max: 15, label: { en: 'Forms', fr: 'Formulaires' }, addLabel: { en: 'Add a form', fr: 'Ajouter un formulaire' },
-        blank: { name: '', description: '', button: 'Apply', color: '#5865f2', questions: [], reviewChannel: null, reviewerRoles: [], pingRoles: [], submitRoles: [], acceptRoles: [], removeRoles: [], cooldownHours: 24, acceptText: '', denyText: '' },
+        blank: { name: '', description: '', button: tr({ en: 'Apply' }), color: '#5865f2', questions: [], reviewChannel: null, reviewerRoles: [], pingRoles: [], submitRoles: [], acceptRoles: [], removeRoles: [], cooldownHours: 24, acceptText: '', denyText: '' },
         fields: [
           { key: 'name', type: 'text', label: { en: 'Name', fr: 'Nom' } },
           { key: 'description', type: 'textarea', label: { en: 'Text of the panel', fr: 'Texte du panneau' } },

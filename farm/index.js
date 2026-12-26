@@ -1,4 +1,4 @@
-export default ({ z, discord, db, tr, now, v2, send }) => {
+export default ({ fill, z, discord, db, tr, now, v2, send }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { SlashCommandBuilder, StringSelectMenuBuilder, ActionRowBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -30,7 +30,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
     return v2.msg(v2.card({ color: 0x23a559, parts: [
       v2.text(`## 🚜 ${T('Your farm', 'Ta ferme')}\n🪙 **${p.coins}** · ⭐ ${T('Level', 'Niveau')} **${level}** (${p.xp} XP)${note ? `\n> ${note}` : ''}`), v2.sep(),
       v2.text(`${field}\n${next ? `-# ${T('Next harvest', 'Prochaine récolte')} <t:${next.ready_at}:R>` : `-# ${free ? T('Plant something.', 'Plante quelque chose.') : T('Everything is ripe.', 'Tout est mûr.')}`}`),
-      free ? new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId(id('plant')).setPlaceholder(T(`Plant the ${free} free plots`, `Planter les ${free} parcelles libres`)).addOptions(open.map((c) => ({ label: `${tr(c.name)} · ${c.seed} 🪙`, value: c.id, emoji: c.emoji, description: `${T('sells', 'se vend')} ${sale(c, cfg)} · ${Math.round(grow(c, cfg) / 60)} min` })))) : null,
+      free ? new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId(id('plant')).setPlaceholder(fill(T('Plant the {free} free plots', 'Planter les {free} parcelles libres'), { free })).addOptions(open.map((c) => ({ label: `${tr(c.name)} · ${c.seed} 🪙`, value: c.id, emoji: c.emoji, description: `${T('sells', 'se vend')} ${sale(c, cfg)} · ${Math.round(grow(c, cfg) / 60)} min` })))) : null,
       v2.row(v2.button(id('harvest'), T('Harvest and sell', 'Récolter et vendre'), 'success', '🧺'), p.plots < cfg.maxPlots ? v2.button(id('plot'), `${T('New plot', 'Nouvelle parcelle')} · ${plotPrice(p.plots)} 🪙`, 'secondary', '🟫').setDisabled(p.coins < plotPrice(p.plots)) : null, v2.button(id('top'), T('Ranking', 'Classement'), 'secondary', '🏆')),
     ] }), { ephemeral: true });
   }

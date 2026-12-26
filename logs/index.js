@@ -1,4 +1,5 @@
-export default ({ z, discord, tr }) => {
+export default ({ fill, z, discord, tr }) => {
+  const T = (en, fr) => tr({ en, fr });
   const { EmbedBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const clip = (s, n = 1000) => (s && s.length > n ? `${s.slice(0, n)}…` : s || '—');
@@ -63,7 +64,7 @@ export default ({ z, discord, tr }) => {
       async guildBanRemove({ cfg }, b) { if (on(cfg, 'bans')) await post(cfg, b.guild, new EmbedBuilder().setColor(0x23a559).setTitle(tr({ en: 'Member unbanned', fr: 'Membre débanni' })).setDescription(user(b.user))); },
       async voiceStateUpdate({ cfg }, a, b) {
         if (!on(cfg, 'voice') || a.channelId === b.channelId || !b.member || b.member.user.bot) return;
-        const text = !a.channelId ? tr({ en: `joined <#${b.channelId}>`, fr: `a rejoint <#${b.channelId}>` }) : !b.channelId ? tr({ en: `left <#${a.channelId}>`, fr: `a quitté <#${a.channelId}>` }) : tr({ en: `moved <#${a.channelId}> → <#${b.channelId}>`, fr: `déplacé <#${a.channelId}> → <#${b.channelId}>` });
+        const text = !a.channelId ? fill(T('joined <#{channel}>', 'a rejoint <#{channel}>'), { channel: b.channelId }) : !b.channelId ? fill(T('left <#{channel}>', 'a quitté <#{channel}>'), { channel: a.channelId }) : fill(T('moved <#{channel}> → <#{channel2}>', 'déplacé <#{channel}> → <#{channel2}>'), { channel: a.channelId, channel2: b.channelId });
         await post(cfg, b.guild, new EmbedBuilder().setColor(0x5865f2).setTitle(tr({ en: 'Voice', fr: 'Vocal' })).setDescription(`${user(b.member.user)} ${text}`));
       },
       async threadCreate({ cfg }, t) { if (on(cfg, 'threads') && t.guild) await post(cfg, t.guild, new EmbedBuilder().setColor(0x23a559).setTitle(tr({ en: 'Thread created', fr: 'Fil créé' })).setDescription(`<#${t.id}> (${t.name})`)); },

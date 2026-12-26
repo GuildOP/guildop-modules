@@ -158,9 +158,9 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
     const type = typeOf(cfg, key);
     if (cfg.blockedRoles.some((r) => i.member.roles.cache.has(r))) return reply(i, T('You cannot open tickets here.', "Tu ne peux pas ouvrir de tickets ici."));
     const mine = openOf(i.guild, i.user.id);
-    if (mine.length >= cfg.maxOpen) return reply(i, T(`You already have ${mine.length} open: ${mine.map((m) => `<#${m.channel_id}>`).join(' ')}`, `Tu as déjà ${mine.length} ticket(s) ouvert(s) : ${mine.map((m) => `<#${m.channel_id}>`).join(' ')}`));
+    if (mine.length >= cfg.maxOpen) return reply(i, fill(T('You already have {n} open: {x}', 'Tu as déjà {n} ticket(s) ouvert(s) : {x}'), { n: mine.length, x: mine.map((m) => `<#${m.channel_id}>`).join(' ') }));
     const last = db.get('SELECT MAX(created_at) AS at FROM tickets WHERE guild_id = ? AND user_id = ?', i.guildId, i.user.id)?.at ?? 0;
-    if (cfg.cooldown && now() - last < cfg.cooldown) return reply(i, T(`Wait ${cfg.cooldown - (now() - last)}s before opening another ticket.`, `Attends ${cfg.cooldown - (now() - last)} s avant d'ouvrir un autre ticket.`));
+    if (cfg.cooldown && now() - last < cfg.cooldown) return reply(i, fill(T('Wait {last}s before opening another ticket.', "Attends {last} s avant d'ouvrir un autre ticket."), { last: cfg.cooldown - (now() - last) }));
     if (!type.questions.length) return create(i, cfg, type, { answers: [], files: [] });
     return i.showModal(ask(`tickets:modal:${type.key}`, type.label, type.questions));
   }
@@ -449,7 +449,7 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
       db.run('UPDATE tickets SET closed = 0, closed_at = NULL, closed_by = NULL, close_reason = NULL, channel_id = ?, last_activity = ? WHERE id = ?', channel.id, now(), t.id);
       if (was) await redraw(guild, cfg, t.id); else await welcome(channel, cfg, t.id);
       await channel.send(v2.msg(v2.card({ color: 0x23a559, parts: [
-        v2.text(`🔓 ${T(`Ticket restored by <@${by}>.`, `Ticket restauré par <@${by}>.`)}`),
+        v2.text(`🔓 ${fill(T('Ticket restored by <@{by}>.', 'Ticket restauré par <@{by}>.'), { by })}`),
         !was && savedOf(t.id).length ? v2.row(v2.button(pageOf(t), T('Read the earlier messages', 'Lire les messages précédents'))) : null,
       ] }))).catch(() => {});
     }),
@@ -557,7 +557,7 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
 
     if (!staff) return reply(i, T('Staff only.', 'Réservé au personnel.'));
     if (kind === 'claim') {
-      if (t.claimed_by && t.claimed_by !== i.user.id && !i.member.permissions.has(P.ManageChannels)) return reply(i, T(`Already handled by <@${t.claimed_by}>.`, `Déjà pris en charge par <@${t.claimed_by}>.`));
+      if (t.claimed_by && t.claimed_by !== i.user.id && !i.member.permissions.has(P.ManageChannels)) return reply(i, fill(T('Already handled by <@{user}>.', 'Déjà pris en charge par <@{user}>.'), { user: t.claimed_by }));
       db.run('UPDATE tickets SET claimed_by = ? WHERE id = ?', t.claimed_by ? null : i.user.id, t.id);
       return i.update(ticketMessage(ticketOf(t.channel_id), cfg, i.guild));
     }
@@ -571,7 +571,7 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
     }
     if (kind === 'add') {
       for (const id of i.values) if (i.channel.isThread()) await i.channel.members.add(id); else await i.channel.permissionOverwrites.edit(id, { ViewChannel: true, SendMessages: true, ReadMessageHistory: true, AttachFiles: true });
-      return shared(() => i.reply({ ...v2.msg(v2.card({ parts: [v2.text(T(`Added ${i.values.map((v) => `<@${v}>`).join(' ')} to the ticket.`, `${i.values.map((v) => `<@${v}>`).join(' ')} ajouté(s) au ticket.`))] }), { users: i.values }) }))();
+      return shared(() => i.reply({ ...v2.msg(v2.card({ parts: [v2.text(fill(T('Added {x} to the ticket.', '{x} ajouté(s) au ticket.'), { x: i.values.map((v) => `<@${v}>`).join(' ') }))] }), { users: i.values }) }))();
     }
     if (kind === 'reopen') {
       db.run('UPDATE tickets SET closed = 0, closed_at = NULL, last_activity = ? WHERE id = ?', now(), t.id);
@@ -607,24 +607,24 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
     });
     const log = (cfg.logChannel && guild.channels.cache.get(cfg.logChannel)) || await logChannel(guild, '🗂️┆tickets', staffRoles);
     const rules = guild.channels.cache.get(body.rules);
-    const extra = [rules && T(`📜 Read the rules first: ${rules}`, `📜 Lis d'abord les règles : ${rules}`), docs && T(`📚 Your answer may be here: ${docs}`, `📚 Ta réponse est peut-être ici : ${docs}`)].filter((l) => l && !cfg.panelText.includes(l));
+    const extra = [rules && fill(T('📜 Read the rules first: {rules}', "📜 Lis d'abord les règles : {rules}"), { rules }), docs && fill(T('📚 Your answer may be here: {docs}', '📚 Ta réponse est peut-être ici : {docs}'), { docs })].filter((l) => l && !cfg.panelText.includes(l));
     const done = save({ category: category.id, logChannel: log.id, keepDays: cfg.keepDays || 30, panelText: [cfg.panelText, ...extra].join('\n').slice(0, 1000) }, true);
     await publish(panelMessage(done, guild), 'panel', channel);
-    return { message: [T(`The panel is in #${channel.name}. Tickets open in ${category.name}, transcripts go to #${log.name}.`, `Le panneau est dans #${channel.name}. Les tickets s'ouvrent dans ${category.name}, les transcriptions vont dans #${log.name}.`),
+    return { message: [fill(T('The panel is in #{name}. Tickets open in {name2}, transcripts go to #{name3}.', "Le panneau est dans #{name}. Les tickets s'ouvrent dans {name2}, les transcriptions vont dans #{name3}."), { name: channel.name, name2: category.name, name3: log.name }),
       staffRoles.length ? null : T('No staff role is chosen: only people with Manage Channels see the tickets.', "Aucun rôle d'équipe choisi : seules les personnes avec Gérer les salons voient les tickets.")].filter(Boolean).join('\n') };
   }
 
   // ---- module ------------------------------------------------------------------
   const schema = z.object({
-      panelTitle: z.string().max(100).default('Support'),
-      panelText: z.string().max(1000).default('Need help? Press the button to open a private ticket with the staff.'),
+      panelTitle: z.string().max(100).default(() => tr({ en: 'Support' })),
+      panelText: z.string().max(1000).default(() => tr({ en: 'Need help? Press the button to open a private ticket with the staff.' })),
       panelColor: z.string().regex(/^#[0-9a-f]{6}$/i).default('#5865f2'),
       panelImage: z.string().max(500).default(''),
       panelFooter: z.string().max(200).default(''),
       showServerIcon: z.boolean().default(true),
       panelMode: z.enum(['buttons', 'select']).default('buttons'),
       listTypes: z.boolean().default(true),
-      buttonLabel: z.string().max(80).default('Open a ticket'),
+      buttonLabel: z.string().max(80).default(() => tr({ en: 'Open a ticket' })),
       buttonEmoji: z.string().max(40).default('🎫'),
       buttonStyle: z.enum(['primary', 'secondary', 'success', 'danger']).default('primary'),
       types: z.array(typeSchema).max(10).default([]),
@@ -636,7 +636,7 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
       maxOpen: z.number().int().min(1).max(10).default(1),
       cooldown: z.number().int().min(0).max(3600).default(0),
       nameTemplate: z.string().trim().min(1).max(90).default('ticket-{number}'),
-      welcomeText: z.string().max(1500).default('Hi {user}, describe what you need. A staff member will answer here.'),
+      welcomeText: z.string().max(1500).default(() => tr({ en: 'Hi {user}, describe what you need. A staff member will answer here.' })),
       claim: z.boolean().default(true),
       priority: z.boolean().default(true),
       allowUserClose: z.boolean().default(true),
@@ -681,7 +681,7 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
         { value: 'buttons', label: { en: 'Buttons', fr: 'Boutons' } }, { value: 'select', label: { en: 'A dropdown menu', fr: 'Menu déroulant' } }] },
       { key: 'listTypes', type: 'bool', label: { en: 'List the types with their description on the panel', fr: 'Lister les types et leur description sur le panneau' } },
       { key: 'types', type: 'list', idKey: 'key', max: 10, addLabel: { en: 'Add a type', fr: 'Ajouter un type' }, itemLabel: 'label',
-        blank: { label: 'New type', emoji: '', description: '', category: null, staffRoles: [], questions: [] },
+        blank: { label: tr({ en: 'New type' }), emoji: '', description: '', category: null, staffRoles: [], questions: [] },
         fields: [
           { key: 'label', type: 'text', label: { en: 'Name', fr: 'Nom' } },
           { key: 'emoji', type: 'text', label: { en: 'Emoji', fr: 'Émoji' } },
@@ -715,18 +715,21 @@ export default ({ z, discord, client, db, tr, fill, v2, config, can = [], logCha
       { key: 'dmTranscript', type: 'bool', label: { en: 'Send the transcript to the member as a file, by private message', fr: 'Envoyer la transcription au membre en fichier, en message privé' } },
       ...(web ? [{ key: 'keepDays', type: 'select', label: { en: 'Transcripts on the site', fr: 'Transcriptions sur le site' }, help: { en: 'The staff finds them in Dashboard, Tickets. The member reads theirs after signing in. A shorter time also deletes the older ones that are already kept.', fr: "L'équipe les trouve dans Tableau de bord, Tickets. Le membre lit les siennes après s'être connecté. Un délai plus court efface aussi les plus vieilles déjà gardées." }, options: [
         { value: 0, label: { en: 'Do not keep them', fr: 'Ne pas les garder' } },
-        ...[30, 60, 90, 365].map((n) => ({ value: n, label: { en: `Delete after ${n} days`, fr: `Effacer après ${n} jours` } })),
+        { value: 30, label: { en: 'Delete after 30 days', fr: 'Effacer après 30 jours' } },
+        { value: 60, label: { en: 'Delete after 60 days', fr: 'Effacer après 60 jours' } },
+        { value: 90, label: { en: 'Delete after 90 days', fr: 'Effacer après 90 jours' } },
+        { value: 365, label: { en: 'Delete after 365 days', fr: 'Effacer après 365 jours' } },
         { value: -1, label: { en: 'Keep them forever', fr: 'Les garder pour toujours' } }] },
       { key: 'dmLink', type: 'bool', label: { en: 'Send the member a link to the transcript by private message', fr: 'Envoyer au membre le lien de la transcription en message privé' }, help: { en: 'When the ticket closes. Needs the transcripts on the site.', fr: 'À la fermeture du ticket. Demande les transcriptions sur le site.' } }] : []),
       { key: 'autoCloseHours', type: 'number', label: { en: 'Close when nobody writes for (0 = never)', fr: "Fermer quand personne n'écrit pendant (0 = jamais)" } },
     ],
     presets: [
-      { key: 'simple', label: { en: 'One button', fr: 'Un seul bouton' }, config: { types: [], buttonLabel: 'Open a ticket', buttonEmoji: '🎫' } },
-      { key: 'support', label: { en: 'Support', fr: 'Soutien' }, config: { panelTitle: 'Support', panelText: 'What do you need help with?', panelMode: 'buttons', types: [
-        { key: 'help', label: 'Help', emoji: '🆘', description: 'A question or a problem', category: null, staffRoles: [], questions: fromText('What is going on?') },
-        { key: 'bug', label: 'Bug', emoji: '🐛', description: 'Something does not work', category: null, staffRoles: [], questions: fromText('What happened?\nHow can we see it too?') },
-        { key: 'report', label: 'Report', emoji: '🚨', description: 'Report someone in private', category: null, staffRoles: [], questions: fromText('Who is it?\nWhat happened?\nLinks or proof') },
-        { key: 'partner', label: 'Partnership', emoji: '🤝', description: 'Work with us', category: null, staffRoles: [], questions: fromText('Tell us about your community') }] } },
+      { key: 'simple', label: { en: 'One button', fr: 'Un seul bouton' }, config: { types: [], buttonLabel: tr({ en: 'Open a ticket' }), buttonEmoji: '🎫' } },
+      { key: 'support', label: { en: 'Support', fr: 'Soutien' }, config: { panelTitle: tr({ en: 'Support' }), panelText: tr({ en: 'What do you need help with?' }), panelMode: 'buttons', types: [
+        { key: 'help', label: tr({ en: 'Help' }), emoji: '🆘', description: tr({ en: 'A question or a problem' }), category: null, staffRoles: [], questions: fromText(tr({ en: 'What is going on?' })) },
+        { key: 'bug', label: tr({ en: 'Bug' }), emoji: '🐛', description: tr({ en: 'Something does not work' }), category: null, staffRoles: [], questions: fromText(tr({ en: 'What happened?\nHow can we see it too?' })) },
+        { key: 'report', label: tr({ en: 'Report' }), emoji: '🚨', description: tr({ en: 'Report someone in private' }), category: null, staffRoles: [], questions: fromText(tr({ en: 'Who is it?\nWhat happened?\nLinks or proof' })) },
+        { key: 'partner', label: tr({ en: 'Partnership' }), emoji: '🤝', description: tr({ en: 'Work with us' }), category: null, staffRoles: [], questions: fromText(tr({ en: 'Tell us about your community' })) }] } },
       { key: 'roleplay', label: { en: 'Roleplay (French)', fr: 'RP' }, config: { panelTitle: 'Besoin du staff ?', panelText: 'Choisis la raison de ton ticket.', panelMode: 'select', buttonLabel: 'Ouvrir un ticket', welcomeText: 'Salut {user}, décris ta demande. Un membre du staff te répondra ici.', types: [
         { key: 'plainte', label: 'Plainte joueur', emoji: '⚖️', description: 'Bris de règlement en jeu', category: null, staffRoles: [], questions: fromText('Qui est visé ?\nDate et heure\nQue s\'est-il passé ?\nLien de la preuve vidéo') },
         { key: 'mort', label: 'Mort RP', emoji: '💀', description: 'Demande de mort RP', category: null, staffRoles: [], questions: fromText('Personnages impliqués\nRésumé de la scène') },

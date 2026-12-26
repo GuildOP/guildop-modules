@@ -1,4 +1,4 @@
-export default ({ z, discord, db, tr, now, v2, send }) => {
+export default ({ fill, z, discord, db, tr, now, v2, send }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { AuditLogEvent: A, SlashCommandBuilder, PermissionFlagsBits: P } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -88,7 +88,7 @@ export default ({ z, discord, db, tr, now, v2, send }) => {
         const role = guild.roles.cache.get(cfg.quarantineRole) ?? guild.roles.cache.find((r) => r.name === 'Quarantine') ?? await guild.roles.create({ name: 'Quarantine', permissions: [], color: 0x4e5058 });
         let failed = 0;
         for (const ch of guild.channels.cache.values()) if (!ch.isThread()) await ch.permissionOverwrites.edit(role, { ViewChannel: false, SendMessages: false, Connect: false }).catch(() => { failed++; });
-        return { message: T(`Role ready: pick "${role.name}" in the settings and save.${failed ? ` ${failed} channels refused.` : ''}`, `Rôle prêt : choisis « ${role.name} » dans les réglages et enregistre.${failed ? ` ${failed} salons ont refusé.` : ''}`) };
+        return { message: fill(T('Role ready: pick "{name}" in the settings and save.', 'Rôle prêt : choisis « {name} » dans les réglages et enregistre.'), { name: role.name }) + (failed ? ` ${fill(T('{n} channels refused.', '{n} salons ont refusé.'), { n: failed })}` : '') };
       },
     }],
     userData: [{ table: 'antinuke_quarantine', column: 'user_id', onDelete: 'keep', hide: ['by_id'], label: { en: 'Quarantine: your roles and the reason', fr: 'Quarantaine : tes rôles et la raison' }, keep: { en: 'the safety of the community', fr: 'la sécurité de la communauté' } }],

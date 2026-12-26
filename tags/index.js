@@ -19,14 +19,14 @@ export default ({ z, discord, tr, v2 }) => {
       tags: z.preprocess((v) => (typeof v === 'string'
         ? v.split('\n').map((l) => l.match(/^\s*([\w-]{1,32})\s*=\s*(.+)$/)).filter(Boolean).slice(0, 25).map(([, name, text], n) => ({ key: `t${String(n).padStart(3, '0')}`, name, text: text.trim() }))
         : v), z.array(tagSchema).max(25).default([])),
-      title: z.string().max(100).default('❓ Help and FAQ'),
-      text: z.string().max(1000).default('Pick a question to get the answer. Only you see it.'),
+      title: z.string().max(100).default(() => tr({ en: '❓ Help and FAQ' })),
+      text: z.string().max(1000).default(() => tr({ en: 'Pick a question to get the answer. Only you see it.' })),
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#5865f2'),
       mode: z.enum(['select', 'buttons', 'fold']).default('select'),
       public: z.boolean().default(false),
     }),
     fields: [
-      { key: 'tags', type: 'list', idKey: 'key', itemLabel: 'name', max: 25, addLabel: { en: 'Add an answer', fr: 'Ajouter une réponse' }, blank: { name: 'New question', emoji: '', text: '', image: '' },
+      { key: 'tags', type: 'list', idKey: 'key', itemLabel: 'name', max: 25, addLabel: { en: 'Add an answer', fr: 'Ajouter une réponse' }, blank: { name: tr({ en: 'New question' }), emoji: '', text: '', image: '' },
         fields: [
           { key: 'name', type: 'text', label: { en: 'Question or title', fr: 'Question ou titre' } },
           { key: 'emoji', type: 'text', label: { en: 'Emoji', fr: 'Émoji' } },

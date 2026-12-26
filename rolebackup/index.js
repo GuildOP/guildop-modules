@@ -1,4 +1,4 @@
-export default ({ z, client, db, tr, now, send }) => {
+export default ({ fill, z, client, db, tr, now, send }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const T = (en, fr) => tr({ en, fr });
   const roles = (guild) => [...guild.roles.cache.values()].filter((r) => r.id !== guild.id && !r.managed).sort((a, b) => a.position - b.position);
@@ -59,7 +59,7 @@ export default ({ z, client, db, tr, now, send }) => {
         const kept = db.all('SELECT id, roles FROM rolebackup WHERE guild_id = ? ORDER BY id DESC', guildId).find((b) => JSON.parse(b.roles).some((r) => r.id === role.id));
         const had = kept ? db.all('SELECT roles FROM rolebackup_members WHERE backup_id = ?', kept.id).filter((m) => JSON.parse(m.roles).includes(role.id)).length : 0;
         const back = kept
-          ? T(`Backup #${kept.id} has it, with ${had} members. Restore it from the panel: Role backup, Restore a backup.`, `La sauvegarde #${kept.id} l'a encore, avec ${had} membres. Restaure-la depuis le panneau : Sauvegarde des rôles, Restaurer une sauvegarde.`)
+          ? fill(T('Backup #{id} has it, with {had} members. Restore it from the panel: Role backup, Restore a backup.', "La sauvegarde #{id} l'a encore, avec {had} membres. Restaure-la depuis le panneau : Sauvegarde des rôles, Restaurer une sauvegarde."), { id: kept.id, had })
           : T('No backup has this role.', "Aucune sauvegarde n'a ce rôle.");
         await send(guildId, cfg.alertChannel, { content: `⚠️ ${T('Role deleted:', 'Rôle supprimé :')} **${role.name.replace(/[*_`~|\\]/g, '')}**${by ? ` · <@${by}>` : ''}\n${back}`, allowedMentions: { parse: [] } });
       },

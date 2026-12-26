@@ -14,8 +14,8 @@ export default ({ z, discord, client, db, tr, now, v2, fill, send }) => {
   return {
     schema: z.object({
       channel: snowflake.nullable().default(null),
-      message: z.string().max(500).default('👋 {user} joined, invited by {inviter} ({count} invites).'),
-      unknown: z.string().max(500).default('👋 {user} joined. I could not tell who invited them.'),
+      message: z.string().max(500).default(() => tr({ en: '👋 {user} joined, invited by {inviter} ({count} invites).' })),
+      unknown: z.string().max(500).default(() => tr({ en: '👋 {user} joined. I could not tell who invited them.' })),
       fakeDays: z.number().int().min(0).max(90).default(3),
       rewards: z.array(z.object({ level: z.number().int().min(1).max(10000), roleId: snowflake })).max(20).default([]),
     }),
@@ -41,8 +41,8 @@ export default ({ z, discord, client, db, tr, now, v2, fill, send }) => {
         const strong = ['Administrator', 'ManageGuild', 'ManageRoles', 'ManageChannels', 'BanMembers', 'KickMembers', 'ManageWebhooks', 'ModerateMembers', 'ManageMessages'];
         for (const id of d.data.roles) {
           const r = guild.roles.cache.get(id);
-          if (!r?.editable) throw new Error(T(`I cannot give "${r?.name ?? id}". Move my role above it.`, `Je ne peux pas donner « ${r?.name ?? id} ». Place mon rôle au-dessus.`));
-          if (r.permissions.any(strong)) throw new Error(T(`"${r.name}" has staff permissions: a link must not give it.`, `« ${r.name} » a des permissions de staff : un lien ne doit pas le donner.`));
+          if (!r?.editable) throw new Error(fill(T('I cannot give "{name}". Move my role above it.', 'Je ne peux pas donner « {name} ». Place mon rôle au-dessus.'), { name: r?.name ?? id }));
+          if (r.permissions.any(strong)) throw new Error(fill(T('"{name}" has staff permissions: a link must not give it.', '« {name} » a des permissions de staff : un lien ne doit pas le donner.'), { name: r.name }));
         }
         const inv = await guild.invites.create(channel, { roles: d.data.roles, maxAge: d.data.days * 86400, maxUses: d.data.uses, unique: true, reason: 'Invite with roles' });
         return { message: inv.url };

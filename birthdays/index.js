@@ -4,13 +4,13 @@ export default ({ z, discord, client, db, tr, fill, v2, shared = (f) => f }) => 
   const snowflake = z.string().regex(/^\d{17,20}$/);
   const T = (en, fr) => tr({ en, fr });
   const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] };
-  const monthName = (m) => T(MONTHS.en[m - 1], MONTHS.fr[m - 1]);
+  const MONTHS = [{ en: 'January', fr: 'janvier' }, { en: 'February', fr: 'février' }, { en: 'March', fr: 'mars' }, { en: 'April', fr: 'avril' }, { en: 'May', fr: 'mai' }, { en: 'June', fr: 'juin' }, { en: 'July', fr: 'juillet' }, { en: 'August', fr: 'août' }, { en: 'September', fr: 'septembre' }, { en: 'October', fr: 'octobre' }, { en: 'November', fr: 'novembre' }, { en: 'December', fr: 'décembre' }];
+  const monthName = (m) => tr(MONTHS[m - 1]);
   const yearOf = (cfg) => local(cfg).getUTCFullYear();
   const wished = new Map(); // "guild:member" -> year. Removing a birthday and adding it back does not announce it twice.
   const local = (cfg) => new Date(Date.now() + cfg.utcOffset * 3_600_000);
 
-  const wish = (cfg, m) => v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.section(fill(cfg.message, { user: `<@${m.id}>` }), v2.thumb(m.displayAvatarURL({ size: 128 }), T(`Avatar of ${m.displayName}`, `Photo de ${m.displayName}`)))] }), { users: [m.id], roles: cfg.pingRole ? [cfg.pingRole] : [] });
+  const wish = (cfg, m) => v2.msg(v2.card({ color: v2.hex(cfg.color), parts: [v2.section(fill(cfg.message, { user: `<@${m.id}>` }), v2.thumb(m.displayAvatarURL({ size: 128 }), fill(T('Avatar of {name}', 'Photo de {name}'), { name: m.displayName })))] }), { users: [m.id], roles: cfg.pingRole ? [cfg.pingRole] : [] });
 
   function upcoming(guild, cfg) {
     const d = local(cfg);
@@ -24,7 +24,7 @@ export default ({ z, discord, client, db, tr, fill, v2, shared = (f) => f }) => 
     if (!Number.isInteger(day) || !Number.isInteger(month) || month < 1 || month > 12 || day < 1 || day > DAYS[month - 1]) return i.reply({ content: T('That date does not exist.', "Cette date n'existe pas."), flags: 64 });
     // last_year stays when the date changes: one announcement a year.
     db.run('INSERT INTO birthdays (guild_id, user_id, day, month, last_year) VALUES (?, ?, ?, ?, ?) ON CONFLICT(guild_id, user_id) DO UPDATE SET day = excluded.day, month = excluded.month', i.guildId, i.user.id, day, month, wished.get(`${i.guildId}:${i.user.id}`) === yearOf(cfg) ? yearOf(cfg) : 0);
-    return i.reply({ content: T(`Saved: ${day} ${monthName(month)}. Only the day and month are stored.`, `Enregistré : ${day} ${monthName(month)}. Seuls le jour et le mois sont gardés.`), flags: 64 });
+    return i.reply({ content: fill(T('Saved: {day} {month}. Only the day and month are stored.', 'Enregistré : {day} {month}. Seuls le jour et le mois sont gardés.'), { day, month: monthName(month) }), flags: 64 });
   }
   function remove(i) {
     db.run('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?', i.guildId, i.user.id);
@@ -35,13 +35,13 @@ export default ({ z, discord, client, db, tr, fill, v2, shared = (f) => f }) => 
   return {
     schema: z.object({
       channel: snowflake.nullable().default(null),
-      message: z.string().max(500).default('🎂 Happy birthday {user}!'),
+      message: z.string().max(500).default(() => tr({ en: '🎂 Happy birthday {user}!' })),
       utcOffset: z.number().int().min(-12).max(14).default(-5),
       role: snowflake.nullable().default(null),
       pingRole: snowflake.nullable().default(null),
       color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#f472b6'),
-      panelTitle: z.string().max(100).default('🎂 Birthdays'),
-      panelText: z.string().max(1000).default('Tell us your birthday and we will celebrate it. Only the day and the month are kept.'),
+      panelTitle: z.string().max(100).default(() => tr({ en: '🎂 Birthdays' })),
+      panelText: z.string().max(1000).default(() => tr({ en: 'Tell us your birthday and we will celebrate it. Only the day and the month are kept.' })),
     }),
     fields: [
       { key: 'channel', type: 'channel', label: { en: 'Announcement channel', fr: "Salon d'annonce" } },
@@ -83,7 +83,7 @@ export default ({ z, discord, client, db, tr, fill, v2, shared = (f) => f }) => 
       data: new SlashCommandBuilder().setName('birthday').setNameLocalizations({ fr: 'anniversaire' }).setDescription('Your birthday, and the next ones').setDescriptionLocalizations({ fr: 'Ton anniversaire, et les prochains' }).setContexts(0)
         .addSubcommand((s) => s.setName('set').setDescription('Add or change your birthday').setDescriptionLocalizations({ fr: 'Ajouter ou changer ton anniversaire' })
           .addIntegerOption((o) => o.setName('day').setNameLocalizations({ fr: 'jour' }).setDescription('Day').setDescriptionLocalizations({ fr: 'Jour' }).setRequired(true).setMinValue(1).setMaxValue(31))
-          .addIntegerOption((o) => o.setName('month').setNameLocalizations({ fr: 'mois' }).setDescription('Month').setDescriptionLocalizations({ fr: 'Mois' }).setRequired(true).addChoices(MONTHS.en.map((name, n) => ({ name, name_localizations: { fr: MONTHS.fr[n] }, value: n + 1 })))))
+          .addIntegerOption((o) => o.setName('month').setNameLocalizations({ fr: 'mois' }).setDescription('Month').setDescriptionLocalizations({ fr: 'Mois' }).setRequired(true).addChoices(MONTHS.map(({ en, fr }, n) => ({ name: en, name_localizations: { fr }, value: n + 1 })))))
         .addSubcommand((s) => s.setName('remove').setDescription('Forget my birthday').setDescriptionLocalizations({ fr: 'Oublier mon anniversaire' }))
         .addSubcommand((s) => s.setName('next').setDescription('The next birthdays').setDescriptionLocalizations({ fr: 'Les prochains anniversaires' })),
       execute(i, { cfg }) {

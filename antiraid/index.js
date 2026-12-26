@@ -1,4 +1,4 @@
-export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }) => {
+export default ({ fill, z, discord, client, db, tr, now, v2, send, shared = (f) => f }) => {
   if (!send) throw new Error('needs GuildOP 1.8.0 or newer. Update GuildOP first.');
   const { ChannelType, PermissionFlagsBits: P, SlashCommandBuilder } = discord;
   const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -30,7 +30,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
     const n = raid.joiners.size;
     const buttons = [
       raid.ended ? null : v2.button('antiraid:end', T('The raid is over', 'Le raid est terminé'), 'success', '✅'),
-      cfg.raidAction === 'ban' || raid.banned != null || !n ? null : v2.button('antiraid:ban', T(`Ban these ${n}`, `Bannir ces ${n}`), 'danger', '🔨'),
+      cfg.raidAction === 'ban' || raid.banned != null || !n ? null : v2.button('antiraid:ban', fill(T('Ban these {n}', 'Bannir ces {n}'), { n }), 'danger', '🔨'),
     ].filter(Boolean);
     return v2.msg(v2.card({ color: raid.ended ? 0x23a559 : 0xf23f43, parts: [
       raid.ended ? null : cfg.pingRoles.length ? v2.text(cfg.pingRoles.map((r) => `<@&${r}>`).join(' ')) : null,
@@ -40,7 +40,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
         `**${T('Action', 'Action')}** ${tr(RAID.find((r) => r.value === cfg.raidAction).label)}`,
         raid.paused ? (raid.ended ? T('Invites are open again.', 'Les invitations sont rouvertes.') : T('Invites are paused.', 'Les invitations sont suspendues.')) : null,
         raid.ended ? (raid.by ? `${T('Ended by', 'Terminé par')} <@${raid.by}>` : T('Calm is back.', 'Le calme est revenu.')) : null,
-        raid.banned != null ? `🔨 ${T(`${raid.banned} banned`, `${raid.banned} bannis`)}` : null,
+        raid.banned != null ? `🔨 ${fill(T('{n} banned', '{n} bannis'), { n: raid.banned })}` : null,
       ].filter(Boolean).join('\n')),
       n ? v2.text(`**${T('Last arrivals', 'Dernières arrivées')}**\n${names}`) : null,
       buttons.length ? v2.row(buttons) : null,
@@ -93,7 +93,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
   }
   const lockCard = shared((cfg, n, why) => v2.msg(v2.card({ color: 0xf23f43, parts: [
     cfg.pingRoles.length ? v2.text(cfg.pingRoles.map((r) => `<@&${r}>`).join(' ')) : null,
-    v2.text(`## 🔒 ${T('Server locked', 'Serveur verrouillé')}\n${why}\n${T(`${n} channels are closed to members.`, `${n} salons sont fermés aux membres.`)}`),
+    v2.text(`## 🔒 ${T('Server locked', 'Serveur verrouillé')}\n${why}\n${fill(T('{n} channels are closed to members.', '{n} salons sont fermés aux membres.'), { n })}`),
     v2.row(v2.button('antiraid:unlock', T('Open the server', 'Rouvrir le serveur'), 'success', '🔓')),
   ] }), { roles: cfg.pingRoles }));
 
@@ -166,7 +166,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
     }, {
       key: 'unlock', label: { en: 'Open the server again', fr: 'Rouvrir le serveur' },
       help: { en: 'After a lock: gives every channel its own rules back.', fr: 'Après un verrouillage : redonne à chaque salon ses propres règles.' },
-      async run({ guild }) { const n = await unlock(guild, 'Panel'); return { message: T(`${n} channels opened.`, `${n} salons rouverts.`) }; },
+      async run({ guild }) { const n = await unlock(guild, 'Panel'); return { message: fill(T('{n} channels opened.', '{n} salons rouverts.'), { n }) }; },
     }],
     memberLanguage: true,
     tables: ['antiraid_paused', 'antiraid_locks'],
@@ -178,10 +178,10 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
         .addStringOption((o) => o.setName('action').setDescription('What to do').setDescriptionLocalizations({ fr: 'Quoi faire' }).setRequired(true).addChoices({ name: 'Close', value: 'close', name_localizations: { fr: 'Fermer' } }, { name: 'Open', value: 'open', name_localizations: { fr: 'Rouvrir' } })),
       async execute(i, { cfg }) {
         await i.deferReply({ flags: 64 });
-        if (i.options.getString('action') === 'open') { const n = await unlock(i.guild, i.user.username); return i.editReply(n ? T(`🔓 ${n} channels opened.`, `🔓 ${n} salons rouverts.`) : T('Nothing was locked.', "Rien n'était verrouillé.")); }
+        if (i.options.getString('action') === 'open') { const n = await unlock(i.guild, i.user.username); return i.editReply(n ? fill(T('🔓 {n} channels opened.', '🔓 {n} salons rouverts.'), { n }) : T('Nothing was locked.', "Rien n'était verrouillé.")); }
         const n = await lock(i.guild, cfg, i.user.username);
         if (n) await send(i.guildId, cfg.alertChannel, lockCard(cfg, n, `${i.user}`));
-        return i.editReply(n ? T(`🔒 ${n} channels closed.`, `🔒 ${n} salons fermés.`) : T('There is no channel to close.', "Il n'y a aucun salon à fermer."));
+        return i.editReply(n ? fill(T('🔒 {n} channels closed.', '🔒 {n} salons fermés.'), { n }) : T('There is no channel to close.', "Il n'y a aucun salon à fermer."));
       },
     }],
     async interactions(i, { cfg, args: [what] }) {
@@ -194,7 +194,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
         await i.deferReply({ flags: 64 });
         const n = await unlock(i.guild, i.user.username);
         await i.message.edit(shared(() => v2.msg(v2.card({ color: 0x23a559, parts: [v2.text(`## 🔓 ${T('Server open', 'Serveur rouvert')}\n<@${i.user.id}>`)] })))()).catch(() => {});
-        return i.editReply(T(`${n} channels opened.`, `${n} salons rouverts.`));
+        return i.editReply(fill(T('{n} channels opened.', '{n} salons rouverts.'), { n }));
       }
       if (what === 'end') {
         await i.deferUpdate();
@@ -216,7 +216,7 @@ export default ({ z, discord, client, db, tr, now, v2, send, shared = (f) => f }
       const count = raid.banned;
       if (failed && !count) raid.banned = null; // nobody was banned: the button stays
       await show(i.guildId, raid, cfg, true);
-      return i.editReply(failed ? T(`${count} of ${ids.length} banned, then Discord refused. I need Ban Members and Manage Server.`, `${count} bannis sur ${ids.length}, puis Discord a refusé. Il me faut Bannir des membres et Gérer le serveur.`) : T(`${count} of ${ids.length} banned.`, `${count} bannis sur ${ids.length}.`));
+      return i.editReply(failed ? fill(T('{count} of {n} banned, then Discord refused. I need Ban Members and Manage Server.', '{count} bannis sur {n}, puis Discord a refusé. Il me faut Bannir des membres et Gérer le serveur.'), { count, n: ids.length }) : fill(T('{count} of {n} banned.', '{count} bannis sur {n}.'), { count, n: ids.length }));
     },
     events: {
       async guildMemberAdd({ cfg, guildId }, member) {
